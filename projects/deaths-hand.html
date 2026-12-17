@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Death&#39;s Hand | 김상욱</title>
+  <meta name="description" content="Death&#39;s Hand — 3인칭 RPG. 16명 · 클라이언트 프로그래머 (TD). 김상욱 포트폴리오.">
+  <meta name="theme-color" content="#050508">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- 스크립트가 꺼져 있으면 휴대폰 '메뉴' 버튼이 열리지 않는다. 그때만 메뉴 링크 셋을 메뉴 줄에 바로 보여 준다 (2026-12-15 애플 리뷰 E11) -->
+  <noscript><style>@media (max-width: 640px) { .nav__toggle { display: none; } .nav__links { display: flex; position: static; flex-direction: row; padding: 0; background: none; border: 0; } .nav__links a { padding: 12px 10px; } }</style></noscript>
+</head>
+<body data-game="deaths-hand"><!-- 이 게임 색으로 읽기 길잡이 · 그라데이션 · 화면 뒤 빛을 칠한다(css '게임 색') -->
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="logo" href="../index.html" aria-label="ksw 김상욱 포트폴리오 처음으로">ksw<span>.</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">메뉴</button>
+      <nav class="nav__links" id="menu" aria-label="주 메뉴">
+        <a href="../index.html#work" aria-current="true">Work</a>
+        <a href="../about.html">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== 맨 위 요약 ===== -->
+    <section class="case-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#work">← 참여한 프로젝트</a>
+        <h1>Death&#39;s Hand</h1>
+        <p class="case-hero__lead">처음으로 만든 3인칭 RPG입니다. UI와 몬스터 AI를 구현하면서 TD로서 프로그래머 사이의 전달 방식을 정했습니다.</p>
+
+        <dl class="summary">
+          <div><dt>기간</dt><dd>2021.8 ~ 2021.12</dd></div>
+          <div><dt>장르</dt><dd>3인칭 RPG</dd></div>
+          <div><dt>팀 · 역할</dt><dd>16명 · 클라이언트 프로그래머 (TD)</dd></div>
+          <div><dt>엔진</dt><dd>Unreal Engine 4.27</dd></div>
+        </dl>
+
+        <!-- 플레이 영상으로 가는 입구는 이 버튼 하나다. 그림 캡션 · 목차 · 아래 '플레이 영상' 구역 세 곳에 있던 것을
+             요약 칸 바로 아래로 모았다 (2026-12-09, A5 = 디자인 검토 D3 ①②) -->
+        <p class="case-hero__video"><a class="btn btn--ghost" href="https://youtu.be/45Ao-igAfE0" target="_blank" rel="noopener"><span>YouTube에서 플레이 영상 보기 <span aria-hidden="true">↗</span></span><span class="sr-only">(새 탭)</span></a></p>
+
+        <figure class="frame">
+          <div class="frame__inner">
+            <img src="../assets/deaths-hand.jpg" alt="Death&#39;s Hand 게임 화면 — 분홍색 검기로 큰 몬스터 &#39;넥스&#39;와 싸우는 캐릭터와 체력 바, 콤보 수, 미니맵" width="1728" height="1080">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap case-body">
+      <!-- 목차 + 구역 묶음. 넓은 화면(901px 이상)에서는 목차가 왼쪽 칸에 붙어 마지막 구역 끝까지 스크롤을 따라온다 (2026-12-10) -->
+      <div class="case-layout">
+      <!-- ===== 이 페이지의 목차 — 구역이나 사례를 더하거나 빼면 여기도 같이 고친다 ===== -->
+      <!-- 좁은 화면 메뉴 줄의 '목차' 버튼은 js/main.js 가 이 목차를 본떠 만든다 (2026-12-10) -->
+      <nav class="toc" aria-label="이 페이지의 목차">
+        <p class="toc__title">목차</p>
+        <ol class="toc__list">
+            <li><a href="#role">내가 맡은 것</a></li>
+            <li><a href="#engineering">핵심 구현</a>
+              <ol>
+                <li><a href="#case-1">미니맵 전장의 안개</a></li>
+                <li><a href="#case-2">엘리트·보스 경직(그로기) 게이지</a></li>
+                <li><a href="#case-3">스킬 번호별 재피격 잠금 (다단히트 제어)</a></li>
+                <li><a href="#case-4">엘리트 패턴 AI</a></li>
+                <li><a href="#case-5">콤보 카운터 → 룬 발동 연동</a></li>
+              </ol>
+            </li>
+            <li><a href="#verification">검증과 결과</a></li>
+            <li><a href="#reflection">돌아보며</a></li>
+        </ol>
+      </nav>
+
+      <!-- 구역 묶음: 넓은 화면에서는 목차 오른쪽 칸이다. 새 구역은 이 안에 넣는다 (2026-12-10) -->
+      <div class="case-main">
+
+      <!-- 게임 소개 글(어떤 게임인지, 어떤 재미를 노렸는지 한 문단)이 준비되면 이 자리에 '게임 소개' 구역을 넣는다.
+           아래 구역 번호 주석을 하나씩 뒤로 밀고, 목차에도 넣는다.
+           플레이 영상 자리는 맨 위 요약 칸 아래에 그대로 둔다 (2026-12-09, A5) -->
+
+      <!-- ===== 01 내가 맡은 것 ===== -->
+      <section class="case-section" id="role">
+        <div class="case-section__label">
+          <h2>내가 맡은 것</h2>
+        </div>
+        <div class="case-section__content">
+          <ul class="num-list">
+            <li><span>게임 내 UI 구현 (스킬창, 데미지 표시, 체력 바 등)</span></li>
+            <li><span>일반 몬스터 및 보스 몬스터 AI 구현</span></li>
+          </ul>
+          <h3 class="sub-h">주요 경험</h3>
+          <ul class="dash-list">
+            <li>TD로서 팀 내 프로그래머에게 플레이어 제작을 맡기고, UI·몬스터 AI에 넘겨줄 값과 전달 방식을 정해 지시</li>
+            <li>첫 게임 제작 프로젝트에서 보스 패턴, 몬스터 스폰 방식, UI 표시 방식 등 다양한 아이디어 제시</li>
+          </ul>
+          <h3 class="sub-h">사용 기술</h3>
+          <p>C++, Behavior Tree / Blackboard, AnimMontage, UMG, SceneCapture2D / Render Target, FMOD Studio</p>
+        </div>
+      </section>
+
+      <!-- ===== 02 핵심 구현 ===== -->
+      <section class="case-section" id="engineering">
+        <div class="case-section__label">
+          <h2>핵심 구현</h2>
+        </div>
+        <div class="case-section__content">
+          <p>몬스터와 UI를 맡았습니다. 일반 몬스터의 골격과 기본 Behavior Tree 노드(탐지·사거리·순찰·회전)는 입문서 예제 구조로 시작했고, 아래는 그 위에 얹은 전투·UI 시스템입니다. 피격에서 UI까지 한 흐름으로 이어지도록 만들었습니다.</p>
+          <!-- 흐름 칸 이름은 그 단계를 다룬 사례로 간다(02 → 사례 03, 03 → 사례 02, 04 → 사례 02, 05 → 사례 05). 01 은 맞는 사례가 없다 (2026-12-09, A12 ① = 디자인 검토 D9 ①) -->
+          <ol class="flow">
+            <li><strong>플레이어 스킬 판정</strong>매 프레임 오버랩</li>
+            <li><strong><a href="#case-3">피격 처리</a></strong>재피격 잠금 → 회피 판정 → 데미지·경직 감소</li>
+            <li><strong><a href="#case-2">경직 게이지 0</a></strong>몽타주 정지, 판정 액터 취소, 3초 타이머</li>
+            <li><strong><a href="#case-2">Behavior Tree</a></strong>공격 Task 실패 처리, 탐지 Service 생략</li>
+            <li><strong><a href="#case-5">UI · 룬</a></strong>HP·경직 지연 바, 콤보 +1, 지정 콤보에서 룬 발동</li>
+          </ol>
+          <article class="impl" id="case-1">
+            <div class="impl__head">
+              <span class="impl__num">사례 01</span>
+              <h3>미니맵 전장의 안개 — 렌더타깃 누적 페인팅</h3>
+            </div>
+            <ul class="chips impl__tags"><li class="chip">UI</li><li class="chip">렌더링</li><li class="chip">콜리전 설정</li></ul>
+            <div class="impl__parts">
+              <div class="impl__part">
+                <h4>문제</h4>
+                <p>플레이어가 지나간 자리만 미니맵에서 안개가 걷히고, 걷힌 영역은 계속 남아 있어야 했습니다.</p>
+              </div>
+              <div class="shots shots--map">
+                <figure>
+                  <img src="../assets/dh-fog-1.jpg" alt="미니맵 — 왼쪽 아래에서 가운데 노란 점까지만 지형이 보이고 나머지는 회색이다" width="300" height="300" loading="lazy">
+                  <figcaption>갈림길에 처음 온 때. 걸어온 길 둘레만 보입니다.</figcaption>
+                </figure>
+                <figure>
+                  <img src="../assets/dh-fog-2.jpg" alt="같은 자리의 미니맵 — 위쪽과 오른쪽 길까지 보인다" width="300" height="300" loading="lazy">
+                  <figcaption>2분 30초 뒤 같은 자리. 다녀온 길이 그대로 남아 있습니다.</figcaption>
+                </figure>
+              </div>
+              <div class="impl__part">
+                <h4>고른 방법</h4>
+                <ul class="dash-list">
+                  <li>BeginPlay에서 안개용 큐브를 맵 상공에 스폰하고, <code>CreateRenderTarget2D</code>로 만든 렌더타깃을 동적 머티리얼에 연결해 큐브에 입힙니다.</li>
+                  <li>큐브는 전용 콜리전 프로파일 <code>Minimap</code>을 씁니다. 이 프로파일은 <code>FogOfWarRemover</code> 트레이스 채널만 막고 나머지는 모두 무시합니다.</li>
+                  <li>매 Tick 플레이어 위치에서 아래로 그 채널의 라인트레이스를 쏘고, 맞은 액터가 안개 큐브면 <code>FindCollisionUV</code>로 충돌 지점의 UV를 얻습니다. 이를 위해 <code>bSupportUVFromHitResults</code> 설정을 켰습니다.</li>
+                  <li>그 UV 위치에 ‘지우개’ 머티리얼을 렌더타깃에 덧그립니다. 지나간 영역이 렌더타깃에 누적됩니다.</li>
+                  <li>같은 매니저가 Orthographic SceneCapture로 미니맵을 찍고, Tab을 누르는 동안 전체 지도로 전환합니다.</li>
+                </ul>
+              </div>
+              <div class="impl__part">
+                <h4>결과와 한계</h4>
+                <ul class="dash-list">
+                  <li>충돌 UV를 쓰면 안개 메시의 회전(45°)과 크기 변환을 직접 계산하지 않아도 메시의 UV 좌표를 바로 얻습니다. 대신 매 프레임 트레이스 비용이 듭니다.</li>
+                  <li>최적화는 부족했습니다. 플레이어가 멈춰 있어도 매 Tick 그리고, 렌더타깃 기본 크기가 8196×8196입니다. 고칠 방향: 일정 거리 이상 움직였을 때만 그리고, 해상도를 1024~2048로 낮춥니다.</li>
+                  <li>렌더타깃에 Canvas로 그리고 FindCollisionUV로 위치를 잡는 방식은 알려진 기법입니다. 엔진 설정·충돌·렌더링 API를 C++로 직접 엮어 구현했습니다.</li>
+                </ul>
+              </div>
+            </div>
+            <figure class="code">
+              <figcaption id="code-dh-1">DHMinimapManager.cpp · Tick 발췌</figcaption>
+              <pre tabindex="0" role="group" aria-labelledby="code-dh-1"><code>UKismetSystemLibrary::LineTraceMulti(GetWorld(), traceStartLocation, traceEndLocation, ETraceTypeQuery::TraceTypeQuery6, true, dummy, EDrawDebugTrace::None, hitResult, true);
+for (auto&amp; hit : hitResult)
+{
+    if (hit.GetActor() != fogOfWarActor)
+    {
+        break;
+    }
+    FVector2D uv;
+    UGameplayStatics::FindCollisionUV(hit, 0, uv);
+    RemoveFogOfWar(uv, fogOfWarRemoverSize);
+}</code></pre>
+            </figure>
+          </article>
+          <article class="impl" id="case-2">
+            <div class="impl__head">
+              <span class="impl__num">사례 02</span>
+              <h3>엘리트·보스 경직(그로기) 게이지</h3>
+            </div>
+            <ul class="chips impl__tags"><li class="chip">전투</li><li class="chip">애니메이션</li><li class="chip">AI 연동</li></ul>
+            <div class="impl__parts">
+              <div class="impl__part">
+                <h4>문제</h4>
+                <p>엘리트와 보스는 평소에는 맞아도 공격을 이어가다가, 경직 게이지가 깨지는 순간에만 공격이 끊겨야 했습니다. 몽타주만 끊으면 이미 예약된 판정이 남아서 맞아 버립니다.</p>
+              </div>
+              <div class="shots">
+                <figure>
+                  <img src="../assets/dh-stagger-1.jpg" alt="엘리트 Deacon이 팔을 치켜들고 있고, 플레이어가 그 앞에서 낫을 들고 있다" width="992" height="620" loading="lazy">
+                  <figcaption>맞기 직전. 체력 바 아래 노란 바가 경직 게이지이고, 절반쯤 남아 있습니다.</figcaption>
+                </figure>
+                <figure>
+                  <img src="../assets/dh-stagger-2.jpg" alt="플레이어의 고리 모양 공격이 Deacon에 닿았고, 그 위에 피해 숫자 166이 떠 있다" width="992" height="620" loading="lazy">
+                  <figcaption>0.3초 뒤. 공격에 맞아 경직 게이지가 비었습니다. 3초 뒤 다시 찼습니다.</figcaption>
+                </figure>
+              </div>
+              <div class="impl__part">
+                <h4>고른 방법</h4>
+                <ul class="dash-list">
+                  <li>경직 게이지 최대치는 체력/10입니다(엘리트 200, 보스 800). 플레이어 스킬의 경직 피해만큼 깎이고, 경직 중이 아닐 때 조금씩 회복합니다.</li>
+                  <li>게이지가 0 이하가 되면 <code>StopAllMontages(1.0f)</code> → 피격 몽타주 → 현재 단계 스킬 판정 액터에 <code>AbortSkill()</code> → 경직 상태 → 3초 뒤 게이지와 공격 플래그 복구 순서로 처리합니다.</li>
+                  <li>경직 중에는 Behavior Tree의 공격 Task가 Failed를 반환하고, 탐지 Service도 갱신을 건너뜁니다. 경직 바는 위젯에 그대로 표시됩니다.</li>
+                </ul>
+              </div>
+              <div class="impl__part">
+                <h4>결과와 한계</h4>
+                <ul class="dash-list">
+                  <li>일반 몬스터는 맞을 때마다 경직되지만, 엘리트·보스는 게이지가 깨질 때만 경직됩니다.</li>
+                  <li>경직 중 이동을 막는 코드는 없습니다. 정확히는 ‘3초간 공격 불가’입니다.</li>
+                  <li>엘리트와 보스에 거의 같은 코드가 두 벌 있습니다. 고칠 방향: 컴포넌트로 떼어 내고, 회복량을 프레임당 고정값이 아니라 DeltaTime 기반으로 바꿉니다.</li>
+                </ul>
+              </div>
+            </div>
+            <figure class="code">
+              <figcaption id="code-dh-2">DHEliteMonster.cpp · 경직 게이지가 깨지는 순간 발췌</figcaption>
+              <pre tabindex="0" role="group" aria-labelledby="code-dh-2"><code>if (MonsterTargetHardness &lt;= 0.0f &amp;&amp; IsStunned == false)
+{
+    DHEliteAnim-&gt;StopAllMontages(1.0f);
+    DHEliteAnim-&gt;PlayHitedMontage();
+    IsEliteFirstAttack = false;
+    EliteMonsterAttack[CurrentSkillNum]-&gt;AbortSkill();
+    MonsterHardness = 0.0f;
+    IsStunned = true;
+    GetWorldTimerManager().SetTimer(TimerHandle, this, &amp;ADHEliteMonster::EndStunned, 3.0f, false);
+}</code></pre>
+            </figure>
+          </article>
+          <article class="impl" id="case-3">
+            <div class="impl__head">
+              <span class="impl__num">사례 03</span>
+              <h3>스킬 번호별 재피격 잠금 (다단히트 제어)</h3>
+            </div>
+            <ul class="chips impl__tags"><li class="chip">전투</li><li class="chip">판정</li></ul>
+            <div class="impl__parts">
+              <div class="impl__part">
+                <h4>문제</h4>
+                <p>플레이어 스킬은 매 프레임 오버랩으로 판정합니다. 그대로 두면 같은 몬스터가 프레임마다 다시 맞습니다.</p>
+              </div>
+              <div class="impl__part">
+                <h4>고른 방법</h4>
+                <ul class="dash-list">
+                  <li>몬스터가 <code>TMap&lt;int, unsigned int&gt;</code>를 갖습니다. 키는 스킬 번호, 값은 그 스킬에 다시 맞을 수 있는 프레임입니다.</li>
+                  <li>기록이 현재 프레임 이상이면 그 타격을 무시하고, 아니면 ‘현재 프레임 + invincibleFrame’으로 갱신합니다. 스킬마다 이 값을 다르게 주면 단타와 다단히트가 같은 코드로 구분됩니다.</li>
+                  <li>기준 프레임은 엔진 프레임이 아니라, 히트스톱으로 건너뛴 프레임을 뺀 논리 프레임입니다. 히트스톱 중에는 무적 시간도 같은 비율로 느려집니다.</li>
+                </ul>
+              </div>
+              <div class="impl__part">
+                <h4>결과와 한계</h4>
+                <ul class="dash-list">
+                  <li>스킬별 invincibleFrame 값과 논리 프레임 계산은 플레이어 공격·TimeManager 쪽 코드입니다. 몬스터 파트에서 한 일은 맞는 쪽의 검사입니다.</li>
+                  <li>프로젝트가 60fps 고정이라 1프레임 = 1/60초를 전제로 했습니다. 기기가 60fps를 내지 못하면 실제 시간이 늘어납니다.</li>
+                  <li>같은 블록이 몬스터 4종과 플레이어에 복사돼 있고, 회피 판정보다 먼저 갱신돼 회피한 공격에도 잠금이 걸립니다.</li>
+                </ul>
+              </div>
+            </div>
+            <figure class="code">
+              <figcaption id="code-dh-3">DHMonster.cpp · 피격 처리 앞부분 발췌</figcaption>
+              <pre tabindex="0" role="group" aria-labelledby="code-dh-3"><code>if (HitProcessMap.Find(hitInfo.skillNumber) != nullptr)
+{
+    if (HitProcessMap[hitInfo.skillNumber] &gt;= dhgi-&gt;GetGameManager()-&gt;GetTimeManager()-&gt;GetSkippedFrame())
+    {
+        return false;
+    }
+}
+if (HitProcessMap.Find(hitInfo.skillNumber) == nullptr)
+{
+    HitProcessMap.Add(hitInfo.skillNumber, dhgi-&gt;GetGameManager()-&gt;GetTimeManager()-&gt;GetSkippedFrame() + hitInfo.invincibleFrame);
+}
+else
+{
+    HitProcessMap[hitInfo.skillNumber] = dhgi-&gt;GetGameManager()-&gt;GetTimeManager()-&gt;GetSkippedFrame() + hitInfo.invincibleFrame;
+}</code></pre>
+            </figure>
+          </article>
+          <article class="impl" id="case-4">
+            <div class="impl__head">
+              <span class="impl__num">사례 04</span>
+              <h3>엘리트 패턴 AI — Latent BT Task와 몽타주 콤보 체인</h3>
+            </div>
+            <ul class="chips impl__tags"><li class="chip">Behavior Tree</li><li class="chip">애니메이션</li></ul>
+            <div class="impl__parts">
+              <div class="impl__part">
+                <h4>문제</h4>
+                <p>공격 Task가 콤보와 후딜이 모두 끝날 때까지 Behavior Tree를 붙잡고 있다가, 끝나는 순간 다음 행동으로 넘어가야 했습니다.</p>
+              </div>
+              <div class="shots">
+                <figure>
+                  <img src="../assets/dh-dash-1.jpg" alt="한 팔로 긴 무기를 치켜든 엘리트와 그 앞의 플레이어" width="720" height="450" loading="lazy">
+                  <figcaption>돌진 직전. 엘리트가 플레이어 왼쪽에 있습니다.</figcaption>
+                </figure>
+                <figure>
+                  <img src="../assets/dh-dash-2.jpg" alt="분홍빛이 번쩍이는 플레이어 자리의 오른쪽 아래로 엘리트가 빠르게 빠져나가고 있다" width="720" height="450" loading="lazy">
+                  <figcaption>0.4초 뒤. 플레이어를 통과해 반대쪽으로 나갑니다.</figcaption>
+                </figure>
+              </div>
+              <div class="impl__part">
+                <h4>고른 방법</h4>
+                <ul class="dash-list">
+                  <li><code>UBTTask_EliteAttack</code>은 생성자에서 <code>bNotifyTick</code>을 켭니다. ExecuteTask는 공격 중이거나 경직 중이면 Failed를 반환하고, 아니면 고정 확률(30/20/20/30%)로 4가지 패턴 중 하나를 시작한 뒤 InProgress를 반환합니다.</li>
+                  <li>패턴은 1~3단 몽타주 체인입니다. <code>OnMontageEnded</code>에서 끝난 몽타주에 따라 다음 몽타주와 단계별 판정 액터를 잇고, 단계마다 다시 조준합니다.</li>
+                  <li>패턴 3종은 0.85초 예비동작 뒤 전용 콜리전 프로파일로 바꿔 플레이어를 통과하는 돌진을 하고, 0.58초 뒤 원래 프로파일로 돌립니다.</li>
+                  <li>마지막 단계 뒤 0.3/0.5/0.7초 중 하나의 랜덤 후딜이 지나야 공격 플래그가 풀립니다. TickTask가 이 플래그를 보고 <code>FinishLatentTask(Succeeded)</code>를 호출합니다.</li>
+                </ul>
+              </div>
+              <div class="impl__part">
+                <h4>결과와 한계</h4>
+                <ul class="dash-list">
+                  <li>이 설명은 엘리트 몬스터 기준입니다.</li>
+                  <li>패턴 선택은 고정 확률 구간으로 나눈 분기입니다.</li>
+                  <li>TickTask에서 폰 상태를 매 Tick 확인하는 폴링 방식이고, 중단(Abort) 처리가 없습니다. 고칠 방향: 공격 종료 델리게이트에 바인딩해 콜백에서 FinishLatentTask를 부르고, AbortTask에서 몽타주를 멈춥니다.</li>
+                </ul>
+              </div>
+            </div>
+            <figure class="code">
+              <figcaption id="code-dh-4">BTTask_EliteAttack.cpp · TickTask 발췌</figcaption>
+              <pre tabindex="0" role="group" aria-labelledby="code-dh-4"><code>Super::TickTask(OwnerComp, NodeMemory, DeltaSeconds);
+auto DHEliteMonster = Cast&lt;ADHEliteMonster&gt;(OwnerComp.GetAIOwner()-&gt;GetPawn());
+IsAttacking = DHEliteMonster-&gt;GetIsAttack();
+if (!IsAttacking)
+{
+    FinishLatentTask(OwnerComp, EBTNodeResult::Succeeded);
+}</code></pre>
+            </figure>
+          </article>
+          <article class="impl" id="case-5">
+            <div class="impl__head">
+              <span class="impl__num">사례 05</span>
+              <h3>콤보 카운터 → 룬 발동 연동</h3>
+            </div>
+            <ul class="chips impl__tags"><li class="chip">UI</li><li class="chip">시스템 연동</li></ul>
+            <div class="impl__parts">
+              <div class="impl__part">
+                <h4>문제</h4>
+                <p>유효 타격이 이어지는 동안만 콤보가 쌓이고, 콤보 수가 룬 시스템의 발동 조건이 되어야 했습니다.</p>
+              </div>
+              <div class="shots">
+                <figure>
+                  <img src="../assets/dh-combo.jpg" alt="몬스터들과 싸우는 화면 — 콤보 88 Hits, 피해 숫자 42와 37이 떠 있다" width="800" height="500" loading="lazy">
+                  <figcaption>콤보 수 아래에 칭호 ‘준수한 타격가’가 함께 뜹니다.</figcaption>
+                </figure>
+                <figure>
+                  <img src="../assets/dh-rune.jpg" alt="룬 Reaper의 설명 글 — 타격 100 달성 시 3초 동안 방어구 관통력이 5 증가한다" width="400" height="250" loading="lazy">
+                  <figcaption>콤보 수가 발동 조건인 룬 ‘Reaper’의 설명입니다.</figcaption>
+                </figure>
+              </div>
+              <div class="impl__part">
+                <h4>고른 방법</h4>
+                <ul class="dash-list">
+                  <li>재피격 잠금과 회피를 통과한 타격마다 콤보를 1 올리고, 3초 단발 타이머를 다시 겁니다. 3초 안에 다음 타격이 없으면 0으로 초기화하고 위젯을 내립니다.</li>
+                  <li>콤보 수는 숫자와 10/100/500/1000 단계 칭호 이미지로 표시합니다.</li>
+                  <li>동시에 콤보 수를 룬 매니저에 넘깁니다. 룬 9종이 지정한 콤보 수에 정확히 도달하면 쿨타임 조건 아래 발동합니다.</li>
+                </ul>
+              </div>
+              <div class="impl__part">
+                <h4>결과와 한계</h4>
+                <ul class="dash-list">
+                  <li>콤보 상태를 위젯이 소유하고, 칭호 텍스처를 매 프레임 경로 문자열로 로드하는 구조입니다.</li>
+                  <li>고칠 방향: 콤보 수는 컴포넌트에 두고 델리게이트로 알리며, 위젯과 룬 매니저는 구독만 합니다. 칭호는 단계가 바뀔 때만 교체합니다.</li>
+                </ul>
+              </div>
+            </div>
+            <figure class="code">
+              <figcaption id="code-dh-5">DH_ComboSystem.cpp · 콤보 추가 발췌</figcaption>
+              <pre tabindex="0" role="group" aria-labelledby="code-dh-5"><code>if (GetWorld()-&gt;GetTimerManager().IsTimerActive(Timer))
+{
+    GetWorld()-&gt;GetTimerManager().ClearTimer(Timer);
+}
+ComboStack += 1;
+Cast&lt;UDHGameInstance&gt;(GetGameInstance())-&gt;GetGameManager()-&gt;GetPlayerManager()-&gt;GetPlayer()-&gt;GetRuneManager()-&gt;OnAttackComboCount(ComboStack);
+GetWorld()-&gt;GetTimerManager().SetTimer(Timer, this, &amp;UDH_ComboSystem::ResetComboStack, 3.0f, false);</code></pre>
+            </figure>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== 03 검증 ===== -->
+      <section class="case-section" id="verification">
+        <div class="case-section__label">
+          <h2>검증과 결과</h2>
+        </div>
+        <div class="case-section__content">
+          <h3 class="sub-h">확인한 방법</h3>
+          <ul class="dash-list">
+                  <li>2026년 11월에 몬스터 코드 74개 파일 7,001줄과 UI·미니맵·위젯 코드 약 1,000줄을 대상으로 코드 검토를 다시 했습니다.</li>
+                  <li>위 설명에는 인용한 줄과 호출처를 다시 확인한 내용만 적었습니다.</li>
+                </ul>
+          <h3 class="sub-h">한계</h3>
+          <ul class="dash-list">
+                  <li>Behavior Tree 그래프, 위젯 레이아웃, 머티리얼 그래프는 에셋 파일이라 코드로 증명할 수 없습니다.</li>
+                  <li>안개가 걷히는 미니맵, 경직 게이지가 비는 순간 같은 장면은 플레이 영상에서 뽑은 사진으로 보여 드립니다. 장면별 영상은 아직 준비하지 못했습니다.</li>
+                </ul>
+        </div>
+      </section>
+
+      <!-- ===== 04 회고 ===== -->
+      <section class="case-section" id="reflection">
+        <div class="case-section__label">
+          <h2>돌아보며</h2>
+        </div>
+        <div class="case-section__content">
+          <p>코드를 다시 검토하며 확인한 문제 세 가지와 고칠 방향입니다.</p>
+          <ul class="dash-list">
+                  <li>데미지 공식에 괄호가 빠져, 방어력이 오히려 피해를 늘립니다. 같은 식이 몬스터 4개 파일에 8줄 복사돼 있고, 플레이어 쪽 공식은 올바릅니다. 고칠 방향: 감쇄 계산 함수 하나를 플레이어와 몬스터가 같이 씁니다.</li>
+                  <li>엘리트와 보스가 일반 몬스터 클래스를 상속하지 않고 따로 만들어졌습니다. 두 클래스의 피격 처리는 64문장 중 62문장이 같고, Behavior Tree 노드도 일반·엘리트·보스 3벌이 됐습니다. 고칠 방향: 공통 베이스 클래스에 체력·경직·재피격 잠금·사망을 모으고, 피격 규약은 인터페이스로 둡니다.</li>
+                  <li>보스 공격 Task는 완료 처리를 TickTask에 두었지만, 생성자에 <code>bNotifyTick</code> 설정이 빠져 TickTask가 호출되지 않습니다. 고칠 방향: Task 상태를 노드 메모리에 두고, 공격 종료 이벤트를 구독해 끝냅니다.</li>
+                </ul>
+          <p>같은 피격 로직이 네 벌 있었고, 네 벌 모두에 같은 데미지 공식 오류가 있었습니다. 중복이 실제로 얼마나 비싼지 보여 준 사례입니다.</p>
+        </div>
+      </section>
+      </div><!-- /.case-main -->
+      </div><!-- /.case-layout -->
+
+      <!-- 다른 프로젝트 — 이 쪽을 뺀 두 프로젝트를 메인 카드와 같은 썸네일로 둔다. 한 방향(Next 한 칸)으로만 넘기지 않는다.
+           그림은 꾸밈이라 alt 를 비운다(이름이 링크 글이다). 장르는 각 쪽 요약 칸의 값과 같게 둔다 (2026-12-10 상욱 요청) -->
+      <nav class="more" aria-label="다른 프로젝트">
+        <p class="more__title">다른 프로젝트</p>
+        <ul class="more__list">
+          <li>
+            <a class="more__card" href="reclaim.html" data-game="reclaim">
+              <img class="more__img" src="../assets/thumb-reclaim.jpg" alt="" width="1600" height="1000" loading="lazy">
+              <span class="more__text"><strong class="more__name">Re:Claim</strong><span class="more__genre">바이크 어드벤처</span></span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="more__card" href="marchen.html" data-game="marchen">
+              <img class="more__img" src="../assets/thumb-marchen.jpg" alt="" width="1245" height="778" loading="lazy">
+              <span class="more__text"><strong class="more__name">Project: Märchen</strong><span class="more__genre">바디캠 FPS 호드 슈터</span></span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <footer class="footer">
+        <span>© <span data-year>2026</span> 김상욱 Kim Sang Wook</span>
+        <a href="#main">맨 위로 ↑</a>
+      </footer>
+    </div>
+  </main>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

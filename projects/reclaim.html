@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Re:Claim | 김상욱</title>
+  <meta name="description" content="Re:Claim — 바이크 어드벤처. 18명 · 클라이언트 프로그래머. 김상욱 포트폴리오.">
+  <meta name="theme-color" content="#050508">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- 스크립트가 꺼져 있으면 휴대폰 '메뉴' 버튼이 열리지 않는다. 그때만 메뉴 링크 셋을 메뉴 줄에 바로 보여 준다 (2026-12-15 애플 리뷰 E11) -->
+  <noscript><style>@media (max-width: 640px) { .nav__toggle { display: none; } .nav__links { display: flex; position: static; flex-direction: row; padding: 0; background: none; border: 0; } .nav__links a { padding: 12px 10px; } }</style></noscript>
+</head>
+<body data-game="reclaim"><!-- 이 게임 색으로 읽기 길잡이 · 그라데이션 · 화면 뒤 빛을 칠한다(css '게임 색') -->
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="logo" href="../index.html" aria-label="ksw 김상욱 포트폴리오 처음으로">ksw<span>.</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">메뉴</button>
+      <nav class="nav__links" id="menu" aria-label="주 메뉴">
+        <a href="../index.html#work" aria-current="true">Work</a>
+        <a href="../about.html">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== 맨 위 요약 ===== -->
+    <section class="case-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#work">← 참여한 프로젝트</a>
+        <h1>Re:Claim</h1>
+        <p class="case-hero__lead">바이크를 타고 달리는 어드벤처 게임입니다. 바이크 조작과 카메라, 장애물, 메인 보스를 맡아 졸업작품으로 완성했습니다.</p>
+
+        <dl class="summary">
+          <div><dt>기간</dt><dd>2026.9 ~ 2026.11</dd></div>
+          <div><dt>장르</dt><dd>바이크 어드벤처</dd></div>
+          <div><dt>팀 · 역할</dt><dd>18명 · 클라이언트 프로그래머</dd></div>
+          <div><dt>엔진</dt><dd>Unreal Engine 5.8</dd></div>
+        </dl>
+
+        <!-- 영상이 준비되면 이 줄을 marchen.html 맨 위의 영상 버튼과 같은 모양으로 바꾼다(case-hero__video--none 은 뗀다).
+             다른 두 쪽과 같은 자리에 영상 상태를 둔다 (2026-12-09, A5 = 디자인 검토 D3 ①②) -->
+        <p class="case-hero__video case-hero__video--none">영상 준비 중</p>
+
+        <figure class="frame">
+          <div class="frame__inner">
+            <!-- 큰 그림(2140)은 그림 칸 폭 × 화면 배율이 1600 을 넘을 때만 받는다(넓은 창은 배율 1.5 를 넘는 화면, 휴대폰은 눕혔을 때).
+                 그림 칸은 가장 넓을 때 1070px 인데 1066 으로 적었다 — 배율 1.5 노트북(1605px 필요)이 5px 때문에 더 무거운 그림(246 → 414KB)을 받지 않게 (2026-12-16 애플 리뷰 E29) -->
+            <img src="../assets/hero-reclaim.jpg" srcset="../assets/hero-reclaim.jpg 1600w, ../assets/hero-reclaim-2x.jpg 2140w" sizes="(min-width: 1116px) 1066px, (min-width: 641px) calc(100vw - 50px), calc(100vw - 34px)" alt="Re:Claim 게임 화면 — 네온 도시 다리 위를 바이크로 달리는 장면" width="1600" height="1000">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap case-body">
+      <!-- 목차 + 구역 묶음. 넓은 화면(901px 이상)에서는 목차가 왼쪽 칸에 붙어 마지막 구역 끝까지 스크롤을 따라온다 (2026-12-10) -->
+      <div class="case-layout">
+      <!-- ===== 이 페이지의 목차 — 구역이나 사례를 더하거나 빼면 여기도 같이 고친다 ===== -->
+      <!-- 좁은 화면 메뉴 줄의 '목차' 버튼은 js/main.js 가 이 목차를 본떠 만든다 (2026-12-10) -->
+      <nav class="toc" aria-label="이 페이지의 목차">
+        <p class="toc__title">목차</p>
+        <ol class="toc__list">
+            <li><a href="#role">내가 맡은 것</a></li>
+            <li><a href="#engineering">핵심 구현</a>
+              <ol>
+                <li><a href="#case-1">그립 드리프트</a></li>
+                <li><a href="#case-2">작은 턱에서 저절로 뜨는 버그</a></li>
+                <li><a href="#case-3">속도감 카메라와 화면 효과</a></li>
+                <li><a href="#case-4">기획자용 바이크 DataAsset과 밸런싱 가이드</a></li>
+                <li><a href="#case-5">탱크 보스 패턴 선택기와 단계별 DataAsset</a></li>
+              </ol>
+            </li>
+            <li><a href="#verification">검증과 결과</a></li>
+            <li><a href="#reflection">돌아보며</a></li>
+        </ol>
+      </nav>
+
+      <!-- 구역 묶음: 넓은 화면에서는 목차 오른쪽 칸이다. 새 구역은 이 안에 넣는다 (2026-12-10) -->
+      <div class="case-main">
+
+      <!-- 게임 소개 글(어떤 게임인지, 어떤 재미를 노렸는지 한 문단)이 준비되면 이 자리에 '게임 소개' 구역을 넣는다.
+           아래 구역 번호 주석을 하나씩 뒤로 밀고, 목차에도 넣는다.
+           플레이 영상 자리는 맨 위 요약 칸 아래에 그대로 둔다 (2026-12-09, A5) -->
+
+      <!-- ===== 01 내가 맡은 것 ===== -->
+      <section class="case-section" id="role">
+        <div class="case-section__label">
+          <h2>내가 맡은 것</h2>
+        </div>
+        <div class="case-section__content">
+          <ul class="num-list">
+            <li><span>플레이어가 탑승하는 바이크 이동·조작 로직</span></li>
+            <li><span>에너지 시스템 (드리프트와 속도로 채워 부스터 · 레일건에 쓰는 자원)</span></li>
+            <li><span>속도감 카메라와 화면 효과</span></li>
+            <li><span>게임 내 오브젝트 장애물</span></li>
+            <li><span>메인 보스 Tank</span></li>
+          </ul>
+          <h3 class="sub-h">주요 경험</h3>
+          <ul class="dash-list">
+            <li>러닝 액션 어드벤처 프로토타입이 18명 팀에는 볼륨이 작다는 교수진 지적을 받아, 함께 합류한 프로그래머와 상의해 바이크 어드벤처 안을 냄(지금의 Re:Claim)</li>
+            <li>프로그래머 2인 협업 체계에서 TD의 오더를 받아 개발</li>
+            <li>이동 수단(바이크) 로직 제작 경험</li>
+            <li>정해진 기간(2026.9.22 ~ 11.25) 안에 졸업작품을 완성해 졸업작품 전시회(청강 크로니클)까지 마침</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== 02 핵심 구현 ===== -->
+      <section class="case-section" id="engineering">
+        <div class="case-section__label">
+          <h2>핵심 구현</h2>
+        </div>
+        <div class="case-section__content">
+          <p>바이크 이동 · 에너지 시스템 · 카메라, 탱크 보스, 장애물을 맡았습니다. 아래 다섯 사례는 PIE로 동작을 확인한 것입니다(다섯 번째는 보스전 전체 흐름 기준).</p>
+          <p>2026년 9월 22일부터 11월 25일까지 졸업작품을 완성해야 해서, 핵심 로직과 설계, 검증은 제가 맡고 코드 작성은 대부분 Claude Code에 맡겼습니다. AI가 작성한 코드는 왜 그렇게 짰는지 읽고 확인한 뒤 적용했습니다. 그래도 놓친 문제는 PIE나 팀원 제보로 찾아 원인을 확인했습니다. 사례마다 제가 한 일과 AI가 한 일을 나눠 적었습니다.</p>
+          <article class="impl" id="case-1">
+            <div class="impl__head">
+              <span class="impl__num">사례 01</span>
+              <h3>그립 드리프트 — 속도 방향과 차체 방향을 나눈 구조</h3>
+            </div>
+            <ul class="chips impl__tags"><li class="chip">이동</li><li class="chip">조작감</li></ul>
+            <div class="impl__parts">
+              <div class="impl__part">
+                <h4>문제</h4>
+                <ul class="dash-list">
+                  <li>바이크가 미끄러지며 도는 드리프트를 별도 시스템 없이 자연스럽게 만들어야 했습니다.</li>
+                  <li>이후 꺾은 각도에 비례한 드리프트 감속을 넣었는데, 첫 PIE에서 속도가 줄지 않았습니다.</li>
+                </ul>
+              </div>
+              <div class="impl__part">
+                <h4>고른 방법</h4>
+                <ul class="dash-list">
+                  <li>속도를 벡터로 들고 차체 방향과 따로 둡니다. 매 Tick 그립 처리가 속력은 그대로 두고 속도의 ‘방향’만 차체 앞쪽으로 당깁니다.</li>
+                  <li>드리프트는 그립 값을 바꾸는 것입니다. 평소 그립 8에서 드리프트 그립(C++ 기본값 1.2)으로 섞고, 진입은 즉시, 해제는 천천히 합니다.</li>
+                  <li>슬립각은 45°에서 잘라, 바이크가 팽이처럼 도는 것을 막습니다. 속력은 두고 방향만 되돌리는 안전장치입니다.</li>
+                  <li>작은 각도가 정면에 붙어 슬립각이 0이 되던 문제는, 드리프트 중에만 비율 보간으로 바꿔 고쳤습니다.</li>
+                  <li>감속이 안 먹은 원인은 감속을 앞 성분에만 걸어 스로틀 가속이 메운 것이었습니다. 감속을 전체 수평 속도에 걸고, 꺾인 드리프트 중에는 스로틀 가속을 끄도록 고쳐 두 번째 PIE에서 확인했습니다(<code>a7ce35d</code>).</li>
+                </ul>
+              </div>
+              <div class="impl__part">
+                <h4>결과와 한계</h4>
+                <ul class="dash-list">
+                  <li>드리프트가 별도 시스템이 아니라 ‘그립 값 하나의 변화’가 됐습니다.</li>
+                  <li>드리프트 그립 값은 이후 기획자가 DataAsset에서 조정했습니다. 지금 에셋에 저장된 값은 에디터로 확인하지 않았습니다.</li>
+                </ul>
+              </div>
+            </div>
+            <p class="impl__role"><strong>역할</strong>핵심 구조(속도 벡터 분리 · 그립 · 드리프트 그립 전환)의 설계와 쓸 기술은 제가 정했고, 코드는 드리프트 감속까지 AI가 구현했습니다. 구현된 코드의 검증과 원인 확인 · PIE 확인은 제가 했습니다.</p>
+          </article>
+          <article class="impl" id="case-2">
+            <div class="impl__head">
+              <span class="impl__num">사례 02</span>
+              <h3>작은 턱에서 저절로 뜨는 버그 — ‘밀고 나갈 면’과 ‘기억할 바닥’ 분리</h3>
+            </div>
+            <ul class="chips impl__tags"><li class="chip">충돌</li></ul>
+            <div class="impl__parts">
+              <div class="impl__part">
+                <h4>문제</h4>
+                <p>레벨 디자이너가 맵을 테스트하다 제보했습니다. 점프키를 누르지 않았는데 작은 턱을 넘을 때 바이크가 떴습니다. 점프대는 정상이었습니다.</p>
+              </div>
+              <div class="impl__part">
+                <h4>고른 방법</h4>
+                <ul class="dash-list">
+                  <li>캡슐의 둥근 밑면이 턱 모서리에 걸리면 충돌 법선(<code>Hit.Normal</code>)이 기웁니다. 모서리 높이 e(= 턱 높이 − 바닥 틈 2cm)일 때 cos θ = 1 − e/45 라서(45는 캡슐 반지름, 단위 cm), 계산상 3cm 턱은 12°, 20cm 턱은 53°입니다.</li>
+                  <li>바닥 이동 처리가 이 가짜 경사로 수직 속도를 계산해 ‘점프대를 오르던 중’으로 기억했고, 하루 전에 바꾼 이륙 판정이 다음 Tick에 바이크를 띄웠습니다. 두 기능이 만나서 생긴 버그였습니다.</li>
+                  <li>면을 둘로 나눴습니다. 남은 거리를 밀고 나갈 면(MoveNormal)과, 수직 속도·바닥 기억에 쓰는 면(FloorNormal)입니다. FloorNormal은 밟을 만한 진짜 면일 때만 바꿉니다.</li>
+                </ul>
+              </div>
+              <div class="impl__part">
+                <h4>결과와 한계</h4>
+                <ul class="dash-list">
+                  <li>1 · 3 · 5 · 10 · 20 · 25cm 턱을 126 · 180 km/h로 넘어도 뜨지 않고, 점프대(20~50°, 10° 부스트, 40° 끝 발판)는 그대로 뜨는 것을 확인했습니다(<code>69be012</code>).</li>
+                  <li>이 확인은 당시 속도 기준입니다. 위의 각도 값은 식으로 낸 계산값입니다.</li>
+                </ul>
+              </div>
+            </div>
+            <p class="impl__role"><strong>역할</strong>원인으로 이륙 판정을 먼저 짚은 것과 6가지 높이 확인은 제가 했습니다. 식 정리와 수정 코드는 AI가 작성했습니다.</p>
+          </article>
+          <article class="impl" id="case-3">
+            <div class="impl__head">
+              <span class="impl__num">사례 03</span>
+              <h3>속도감 카메라와 화면 효과 — 속도 비율 하나로 움직이는 카메라</h3>
+            </div>
+            <ul class="chips impl__tags"><li class="chip">포스트 프로세스</li></ul>
+            <div class="impl__parts">
+              <div class="impl__part">
+                <h4>문제</h4>
+                <p>교수진의 첫 번째 지적이 ‘가속이 느껴지지 않아 속도감을 모르겠다’였고, 이 부분을 맡았습니다. 이후 ‘DataAsset 값을 0.00001로 낮춰도 부스터 블러가 심하게 먹힌다’는 문제도 직접 발견했습니다.</p>
+              </div>
+              <div class="impl__part">
+                <h4>고른 방법</h4>
+                <ul class="dash-list">
+                  <li>속도 비율 하나로 카메라 거리 · 높이 · 시야각 · 지연을 정지값과 최고속값 사이에서 보간하고, 목표값을 한 번 더 완충합니다.</li>
+                  <li>시야각은 속도 시야각 + 부스트 시야각 + 충돌 펀치의 합입니다. 속도 시야각을 따로 들어, 부스트가 끝난 뒤 넓은 값이 남지 않게 했습니다.</li>
+                  <li>부스트 시야각은 처음에 4구간 연출(예비 줌인 → 줌아웃 → 정착 → 반동)이었는데, 목표값을 따라가는 방식으로 바꿨습니다. 부스트를 연타해도 되감기지 않습니다.</li>
+                  <li>탁 트인 맵에서는 엔진 모션 블러가 잘 보이지 않아, 화면 가장자리 방사형 블러를 더했습니다.</li>
+                  <li>블러 문제의 원인은 두 가지가 겹친 것이었습니다. 카메라 PostProcess에서 덮어쓰기(bOverride)를 켠 항목은 맵 볼륨보다 나중에 적용돼 그 값이 이기고, 기존 코드가 블러의 출발점을 카메라 기본값(세기 0.5 · 최대 5%)으로 잡고 있었습니다. 0에서 DataAsset 값까지 부스트 비율만큼 오르도록 고쳤습니다(<code>0571efc</code>).</li>
+                </ul>
+              </div>
+              <div class="impl__part">
+                <h4>결과와 한계</h4>
+                <ul class="dash-list">
+                  <li>부스트를 연타해도 시야각이 끊기지 않고 따라가고, 부스트가 끝나면 블러가 속도만큼 남았다가 내려옵니다.</li>
+                  <li>블러 수정은 다음 날 PIE에서 확인했습니다.</li>
+                  <li>완충은 프레임레이트에 따라 결과가 조금 달라지는 근사입니다.</li>
+                </ul>
+              </div>
+            </div>
+            <p class="impl__role"><strong>역할</strong>기본 구조는 AI가 구현했습니다. 4구간 안을 버리고 목표 추종을 고른 결정, 값 판정, 블러 문제 제보와 값을 0.00001로 두고 원인을 드러낸 격리 실험은 제가 했고, 수정 코드는 AI가 작성했습니다.</p>
+          </article>
+          <article class="impl" id="case-4">
+            <div class="impl__head">
+              <span class="impl__num">사례 04</span>
+              <h3>기획자용 바이크 DataAsset과 밸런싱 가이드</h3>
+            </div>
+            <ul class="chips impl__tags"><li class="chip">협업</li></ul>
+            <div class="impl__parts">
+              <div class="impl__part">
+                <h4>문제</h4>
+                <p>‘.cpp 안의 매직넘버는 리뷰 반려 대상’이라는 팀 규칙이 있었고, 기획자가 코드 수정 없이 조작감을 바꿀 수 있어야 했습니다.</p>
+              </div>
+              <div class="impl__part">
+                <h4>고른 방법</h4>
+                <ul class="dash-list">
+                  <li>조작감 수치를 <code>UPrimaryDataAsset</code>으로 뺐습니다. 칸마다 단위 · 범위 제한과 ‘올리면 · 내리면 · 바뀐 이력’ 설명이 붙고, PIE 중에 바꾸면 바로 반영됩니다.</li>
+                  <li>에셋이 비어 있으면 C++ 기본값(CDO)으로 동작하게 해, BeginPlay 전에 값을 조회하다 생기던 크래시를 막았습니다.</li>
+                  <li>조작감 값과, 충돌 계산의 안전 여유 같은 코드 상수를 나눴습니다.</li>
+                  <li>기획자용 밸런싱 문서(1,029줄)에는 목적별 찾기, 디버그 HUD 읽는 법, ‘빈 평지에서 속도를 판단하지 말 것’ 같은 주의가 들어 있습니다.</li>
+                </ul>
+              </div>
+              <div class="impl__part">
+                <h4>결과와 한계</h4>
+                <ul class="dash-list">
+                  <li>기획자가 DataAsset 값을 직접 바꿔 커밋했습니다.</li>
+                  <li>기획자 브랜치에서 조향 · 그립 8칸만 골라 main에 넣었습니다. 통째로 덮으면 그 사이에 맞춘 카메라 값이 되돌아가기 때문입니다(<code>8215fab</code>).</li>
+                </ul>
+              </div>
+            </div>
+            <p class="impl__role"><strong>역할</strong>기획자 값을 칸 단위로 골라 넣은 병합 판단은 제가 했습니다. 코드 구현과 밸런싱 문서 정리는 AI가 했습니다.</p>
+          </article>
+          <article class="impl" id="case-5">
+            <div class="impl__head">
+              <span class="impl__num">사례 05</span>
+              <h3>탱크 보스 패턴 선택기와 단계별 DataAsset</h3>
+            </div>
+            <ul class="chips impl__tags"><li class="chip">보스 AI</li></ul>
+            <div class="impl__parts">
+              <div class="impl__part">
+                <h4>문제</h4>
+                <p>기획 요청으로, 보스의 코어 단계(1 · 2 · 3단계)마다 쓸 패턴과 쿨타임 · 우선순위를 기획자가 값으로 조정할 수 있어야 했습니다.</p>
+              </div>
+              <div class="impl__part">
+                <h4>고른 방법</h4>
+                <ul class="dash-list">
+                  <li>단계마다 쓸 패턴, 패턴별 쿨타임 · 우선순위, 단계 공용 쿨타임, 단계 시작 패턴을 DataAsset 배열로 둡니다.</li>
+                  <li>쿨타임이 끝난 패턴을 모아 섞은 뒤 우선순위로 안정 정렬합니다. 그래서 같은 순위 안에서는 무작위가 되고, 지금 쓸 수 없으면 다음 패턴으로 넘어갑니다.</li>
+                  <li>패턴이 끝나든 스턴 · 단계 전환 · 사망으로 취소되든 한 곳에서 쿨타임과 공용 쿨타임을 겁니다. 남은 쿨타임이 공용 쿨타임보다 짧으면 공용 쿨타임만큼 늘립니다.</li>
+                  <li>포탄 한 방이 두 단계를 한꺼번에 넘지 못하게 단계 경계에서 피해를 잘랐습니다.</li>
+                </ul>
+              </div>
+              <div class="impl__part">
+                <h4>결과와 한계</h4>
+                <ul class="dash-list">
+                  <li>기획 팀원이 코드 수정 없이 DataAsset과 Blueprint 값으로 보스를 밸런싱했습니다.</li>
+                  <li>PIE로 확인한 것은 보스전 전체 흐름입니다. 패턴의 세부 순서는 코드가 연결된 것까지만 확인했습니다.</li>
+                  <li>재시도 · 검증 골격은 팀원이 먼저 만든 보스 1.0에서 이어받았습니다.</li>
+                </ul>
+              </div>
+            </div>
+            <p class="impl__role"><strong>역할</strong>구조는 기획 요청에 대한 제 답에서 나왔고, 코드는 AI가 구현했습니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== 03 검증 ===== -->
+      <section class="case-section" id="verification">
+        <div class="case-section__label">
+          <h2>검증과 결과</h2>
+        </div>
+        <div class="case-section__content">
+          <h3 class="sub-h">헤드리스 회귀 검사</h3>
+          <p>팀원이 만든 보스 회귀 검사(62개)를 이어받아 492개로 넓혔습니다(2026-11-21). 빈 게임 월드에 실제 보스 · 바이크 이동 · 장애물 · 위젯 클래스를 띄워 고정 간격으로 Tick하고 PASS / FAIL을 셉니다. 커밋 전에 직접 실행하고, 결과 수치를 커밋 메시지에 남겼습니다.</p>
+          <h3 class="sub-h">수치로 비교한 것</h3>
+          <p>전후를 수치로 비교한 것은 탱크 보스의 주행 하나입니다. 중간에 멈췄다가 다시 계산해 움직이던 주행을 가감속과 부드러운 조향으로 바꿨고, 경로로 돌아올 때 0.1초 사이 회전 속도 변화가 최대 35.7 → 9.0 °/s로 줄었습니다. 헤드리스 측정값이고, 이후 PIE로도 확인했습니다.</p>
+          <h3 class="sub-h">한계</h3>
+          <ul class="dash-list">
+                  <li>회귀 검사는 수동 실행이고 CI는 없습니다. 검사 수는 커버리지가 아니고, 헤드리스 통과가 PIE 확인을 대신하지 않습니다.</li>
+                  <li>턱 각도처럼 식으로 낸 값은 계산값이고 실측이 아닙니다.</li>
+                  <li>DataAsset에 지금 저장된 값은 에디터로 확인하지 않았습니다.</li>
+                </ul>
+        </div>
+      </section>
+
+      <!-- ===== 04 회고 ===== -->
+      <section class="case-section" id="reflection">
+        <div class="case-section__label">
+          <h2>돌아보며</h2>
+        </div>
+        <div class="case-section__content">
+          <p>실수에서 규칙을 만든 두 가지입니다.</p>
+          <ul class="dash-list">
+                  <li>새로 만든 파일의 익명 네임스페이스 상수가 다른 PC에서만 빌드를 깨뜨렸습니다(C2374). 적응형 유니티 빌드라 고친 PC에서는 보이지 않았습니다. 상수 이름에 파일 앞말을 붙이고, 커밋 전에 적응형 유니티를 끈 빌드를 돌리는 규칙을 만들었습니다.</li>
+                  <li>팀 병합에서 바이크 Blueprint의 부스트 이펙트가 옛 판으로 덮인 것을 PIE로 발견했습니다. 이후 병합 때 한쪽이 빠진 바이너리 에셋을 찾는 절차를 규칙으로 만들었고, 실제로 257개를 확인해 빠진 6개 중 3개를 되살렸습니다.</li>
+                </ul>
+        </div>
+      </section>
+      </div><!-- /.case-main -->
+      </div><!-- /.case-layout -->
+
+      <!-- 다른 프로젝트 — 이 쪽을 뺀 두 프로젝트를 메인 카드와 같은 썸네일로 둔다. 한 방향(Next 한 칸)으로만 넘기지 않는다.
+           그림은 꾸밈이라 alt 를 비운다(이름이 링크 글이다). 장르는 각 쪽 요약 칸의 값과 같게 둔다 (2026-12-10 상욱 요청) -->
+      <nav class="more" aria-label="다른 프로젝트">
+        <p class="more__title">다른 프로젝트</p>
+        <ul class="more__list">
+          <li>
+            <a class="more__card" href="deaths-hand.html" data-game="deaths-hand">
+              <img class="more__img" src="../assets/thumb-deaths-hand.jpg" alt="" width="2400" height="1500" loading="lazy">
+              <span class="more__text"><strong class="more__name">Death&#39;s Hand</strong><span class="more__genre">3인칭 RPG</span></span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="more__card" href="marchen.html" data-game="marchen">
+              <img class="more__img" src="../assets/thumb-marchen.jpg" alt="" width="1245" height="778" loading="lazy">
+              <span class="more__text"><strong class="more__name">Project: Märchen</strong><span class="more__genre">바디캠 FPS 호드 슈터</span></span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <footer class="footer">
+        <span>© <span data-year>2026</span> 김상욱 Kim Sang Wook</span>
+        <a href="#main">맨 위로 ↑</a>
+      </footer>
+    </div>
+  </main>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

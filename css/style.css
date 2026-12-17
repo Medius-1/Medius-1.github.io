@@ -1,0 +1,1283 @@
+/* =========================================================
+   김상욱 포트폴리오 — 공통 스타일
+   색 조합: Black + Electric Blue + Neon Purple (2026-11-19 상욱 요청)
+   색을 바꾸고 싶으면 아래 :root 의 값만 고치면 사이트 전체에 적용된다.
+   ========================================================= */
+
+:root {
+  /* 바탕 — 완전한 검정(#000)은 글자가 번져 보여서 아주 살짝 푸른 검정을 쓴다 */
+  --bg: #050508;
+  --bg-raised: #0b0b13;
+  --surface: #10101b;
+  --line: #20212f;
+
+  /* 글자 — 본문은 네온색을 쓰지 않는다(오래 읽으면 눈이 피곤하다) */
+  --text: #eceef6;
+  --muted: #9aa0b6;
+
+  /* 강조색 — 색마다 맡는 뜻이 있다 (2026-12-09, A6 = 디자인 검토 D4)
+     파랑: 누르면 어딘가로 가는 것(링크 · 버튼 · 마우스를 올린 카드와 상자의 테두리). 번호 · 라벨 · 코드처럼 누를 수 없는 것에는 쓰지 않는다.
+     보라: 읽기 길잡이(사례 소제목 h4, 목록 · 목차의 불릿 막대), 로고 점, 파랑→보라 그라데이션에 쓴다.
+       소개 쪽 '일하는 방식' 상자 위 색 줄은 A10 ① 에서 지웠다
+     게임 색(2026-12-10): 게임 상세 쪽에서는 보라가 맡던 읽기 길잡이 · 화면 뒤 빛 · 그라데이션을 그 게임 그림에서 뽑은 두 색으로 바꾼다.
+       메인 · 다른 프로젝트 카드 위의 3px 줄도 그 두 색이다(아래 '게임 색' 블록). 누를 수 있다는 표시(파랑)는 어디서나 그대로다
+     라벨과 번호는 회색(--muted)이다. 요약 칸 이름 · 카드 정보 이름과 같다 */
+  --blue: #2d6bff;      /* Electric Blue — 버튼 · 선 · 빛 */
+  --blue-hi: #6f9bff;   /* 검정 바탕 위 글자용(더 밝게) */
+  --purple: #b026ff;    /* Neon Purple — 그라데이션 · 불릿 막대 */
+  --purple-hi: #cf7bff; /* 검정 바탕 위 글자용 */
+  --grad: linear-gradient(100deg, var(--blue) 0%, var(--purple) 100%);
+  /* 읽기 길잡이 색 · 그라데이션 · 화면 뒤 빛. 사이트 자체(메인 · 소개)는 이 값(보라 · 파랑→보라) 그대로,
+     게임 상세 쪽과 게임 카드에서는 '게임 색' 블록이 그 게임 값으로 바꾼다 (2026-12-10) */
+  --guide: var(--purple);
+  --guide-hi: var(--purple-hi);
+  --guide-grad: var(--grad);
+  --glow-a: rgba(45, 107, 255, 0.20);
+  --glow-b: rgba(176, 38, 255, 0.15);
+
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-display: "Space Grotesk", var(--font-body);
+  /* 고정폭 글꼴에는 한글이 없다. 코드 상자의 한글 주석 같은 글자가 시스템 고정폭 글꼴(굴림체 등)로
+     그려지지 않게, 일반 이름 monospace 앞에 본문 글꼴을 둔다 (2026-12-08)
+     그 앞에는 운영체제마다 있는 고정폭 글꼴(Menlo · Consolas · DejaVu · Liberation)을 둔다.
+     웹 글꼴 JetBrains Mono 를 못 받았을 때 영문 · 숫자가 본문 글꼴(비례폭)로 넘어가지 않게 하려는 것이다.
+     이 고정폭 글꼴들에는 한글이 없어서 한글은 그대로 본문 글꼴로 넘어간다.
+     코드 상자 · 본문 속 짧은 코드도 이 목록을 쓴다
+     처음에는 상세 쪽 그림 캡션의 '플레이 영상' 때문에 넣었다. 그 캡션은 2026-12-09 A5 로 지웠다 */
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono",
+    "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", monospace;
+
+  --wrap: 1120px;
+  --gutter: 24px;
+  --radius: 14px;
+  /* 둥근 모서리는 세 값만 쓴다 (2026-12-09, A7 ④ = 디자인 검토 D6 ④)
+     14(--radius): 바깥 상자 · 카드 · 흐름 칸 / 999: 알약(버튼 · 딱지 · 메뉴)
+     8: 상자 안의 것(사례 사진 · 코드 상자 — 휴대폰에서는 사례 상자를 벗기지만(A9) 그대로 8) · 본문 속 짧은 코드 · 건너뛰기 링크, 그리고 제 모서리가 없는 것(글 링크 등)의 포커스 테두리.
+        버튼 · 카드처럼 제 모서리가 있는 것은 포커스 테두리도 제 모서리(999 · 14)를 따른다(같은 특이성이라 뒤 규칙이 이긴다)
+     맨 위 그림 테두리 안쪽(메인 첫 화면 · 상세 쪽)의 13(14 − 1)과 코드 상자 포커스 안쪽의 7(8 − 1)은 바깥 모서리에 맞춘 값이라 따로 센다 */
+  /* 글자 크기는 다섯 단계만 쓴다 (2026-12-09, A8 ④ = 디자인 검토 D7 ④)
+     13: 이름표 · 번호 · 딱지 · 바닥글 · 코드 상자 이름 · 사례 사진 설명
+     15: 버튼 · 메뉴 · 링크 글 · 사례 상자 안 글 · 메인 카드 글 · 메인 첫 화면 연도 줄 · 역할 줄 · 흐름 칸 · 사실 칸 보충 설명
+     17: 본문(휴대폰 16). 메인 첫 화면 문단 · 소개 쪽 '일하는 방식' 글 · 사실 칸 값 · 요약 칸 값 · 목차 첫 줄도 여기다
+     20: 작은 제목(h3) · 상세 쪽 첫 문단 / 26: 구역 제목(h2)
+     예전 값은 가장 가까운 단계로 옮겼다. 14 · 16 처럼 두 단계 가운데인 것은 '읽는 문장 · 누르는 것은 위로, 이름표 · 작은 정보는 아래로' 옮겼다.
+     '주요 경험' 같은 작은 제목(18)은 본문보다 커야 해서 20 으로, 휴대폰 사례 제목(18)도 20 으로 뒀다
+     사례 상자 안 작은 제목(문제 · 고른 방법 · 결과와 한계)은 이름표지만, 아래 글과 같은 15 로 두고 보라 · 굵기로 가른다
+     단계 밖: 쪽 제목(h1)과 메인 연락처 제목(화면 폭 따라 커짐), 로고 22, 코드 상자 13 · 12.5(디자인 검토 D5), 본문 속 짧은 코드 0.88em,
+       HTML 에 없는 .about__text h3
+     바닥글의 '맨 위로' 링크는 바닥글과 같은 13 이다. 누르는 자리가 24px 보다 조금 낮지만 둘레에 다른 링크가 없다 */
+  /* 값은 rem 으로 적는다. 브라우저 설정의 '글꼴 크기'를 키운 사람에게 글자도 함께 커진다. 기본 설정(16)에서는 오른쪽 px 와 같다 (2026-12-16 애플 리뷰 E14) */
+  --fs-small: 0.8125rem; /* 13px */
+  --fs-ui: 0.9375rem;    /* 15px */
+  --fs-body: 1.0625rem;  /* 17px */
+  --fs-h3: 1.25rem;      /* 20px */
+  --fs-h2: 1.625rem;     /* 26px */
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+/* 부드러운 스크롤(scroll-behavior: smooth)은 뺐다. 쪽 안 링크(목차 · '맨 위로' · '프로젝트 보기 ↓' 등)를 누르거나, 다른 쪽에서 #주소로 오거나,
+   Tab 으로 화면 밖 링크로 옮길 때 화면이 0.4~1.5초 미끄러졌다. 이제 바로 그 자리로 간다 (2026-12-15 애플 리뷰 E4) */
+/* 어두운 사이트라고 브라우저에 알린다. 코드 상자의 가로 스크롤 막대가 흰 바탕으로 그려지지 않게 한다 (2026-12-08) */
+html {
+  color-scheme: dark;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%; /* iPhone 을 가로로 돌릴 때 글자가 저절로 커지지 않게 (2026-12-16 애플 리뷰 E21) */
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.75;
+  word-break: keep-all;       /* 한글이 낱말 중간에서 끊기지 않게 */
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 화면 뒤쪽의 은은한 빛 — 첫째 색은 왼쪽 위, 둘째 색은 오른쪽. 사이트는 파랑 · 보라, 게임 상세 쪽은 그 게임의 두 색 (2026-12-10) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(620px 420px at 12% -6%, var(--glow-a), transparent 70%),
+    radial-gradient(560px 460px at 96% 22%, var(--glow-b), transparent 70%);
+}
+
+/* height: auto 가 없으면 html 의 height 속성 값(픽셀)이 그대로 쓰여 그림이 세로로 늘어난다 */
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+:focus-visible {
+  outline: 2px solid var(--blue-hi);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 16px;
+  top: 16px;
+  z-index: 100;
+  background: var(--blue);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+/* 화면에는 안 보이고 화면 읽기 프로그램에만 읽히는 글. 새 탭 링크의 '(새 탭)' 안내에 쓴다.
+   눈에 보이는 '↗'는 읽지 않게 따로 숨긴다 (2026-12-15 애플 리뷰 E7) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- 작은 라벨 — 지금은 Next 상자의 'Next' 에만 쓴다 ----------
+   대문자 · 넓은 자간 · 고정폭 글꼴을 빼고 본문 글꼴로 쓴다. 메인 연락처의 'CONTACT' 라벨은 지웠다 (2026-12-09, A7 ⑤ = 디자인 검토 D6 ⑤) */
+.eyebrow {
+  font-size: var(--fs-small);
+  color: var(--muted); /* 라벨이라 회색. Next 상자 라벨을 보라로 칠하던 .eyebrow--purple 은 지웠다 (2026-12-09, A6) */
+}
+
+/* ---------- 상단 메뉴 ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(5, 5, 8, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px; /* 브라우저 글꼴 크기를 키우면 함께 커진다. 아래 펼침 칸 둘은 100% 로 이 높이를 따른다 (2026-12-16 애플 리뷰 E14) */
+}
+.logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.375rem; /* 22px */
+  letter-spacing: -0.02em;
+}
+.logo span { color: var(--purple-hi); }
+.nav__links { display: flex; gap: 6px; align-items: center; }
+.nav__links a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: var(--fs-ui);
+  color: var(--muted);
+  transition: color 0.2s, background 0.2s;
+}
+/* 마우스 올림 모양은 마우스가 있는 기기에서만 보인다. 휴대폰은 누른 뒤에도 :hover 가 남아서
+   다른 쪽에 갔다 돌아오면 버튼이 뜬 채 빛나거나 테두리가 파란 채로 남을 수 있었다.
+   이 파일의 :hover 규칙은 모두 같은 조건 안에 둔다. 키보드 포커스 모양은 조건 밖에 둔다 (2026-12-15 애플 리뷰 E8) */
+@media (hover: hover) and (pointer: fine) {
+  .nav__links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+}
+.nav__toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 999px; /* 메뉴 버튼도 다른 버튼처럼 알약 (A7 ④) */
+  padding: 8px 12px;
+  font: inherit;
+  font-size: var(--fs-ui);
+  cursor: pointer;
+}
+/* 메뉴 줄은 늘 화면 맨 위에 붙어 있는데, html 의 scroll-padding-top(84px) 때문에 브라우저가 메뉴 줄 링크 · 버튼에
+   포커스가 오면 '가려졌다'고 보고 쪽을 위로 올렸다(768 폭에서 Tab 한 번에 522px). 메뉴 줄 자체의 링크 · 버튼만 그 84px 를 되돌린다.
+   펼친 목차 칸 안의 링크는 넣지 않는다 — 칸이 넘치는 낮은 화면(휴대폰 가로)에서 칸이 스스로 스크롤해 그 줄을 보여 줘야 한다
+   (2026-12-15 애플 리뷰 E1) */
+.nav__inner > :is(a, button),
+.nav__links a { scroll-margin-top: -84px; }
+
+/* ---------- 버튼 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: var(--fs-ui);
+  border: 1px solid transparent;
+  transition: border-color 0.2s, background 0.2s;
+}
+.btn--primary {
+  background: var(--grad);
+  background-origin: border-box; /* 없으면 그라데이션이 투명한 테두리 1px 에서 처음부터 다시 시작해, 왼쪽 끝에 보라 · 오른쪽 끝에 파랑 줄이 생긴다 (2026-12-16) */
+  color: #fff;
+}
+/* 마우스를 올리면 테두리만 연한 파랑이 된다. 예전의 2px 뜸과 파랑 · 보라 빛은 뺐다 —
+   카드와 같은 규칙이고(2026-12-10), 움직임 줄이기를 켜도 2px 가 한 번에 떴다 (2026-12-16 애플 리뷰 E16 = A6 ④-나의 나머지) */
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover { border-color: var(--blue-hi); }
+}
+.btn--ghost { border-color: var(--line); color: var(--text); }
+/* 마우스를 올리면 테두리와 바탕이 파랑으로 바뀐다. 예전에는 보라였다 (2026-12-09, A6 ④-가) */
+@media (hover: hover) and (pointer: fine) {
+  .btn--ghost:hover { border-color: var(--blue); background: rgba(45, 107, 255, 0.10); }
+}
+
+/* ---------- 태그(알약 모양) ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--fs-small);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ---------- 첫 화면 ---------- */
+.hero { padding: 88px 0 72px; }
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 56px;
+  align-items: center;
+}
+/* 첫 화면: 페이지 이름 h1 → 작은 줄(이름 · 직군) → 사실 한 문단 (2026-12-07 구호 · 강점 칩을 뺐고, 순서를 소개 페이지와 맞췄다) */
+.hero__meta,
+.case-hero__meta { font-size: var(--fs-ui); font-weight: 500; color: var(--muted); }
+.hero h1 {
+  font-size: clamp(2.125rem, 5vw, 3.375rem); /* 34 ~ 54px */
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  margin: 0 0 14px;
+}
+/* 메인 첫 화면 문단은 본문 크기(17, 휴대폰 16)다. 20 은 너무 크다는 상욱 요청으로 한 단계 내렸다 (2026-12-09) */
+.hero__lead { font-size: var(--fs-body); color: var(--muted); max-width: 34em; margin-top: 22px; }
+.hero__lead strong { color: var(--text); font-weight: 600; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+
+/* 첫 화면 소개 입구 카드 (2026-12-10, 상욱: Re:Claim 사진을 빼고 '소개 보기'가 너무 작아 누를 것 같지 않다).
+   제목 '소개와 만든 게임'의 '소개' 쪽이다. 소개 쪽의 진짜 내용(일하는 방식 세 이야기 제목)을 미리 보여 줘 누를 까닭을 만든다.
+   모양은 메인 프로젝트 카드와 같은 말로 쓴다: 바탕 · 테두리 · 모서리 14, 마우스 · 키보드면 테두리만 파랑, 아래 파란 '자세히 보기'.
+   세 줄 앞 보라 짧은 막대는 읽기 길잡이(A6) — 순서가 있는 것이 아니라 번호는 달지 않는다 */
+.intro-card {
+  position: relative; /* 제목 링크가 카드 전체를 덮는 기준 */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px 28px 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.25s;
+}
+/* 키보드로 골랐을 때만, 서서히가 아니라 바로 파래진다. :focus-within 은 마우스로 누른 뒤에도 남아서, 새 탭에서 돌아오면 카드에 테두리가 그대로였다.
+   :has 를 모르는 브라우저는 아래 .pcard 쪽의 @supports 가 맡는다 (2026-12-16 애플 리뷰 E15) */
+.intro-card:has(:focus-visible) { border-color: rgba(45, 107, 255, 0.7); transition: none; }
+@media (hover: hover) and (pointer: fine) {
+  .intro-card:hover { border-color: rgba(45, 107, 255, 0.7); }
+}
+.intro-card:has(.intro-card__link:focus-visible) { outline: 2px solid var(--blue-hi); outline-offset: 3px; }
+.intro-card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.intro-card__link:focus-visible { outline: none; } /* 테두리는 카드에 그린다(위 :has) */
+.intro-card__head { display: grid; gap: 6px; }
+.intro-card__title { font-size: var(--fs-h2); line-height: 1.3; letter-spacing: -0.02em; font-weight: 700; }
+.intro-card__desc { color: var(--muted); font-size: var(--fs-ui); }
+.intro-card__list { gap: 12px; }
+/* 이야기 제목이라 흰 글 · 굵게. 뒤에 나오는 대시 목록의 회색(.dash-list li)이 같은 세기라 이겨서 회색으로 나왔다 —
+   앞에 .intro-card 를 붙여 더 세게 쓴다 (2026-12-16 애플 리뷰 E24) */
+.intro-card .intro-card__list li { color: var(--text); font-weight: 600; }
+.intro-card__more { font-weight: 600; font-size: var(--fs-ui); color: var(--blue-hi); }
+@media (max-width: 640px) {
+  .intro-card { padding: 22px 20px 20px; gap: 16px; }
+}
+/* (나) 넓은 띠 (2026-12-10 상욱이 고름): 넓은 화면에서 첫 화면을 한 칸으로 두고, 소개 카드를 글 아래에 가로로 길게 둔다.
+   첫 줄 = 제목 · 설명(왼쪽)과 링크 글(오른쪽), 둘째 줄 = 세 이야기를 같은 폭 세 칸으로.
+   처음 시안(제목 · 세 이야기 · 링크 글을 한 줄에)은 1024px 에서 이야기 제목이 '책임감' · '활용'만 다음 줄로 떨어졌다 */
+@media (min-width: 901px) {
+  .hero__grid { grid-template-columns: 1fr; gap: 40px; }
+  .intro-card--wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 22px 40px;
+  }
+  /* 칸을 직접 정한다. 자동 배치에 맡기면 링크 글이 세 이야기 다음 셋째 줄 왼쪽으로 내려갔다 */
+  .intro-card--wide .intro-card__head { grid-column: 1; grid-row: 1; }
+  .intro-card--wide .intro-card__more { grid-column: 2; grid-row: 1; padding-top: 4px; } /* 제목(26px) 첫 줄 높이에 맞춘다 */
+  .intro-card--wide .intro-card__list { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+}
+/* 넓은 화면(901px 이상)에서 첫 화면 위아래 여백과, 바로 아래 '참여한 프로젝트' 구역의 위 여백 · 제목 아래 여백을 줄인다.
+   1440 폭에서 카드 제목이 1057 · 1007 · 1007px 에서 871px 로 올라와 셋이 나란히 선다(딱지를 옮긴 것과 함께).
+   메인 쪽은 2621 → 2438px (2026-12-08, A2 = 디자인 검토 D1 ①②).
+   (A2 당시 숫자다. 같은 날 카드 글을 그림 위로 올리고(A4 ④) '소개'를 첫 화면에 합친 뒤로는 제목 772px, 쪽 2033px.
+    A7 · A8 ④ · 첫 화면 글자 줄이기 · A10 메인 바닥글(2026-12-09) 뒤 지금은 1440 에서 카드 제목 714px, 쪽 1821px 이다)
+   900px 이하는 아래 '좁은 화면' 규칙(.hero 56px · .section 72px)을 그대로 쓴다.
+   .hero 는 위 기본 규칙보다 뒤에 있어서 이기고, 나머지 둘은 선택자가 더 구체적이라 이긴다 */
+@media (min-width: 901px) {
+  .hero { padding: 56px 0 40px; }
+  .hero + .section { padding-top: 48px; }
+  .hero + .section .section__head { margin-bottom: 24px; }
+}
+
+/* 상세 쪽 맨 위 그림 — 테두리 1px 그라데이션 선. 게임 쪽에서는 그 게임의 두 색이다 (2026-12-10) */
+.frame {
+  position: relative;
+  border-radius: var(--radius);
+  padding: 1px;
+  background: var(--guide-grad);
+}
+.frame__inner {
+  border-radius: calc(var(--radius) - 1px);
+  overflow: hidden;
+  background: var(--bg-raised);
+}
+.frame img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+/* 그림 아래 캡션(.frame__caption)은 메인 첫 화면 그림에만 남아 있다가, 2026-12-10 그 그림을 빼면서 규칙도 지웠다.
+   되살리려면 백업(backup-2026-12-10-hero)의 css 에서 가져온다 */
+
+/* ---------- 섹션 공통 ---------- */
+.section { padding: 96px 0; border-top: 1px solid var(--line); }
+.section__head { margin-bottom: 48px; max-width: 40em; }
+.section__head h2 {
+  font-size: var(--fs-h2); /* 상세 · 소개 쪽 구역 제목과 같은 크기. 예전 30~46px 은 첫 화면 h1(34~54px)과 다퉜다 (2026-12-09, A8 ③ = 디자인 검토 D7 ③)
+                      굵기 · 자간 · 줄 높이도 그 제목들(.case-section__label h2)과 맞췄다 (A8 ④) */
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin: 0 0 14px; /* 위 12px 은 예전에 지운 라벨 자리의 흔적이라 뺐다 (A8, A7 검토에서 찾음) */
+}
+.section__head p { color: var(--muted); }
+
+/* ---------- 카드 정보 목록(기간 · 장르 · 팀 · 엔진)과 화살표 링크 ---------- */
+.meta { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; font-size: var(--fs-ui); }
+/* 한글 라벨은 고정폭 글꼴에서 글자 사이가 벌어져 보여서 본문 글꼴을 쓴다 */
+.meta dt {
+  font-size: var(--fs-small);
+  color: var(--muted);
+  padding-top: 2px;
+}
+.link-arrow {
+  font-weight: 600;
+  font-size: var(--fs-ui);
+  color: var(--blue-hi);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s, color 0.2s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .link-arrow:hover { border-color: currentColor; }
+}
+/* 메인 카드의 '플레이 영상 ↗'도 다른 링크처럼 파랑이다. 보라로 칠하던 .link-arrow--purple 은 지웠다 (2026-12-09, A6) */
+
+/* ---------- 소개 ---------- */
+.about__grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 56px;
+  align-items: start;
+}
+.about__text h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem); /* 24 ~ 32px */
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin: 20px 0 18px;
+}
+.about__text p { color: var(--muted); max-width: 38em; }
+.about__text p + p { margin-top: 14px; }
+/* 굵은 글씨는 확인할 수 있는 사실에만 쓴다 (2026-12-07) */
+.about__text strong { color: var(--text); font-weight: 600; }
+/* 소개 쪽 맨 위와 메인 첫 화면의 "언제 · 어떤 장르 · 무엇을" 세 줄 */
+.years { display: grid; gap: 10px; margin-top: 22px; max-width: 38em; color: var(--muted); }
+/* 메인 첫 화면의 연도 세 줄은 15 로 한 단계 작게 둔다(상욱 요청, 2026-12-09). 소개 쪽 연도 줄은 본문 크기 그대로다 */
+.hero .years { font-size: var(--fs-ui); }
+.years li { display: grid; grid-template-columns: 4.2em 1fr; gap: 12px; }
+.years__when { font-variant-numeric: tabular-nums; }
+.years strong { color: var(--text); font-weight: 600; }
+/* 장르 옆 엔진 버전 '(UE 5.7)'. 'UE'와 숫자가 줄 끝에서 갈라지지 않게 한 덩어리로 둔다 (2026-12-09 상욱 요청).
+   'Unreal Engine 5.7'로 길게 쓰면 메인 첫 화면에서 1440 폭에도 줄이 접혀서 짧은 이름을 쓴다(연도 줄이 17px 일 때 잰 것) */
+.years__engine { white-space: nowrap; }
+/* 장르 링크: 밑줄을 옅게 깔아 누를 수 있다는 것만 보여 준다 */
+/* 소개 쪽 '일하는 방식' 셋째 이야기의 게임 이름 링크도 같은 모양이다 (2026-12-09, A10 ⑦) */
+.years a,
+.mind__card a,
+.flow a { border-bottom: 1px solid rgba(154, 160, 182, 0.4); transition: border-color 0.2s; }
+@media (hover: hover) and (pointer: fine) {
+  .years a:hover,
+  .mind__card a:hover,
+  .flow a:hover { border-color: currentColor; }
+}
+/* Death's Hand 전투 흐름 칸 이름 링크도 같은 모양이다(흰 굵은 글 + 회색 밑줄) (2026-12-09, A12 ①) */
+/* 좁은 화면에서는 "무엇을"을 장르 아래 줄로 내려 어색하게 접히지 않게 한다 */
+@media (max-width: 640px) {
+  .years__sep { display: none; }
+  .years__what { display: block; }
+}
+.about__text .about__links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 22px; }
+/* 연락 링크 셋의 누르는 자리를 높이 27 → 35px 로. 보이지 않는 덮개를 위아래 4px 만 붙인다 — 9px 면 360 · 320 폭에서 둘째 줄로 접힌 링크와 겹친다.
+   마우스를 올렸을 때 밑줄(테두리) 자리는 그대로다 (2026-12-15 애플 리뷰 E2) */
+.about__text .about__links a { position: relative; }
+.about__text .about__links a::before { content: ""; position: absolute; inset: -4px 0; }
+
+.sub-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 72px 0 26px;
+}
+.sub-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+/* 소개 쪽 구역 이름(h2) — 상세 쪽 구역 제목과 같은 크기 (2026-12-07) */
+.sub-head__ko { font-size: var(--fs-h2); letter-spacing: -0.02em; line-height: 1.3; }
+
+/* '일하는 방식' 세 이야기 — 상자(바탕 · 테두리 · 둥근 모서리 · 안 여백)를 빼고 위에서 아래로 쌓는다.
+   문단 폭은 위 소개 글과 같은 38em 이다. 세 칸일 때는 한 줄이 짧고 줄 수가 많았다 (2026-12-09, A10 ②③ = 디자인 검토 D10 ②③) */
+.mind { display: grid; gap: 40px; }
+/* 상자 위에 있던 짧은 색 줄(파랑 · 그라데이션 · 보라)은 상자와 함께 지웠다. 상자가 없으면 쪽 폭만큼 긴 가로줄이 된다 (A10 ①) */
+
+/* 제목 위 8px 은 지운 색 줄 아래 여백이었다. 빼서 이야기 사이 40px, 첫 이야기는 '학력과 기술'처럼 구역 제목 바로 아래에 둔다
+   (2026-12-09, A10 검토 뒤 상욱 "둘 다 해") */
+.mind__card h3 { font-size: var(--fs-h3); line-height: 1.4; margin: 0 0 12px; letter-spacing: -0.01em; } /* 줄 높이 · 자간은 사례 제목(.impl h3)과 같다 (2026-12-16 애플 리뷰 E25) */
+.mind__card p { color: var(--muted); font-size: var(--fs-body); max-width: 38em; }
+.mind__card p + p { margin-top: 12px; } /* 한 이야기에 문단이 둘 이상일 때 띄운다 */
+/* 게임 이름 링크는 글자를 흰색으로 해 둘레 회색 글과 구분한다. 연도 줄 링크도 흰 글이다. 밑줄 규칙은 .years a 와 함께 쓴다 (같은 날) */
+.mind__card a { color: var(--text); }
+
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 20px; } /* 묶음 사이 32px (2026-12-09, A10 ④) */
+.fact h3 {
+  font-size: var(--fs-small);
+  color: var(--muted); /* 칸 이름이라 회색 (2026-12-09, A6) */
+  margin: 0 0 4px; /* 이름이 자기 값에 붙어 보이게 10 → 4 (A10 ④) */
+  font-weight: 600;
+}
+.fact p { font-size: var(--fs-body); }
+.fact small { display: block; color: var(--muted); font-size: var(--fs-ui); margin-top: 2px; }
+
+/* ---------- 연락처 ---------- */
+/* 상자(테두리 · 바탕 · 둥근 모서리)는 뺐다. 위는 구역 여백이 띄우고, 아래만 바닥글과 띄운다 (2026-12-09, A7 ③ = 디자인 검토 D6 ③) */
+.contact {
+  padding: 0 0 56px;
+  text-align: center;
+}
+.contact h2 {
+  font-size: clamp(1.75rem, 4.4vw, 2.75rem); /* 28 ~ 44px */
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  margin: 0 0 14px; /* 위 'CONTACT' 라벨을 지워 위 여백도 뺐다 (A7 ⑤) */
+}
+.contact p { color: var(--muted); }
+.contact__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+/* 메인 쪽 바닥글 아래 빈 곳도 소개 · 상세 쪽과 같은 84px 로 (A10 ⑥ 덧붙임) */
+#contact { padding-bottom: 40px; }
+
+.footer {
+  padding: 32px 0 44px;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- 사례 상세 페이지 ---------- */
+.case-hero { padding: 64px 0 48px; }
+.back { font-size: var(--fs-ui); color: var(--muted); }
+/* 누르는 자리를 높이 18 → 44px 로. 메인 카드 '플레이 영상'처럼 보이지 않는 덮개를 위아래로 13px 씩 붙여서 글 · 자리 · 포커스 테두리는 그대로다 (2026-12-15 애플 리뷰 E2) */
+.back { position: relative; }
+.back::before { content: ""; position: absolute; inset: -13px 0; }
+@media (hover: hover) and (pointer: fine) {
+  .back:hover { color: var(--text); }
+}
+.case-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 4.75rem); /* 40 ~ 76px */
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  margin: 28px 0 14px;
+}
+.case-hero__lead { font-size: var(--fs-h3); color: var(--muted); max-width: 36em; }
+/* 소개 페이지 제목 "소개" — 프로젝트 3쪽 제목(76px)보다 작게, 메인 첫 화면 제목과 같은 크기 */
+.case-hero--about h1 {
+  font-family: var(--font-body);
+  font-size: clamp(2.125rem, 5vw, 3.375rem); /* 34 ~ 54px */
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  margin-top: 28px;
+}
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 40px 0;
+}
+.summary div { background: var(--surface); padding: 20px 22px; }
+.summary dt {
+  font-size: var(--fs-small);
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.summary dd { font-weight: 600; font-size: var(--fs-body); }
+/* 플레이 영상 버튼(Re:Claim 은 회색 '영상 준비 중' 한 줄)을 요약 칸 바로 아래에 둔다.
+   영상 입구가 그림 캡션 · 목차 · 아래 구역 세 곳에 있던 것을 여기 하나로 모았다 (2026-12-09, A5 = 디자인 검토 D3 ①②)
+   위 여백은 요약 칸의 아래 여백(40px)이 맡는다 */
+.case-hero__video { margin: 0 0 24px; }
+.case-hero__video--none { color: var(--muted); }
+
+.case-body { padding-bottom: 40px; }
+/* 왼쪽 구역 이름 칸 + 간격 = 172px. 240px + 40px 이던 것을 줄여 본문 열을 792px 에서 900px 로 넓혔다.
+   코드 상자가 덜 잘리게 하려는 것이다 (2026-12-07)
+   칸을 148px 로 둔 까닭: 가장 긴 이름 '내가 맡은 것'(26px 굵게)은 Pretendard 로 약 121px 이지만,
+   웹 글꼴을 못 받아 맑은 고딕으로 그려지면 약 145px 이다. 그때도 한 줄에 들어가게 한다.
+   글꼴이 정상이면 이름 끝에서 본문까지 51px 로, 140px + 32px 일 때와 똑같이 보인다 */
+.case-section {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 24px;
+  padding: 56px 0;
+  border-top: 1px solid var(--line);
+}
+/* 위의 영문 라벨을 뺀 뒤로는 h2 가 구역 맨 위다. 오른쪽 본문 첫 줄과 윗선을 맞추려고 위 여백을 0 으로 둔다 (2026-12-07) */
+.case-section__label h2 { font-size: var(--fs-h2); letter-spacing: -0.02em; margin-top: 0; line-height: 1.3; }
+.case-section__content > * + * { margin-top: 18px; }
+.case-section__content p { color: var(--muted); max-width: 40em; }
+
+/* 본문 열이 900px 로 넓어져도 목록 · 글 칸 · 역할 상자의 줄은 720px 에서 멈춘다.
+   em 이 아니라 px 하나로 거는 까닭: 글자 크기가 다른 요소끼리 같은 폭에서 멈추게 하려고 (2026-12-07) */
+.case-section__content > .dash-list,
+.num-list,
+.impl__part,
+.impl .impl__role { max-width: 720px; }
+
+/* '내가 맡은 것' 목록. 상자(바탕 · 테두리 · 둥근 모서리 · 안 여백)를 뺐다 (2026-12-08, D6 ①).
+   상자를 뺀 뒤 굵은 줄이 소제목 '주요 경험'과 같은 왼쪽 선에 서서 소제목처럼 보였다. 그래서 '주요 경험'과
+   같은 모양의 짧은 막대를 흰색으로 붙여 목록으로 읽히게 했다 (2026-12-08, A1).
+   두 목록의 구분: 맡은 일 = 흰 글 · 굵기 600 · 흰 막대, 주요 경험 = 회색 글 · 보통 굵기 · 보라 막대 */
+.num-list { display: grid; gap: 12px; }
+.dash-list { display: grid; gap: 10px; }
+.num-list li,
+.dash-list li { padding-left: 22px; position: relative; }
+/* 막대 자리 22px 만큼 줄이 좁아져, 좁은 폭에서 첫 항목 끝 낱말 하나('등)' · '9종)' · '로직')만 다음 줄로 떨어졌다(Märchen 어트리뷰트 수는 2026-12-10 상욱 판단으로 뺐다).
+   pretty 로 끊는 자리를 앞으로 당겨 둘째 줄에 낱말이 둘 이상 오게 했다. 세 상세 쪽을 320~1440px 에서 1px 씩 재어
+   (Chromium) pretty 를 넣기 전과 줄 수 · 높이 차이 0 을 확인했다. 지원하지 않는 브라우저에서는 pretty 가 없을 때처럼 끊긴다 (2026-12-08) */
+.num-list li { font-weight: 600; text-wrap: pretty; }
+.dash-list li { color: var(--muted); } /* 사례 상자 안(.impl__part)의 대시 목록은 아래 .impl__part li 가 흰 글로 덮는다 (A8 ①) */
+/* 끊으면 안 되는 낱말 묶음. Märchen 맡은 일 '(대시·사격·재장전,'이 320~372px 에서 가운뎃점 앞뒤로 갈렸고,
+   323~327px 에서는 둘째 줄이 '·재장전,'으로 시작했다 (2026-12-08, A1 검증).
+   2026-12-10 어트리뷰트 수를 뺀 뒤로는 괄호 전체 '(대시·사격·재장전)'을 묶는다 */
+.nowrap { white-space: nowrap; }
+.num-list li::before,
+.dash-list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.8em;
+  width: 10px; height: 2px;
+  background: var(--guide); /* 게임 쪽에서는 그 게임 색 (2026-12-10) */
+}
+.num-list li::before { background: var(--text); } /* 위 묶음 규칙과 특이성이 같아 뒤에 있어야 이긴다 */
+
+.next {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px 30px;
+  margin: 24px 0 72px;
+  background: var(--surface);
+  transition: border-color 0.25s;
+}
+/* 마우스를 올리면 테두리만 파랑으로 바뀐다(카드와 같은 테두리 색, 빛은 2026-12-16 E16 에서 뺐다). 화살표도 파랑. 예전에는 둘 다 보라였다 (2026-12-09, A6 ① · ④-가) */
+@media (hover: hover) and (pointer: fine) {
+  .next:hover { border-color: rgba(45, 107, 255, 0.7); }
+}
+.next:focus-visible { border-color: rgba(45, 107, 255, 0.7); transition: none; } /* 키보드로 고르면 다른 카드와 같게 (2026-12-16 애플 리뷰 E15) */
+.next strong { font-family: var(--font-display); font-size: var(--fs-h2); line-height: 1.3; display: block; letter-spacing: -0.02em; } /* 줄 높이는 구역 제목(h2)과 같다 (2026-12-16 애플 리뷰 E25) */
+.next span.arrow { font-size: var(--fs-h2); color: var(--blue-hi); }
+
+/* 상세 쪽 맨 아래 '다른 프로젝트' — 이 쪽을 뺀 두 프로젝트를 썸네일 · 이름 · 장르로 나란히 둔다 (2026-12-10 상욱 요청).
+   예전에는 Next 한 칸(Re:Claim → Märchen → Death's Hand → Re:Claim)이었다. 'Next' 상자 규칙(.next)은 소개 쪽에서 그대로 쓴다.
+   썸네일은 메인 카드와 같은 그림이라 이름보다 그림으로 알아보게 한다.
+   카드처럼 마우스를 올리거나 키보드로 고르면 테두리만 파래진다(파랑 = 누를 수 있음, 빛 · 뜸 없음 — 메인 카드와 같음) */
+.more { margin: 24px 0 72px; }
+.more__title { font-size: var(--fs-small); font-weight: 700; color: var(--muted); margin-bottom: 12px; } /* 이름표라 회색 — 목차 제목과 같은 모양 */
+/* 두 카드 높이를 같게 둔다. 휴대폰에서 'Project: Märchen'이 두 줄로 접혀 그 카드만 10px 높았다.
+   카드가 400px 보다 좁아지면 한 줄에 하나씩 둔다. 641~815px 에서 두 칸으로 두면 글 칸이 30~120px 로 좁아져
+   이름이 한두 글자씩 끊겼다(641px 에서 카드 높이 345px). 지금은 864px 부터 두 칸이다(320~1920px 를 1px 씩 재어 넘침 0) */
+.more__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); grid-auto-rows: 1fr; gap: 16px; }
+.more__card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 100%;
+  padding: 14px 24px 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.25s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .more__card:hover { border-color: rgba(45, 107, 255, 0.7); }
+}
+.more__card:focus-visible { border-radius: var(--radius); border-color: rgba(45, 107, 255, 0.7); transition: none; } /* 포커스 테두리도 카드 모서리(14)를 따르고, 메인 카드처럼 카드 테두리도 바로 파래진다 (E15) */
+.more__img {
+  flex: none;
+  width: 160px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px; /* 상자 안의 것이라 8 */
+  background: #000;
+}
+.more__text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.more__name { font-family: var(--font-display); font-size: var(--fs-h3); letter-spacing: -0.02em; line-height: 1.3; }
+.more__genre { font-size: var(--fs-ui); color: var(--muted); }
+.more__card .arrow { font-size: var(--fs-h3); color: var(--blue-hi); }
+@media (max-width: 640px) {
+  .more { margin-bottom: 56px; }
+  .more__list { grid-template-columns: 1fr; gap: 12px; }
+  .more__card { gap: 16px; padding: 12px 18px 12px 12px; }
+  .more__img { width: 112px; }
+}
+/* '움직임 줄이기'에서 끌 것이 css 에는 없다. 남은 전환은 모두 색 · 투명도뿐이라 그대로 둔다(예전에는 어떤 카드는 끄고 어떤 카드는 남겨 섞여 있었다).
+   미리보기 영상은 main.js 가 틀지 않는다. 자리나 크기가 움직이는 전환을 새로 넣으면 여기서 꺼야 한다 (2026-12-16 애플 리뷰 E22) */
+
+/* ---------- 좁은 화면(태블릿 · 휴대폰) ---------- */
+@media (max-width: 900px) {
+  .hero { padding: 56px 0 56px; }
+  .hero__grid { grid-template-columns: 1fr; gap: 40px; }
+  .about__grid { grid-template-columns: 1fr; gap: 32px; }
+  .facts { grid-template-columns: 1fr; }
+  .summary { grid-template-columns: repeat(2, 1fr); }
+  .case-section { grid-template-columns: 1fr; gap: 20px; padding: 44px 0; }
+  .section { padding: 72px 0; }
+}
+
+@media (max-width: 640px) {
+  :root { --gutter: 16px; --fs-body: 1rem; } /* 휴대폰 본문은 16px. 본문 단계(17)를 쓰는 것이 모두 함께 16 이 된다 (A8 ④) */
+  .nav__toggle { display: inline-block; }
+  .nav__links {
+    display: none;
+    position: absolute;
+    left: 0; right: 0; top: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 16px 16px;
+    background: var(--bg); /* 반투명이면 뒤의 큰 제목이 비쳐서 메뉴 글자가 안 읽힌다 */
+    border-bottom: 1px solid var(--line);
+  }
+  .nav__links.is-open { display: flex; }
+  .nav__links a { padding: 12px 14px; }
+  /* 휴대폰에서 메인 첫 화면 그림을 숨기던 규칙(A3)은 2026-12-10 그 그림을 빼면서 지웠다 */
+  .contact { padding: 0 0 44px; }
+  .next { padding: 22px 20px; }
+  .next strong { font-size: var(--fs-h3); }
+  /* 상세 쪽 요약을 한 열로 두고, 메인 카드의 정보 목록처럼 이름은 왼쪽 · 값은 오른쪽에 둔다.
+     2열일 때 375 폭에서 12칸 중 9칸이 두 줄로 접혔다 (D8 ①, 2026-12-08)
+     이름 칸 폭은 subgrid 로 네 줄이 함께 써서 가장 긴 이름('팀 · 역할')에 맞춘다.
+     subgrid 를 모르는 브라우저에서는 이름이 값 위에 오는 한 열이 된다 */
+  .summary { grid-template-columns: max-content 1fr; }
+  .summary div {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    column-gap: 16px;
+    row-gap: 4px; /* subgrid 를 모르는 브라우저에서 이름과 값이 위아래로 붙지 않게. subgrid 일 때는 줄이 하나라 아무 일도 안 한다 */
+    align-items: baseline;
+    padding: 12px 16px;
+  }
+  .summary dt { margin-bottom: 0; }
+  .summary dd { text-wrap: balance; } /* 320 폭에서 '(TD)' 하나만 둘째 줄로 떨어지지 않게 */
+}
+
+/* =========================================================
+   핵심 구현 카드 · 코드 발췌 · 흐름 표시 (2026-11-21 추가)
+   상세 페이지의 핵심 구현 · 검증 · 회고 구역을 채우면서 쓰는 부품이다.
+   ========================================================= */
+
+/* 격자 칸은 기본적으로 내용 너비보다 좁아지지 않는다. 긴 코드 줄이 화면을 밀어내지 않게 0 으로 풀어 준다 */
+.case-section__content { min-width: 0; }
+
+/* 줄 높이 · 자간은 사례 제목(.impl h3)과 같다. 적지 않으면 본문 줄 높이 1.75 를 물려받아 제목 위아래가 벌어진다 (2026-12-16 애플 리뷰 E25) */
+.sub-h { font-size: var(--fs-h3); line-height: 1.4; letter-spacing: -0.01em; margin-top: 32px; }
+.case-section__content > .sub-h:first-child { margin-top: 0; }
+
+/* 본문 속 짧은 코드 — 함수 이름 · 커밋 해시는 한 덩어리로 다음 줄로 넘기고, 그래도 넘칠 때만 아무 글자에서나 끊는다(overflow-wrap: anywhere)
+   누를 수 없으므로 파랑이 아니라 흰 글에 옅은 바탕이다 (2026-12-09, A6)
+   커밋 해시에 링크를 붙일 때는 그 링크 속 code 를 파랑으로 칠하는 규칙(예: .case-section a code)을 함께 넣는다.
+   지금 규칙만 두면 링크가 흰 글이라 누를 수 있어 보이지 않는다 */
+.case-section code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 1px 6px;
+  overflow-wrap: anywhere;
+  word-break: normal; /* break-all 은 빈칸이 있어도 아무 글자에서나 끊어 '.Acti / ve'처럼 갈랐다. 지우기만 하면 body 의 keep-all 을 물려받아 normal 로 쓴다 (2026-12-15 애플 리뷰 E5) */
+}
+
+.impl {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 26px 24px;
+  min-width: 0;
+}
+.case-section__content > .impl + .impl { margin-top: 22px; }
+.impl__head { display: flex; align-items: baseline; gap: 14px; }
+.impl__num { font-family: var(--font-mono); font-size: var(--fs-small); color: var(--muted); flex: none; word-spacing: -0.2em; } /* 번호라 회색 (2026-12-09, A6). 목차 · 전투 흐름에도 '01'이 있어서 '사례 01'로 적는다.
+   고정폭 글꼴은 빈칸도 넓어서(7.8px) '사례'와 숫자가 떨어져 보인다 — 빈칸만 조금 좁힌다(-0.3em 이면 고정폭 글꼴이 없는 기기에서 '사례01'로 붙는다) (2026-12-16 애플 리뷰 E27) */
+.impl h3 { font-size: var(--fs-h3); line-height: 1.4; letter-spacing: -0.01em; }
+.impl__tags { margin-top: 12px; }
+/* 작은 딱지: 사례의 기술 태그와 메인 Re:Claim 카드 아래 '졸업작품'(2026-12-10 완성 뒤 '개발 중'을 뺌)이 같은 크기를 쓴다 (2026-12-08, A2 에서 묶음) */
+.impl__tags .chip,
+.pcard__foot .chip { font-size: var(--fs-small); padding: 3px 10px; }
+/* 부분(문제 · 고른 방법 · 결과와 한계) 사이를 32px, 작은 제목 아래를 4px 로 둔다. 작은 제목이 자기 내용에 붙어 보인다 (2026-12-09, A8 ② = 디자인 검토 D7 ②) */
+.impl__parts { display: grid; gap: 32px; margin-top: 22px; }
+.impl__part { min-width: 0; }
+.impl__part h4 { font-size: var(--fs-ui); font-weight: 700; color: var(--guide-hi); margin: 0 0 4px; } /* 게임 쪽에서는 그 게임 색 (2026-12-10) */
+/* 사례 상자 안의 글(문제 · 고른 방법 · 결과와 한계)은 흰 글이다. 회색은 번호 · 딱지 · 역할 줄 · 코드 상자 이름 같은 작은 정보와
+   사례 상자 밖의 글(구역 첫 문단 · 주요 경험 · 검증과 결과 · 돌아보며)에 남는다.
+   위 .case-section__content p · .dash-list li 와 특이성이 같아 뒤에 있어야 이긴다 (2026-12-09, A8 ① = 디자인 검토 D7 ①, '사례 안 글에만') */
+.impl__part p,
+.impl__part li { font-size: var(--fs-ui); color: var(--text); }
+.impl__part p { max-width: none; }
+
+/* 사례 사진 — 플레이 영상에서 잘라 낸 장면. '문제' 글 바로 아래에 둔다. 무엇을 풀었는지 먼저 읽고 사진을 보게 하려는 것이다 (2026-12-17)
+   두 장은 나란히, 휴대폰에서는 위아래로 쌓는다. 미니맵(.shots--map)은 원본이 300px 이라 그보다 키우지 않고(302 = 300 + 테두리 2), 앞뒤를 견주는 사진이라 휴대폰에서도 나란히 둔다 */
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; min-width: 0; }
+.shots--map { grid-template-columns: repeat(2, minmax(0, 302px)); }
+.shots img { width: 100%; border: 1px solid var(--line); border-radius: 8px; } /* 사례 상자 안의 상자라 8 (코드 상자와 같다) */
+.shots figcaption { margin-top: 8px; font-size: var(--fs-small); line-height: 1.6; color: var(--muted); }
+
+/* 코드 발췌 — 줄을 접지 않고 상자 안에서만 가로로 민다 */
+.code {
+  margin: 22px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 8px; /* 사례 상자 안의 상자라 8 (A7 ④). 휴대폰에서 사례 상자를 벗긴 뒤(A9)에도 그대로 둔다 */
+  background: #07070c;
+  overflow: hidden;
+  min-width: 0;
+}
+.code figcaption {
+  padding: 9px 16px;
+  font-size: var(--fs-small);
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+/* 글꼴 · 크기 · 줄 간격은 pre 에 둔다. 안쪽 code 에만 두면 pre 가 본문 글자(17px × 1.75)를 물려받아
+   줄마다 29.75px 씩 벌어진다. 그래서 code 는 pre 값을 그대로 이어받기만 한다 (2026-12-07)
+   한글 주석은 고정폭 글꼴에 글자가 없으므로 본문 글꼴이 이어받게 한다(--font-mono 의 순서, :root 참고) */
+.code pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain; /* 상자 끝에서 더 밀어도 브라우저 뒤로 가기 손짓으로 넘어가지 않게 (2026-12-15 애플 리뷰 E9) */
+  tab-size: 4;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem; /* 13px */
+  line-height: 1.7;
+}
+/* 코드 상자는 tabindex="0" 으로 키보드에서도 골라 화살표로 옆으로 밀 수 있다.
+   .code 가 overflow: hidden 이라 바깥으로 그리는 기본 포커스 테두리가 잘리므로 안쪽에 그린다 (2026-12-08) */
+.code pre:focus-visible { outline-offset: -2px; border-radius: 0 0 7px 7px; }
+.code pre code {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: #cfd6ee;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: pre;
+  font-variant-ligatures: none; /* -> 와 != 를 기호로 합쳐 그리지 않고 글자 그대로 보여 준다 */
+}
+
+/* 전투 흐름 — 번호 붙은 상자 다섯 개를 한 줄에 같은 폭으로 늘어놓는다.
+   예전에는 칸이 160px 보다 좁아지지 않게 줄바꿈하는 방식이라, 넓은 화면(본문 792px)에서도
+   4칸 + 1칸으로 끊겼다(폭 901 · 641 은 3 + 2). 격자로 고정해 끊기지 않게 했다 (2026-12-07)
+   한 열로 바꾸는 건 640px 이하(아래 블록)뿐이다. 900px 이하 전체를 한 열로 하지 않은 까닭:
+   폭 900 에서는 칸 162px · 높이 161 로 다섯 칸이 넉넉히 들어가는데, 한 열로 쌓으면 높이가 599 가 된다
+   (A8 ④ 로 설명 글이 15px 이 된 뒤에는 168 · 616. 칸 제목과 설명이 같은 15px 이고, 굵기와 흰색으로 가른다) */
+.flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; counter-reset: f; }
+.flow li {
+  counter-increment: f;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-size: var(--fs-ui);
+  color: var(--muted);
+  text-wrap: pretty; /* 설명 끝줄에 '발동' 같은 낱말 하나만 남지 않게 한다. 모르는 브라우저는 지금처럼 그린다 */
+}
+.flow li::before {
+  content: counter(f, decimal-leading-zero);
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--muted); /* 번호라 회색 (2026-12-09, A6) */
+  margin-bottom: 6px;
+}
+.flow li strong {
+  display: block; color: var(--text); font-size: var(--fs-ui); margin-bottom: 4px;
+  text-wrap: balance; /* 좁은 칸에서 제목이 '경직 게이지 / 0' 처럼 끝 글자만 떨어지지 않게 두 줄 길이를 고르게 한다 */
+}
+
+@media (max-width: 640px) {
+  /* 휴대폰에서는 사례 상자(바탕 · 테두리 · 둥근 모서리 · 안 여백)를 벗겨 글과 코드가 쪽 폭을 다 쓴다 (2026-12-09, A9 = 디자인 검토 D8 ②).
+     넓은 화면의 상자 규칙(.impl)보다 뒤에 있어야 이긴다 */
+  .impl { background: none; border: 0; border-radius: 0; padding: 0; }
+  /* 상자가 없으니 사례와 사례 사이에 가는 선을 두어 가른다 (A9) */
+  /* 첫 사례도 바로 앞 글(구역 첫 문단 · 전투 흐름)과 32px 띄운다. 18px 이면 회색 '01'이 문단에 붙어 보였다 (2026-12-09, A9 검토 뒤 상욱 "띄워 줘").
+     둘째 사례부터는 바로 아래 규칙(선 + 32px)이 더 구체적이라 이긴다 */
+  .case-section__content > * + .impl { margin-top: 32px; }
+  .case-section__content > .impl + .impl { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .impl__head { flex-direction: column; gap: 4px; }
+  .code pre { padding: 14px; font-size: 0.78125rem; } /* 12.5px */
+  .shots:not(.shots--map) { grid-template-columns: 1fr; } /* 한 열로 쌓는다. 미니맵만 두 열로 남긴다 (2026-12-17) */
+  .flow { grid-template-columns: 1fr; } /* 위 .flow 규칙보다 뒤에 있어야 이긴다 */
+}
+
+/* 사례마다 "누가 무엇을 했는지" 한 줄 (2026-11-23, Re:Claim)
+   이 줄을 빼고 싶으면 HTML 의 class="impl__role" 문단만 지우면 된다
+   누를 수 없으므로 파란 왼쪽 막대 · 파란 바탕 · 파란 '역할'을 회색 막대 · 바탕 없음 · 회색으로 바꿨다 (2026-12-09, A6)
+   막대 색은 장르 링크 밑줄(.years a)과 같은 반투명 회색이다 */
+.impl__role {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-left: 3px solid rgba(154, 160, 182, 0.4);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.impl__role strong { color: var(--muted); font-weight: 700; margin-right: 10px; }
+
+/* =========================================================
+   상세 페이지 맨 위 목차 (2026-11-23 추가)
+   왜: 페이지가 길어서, 처음 온 사람이 무엇이 들어 있는지 한눈에 보고 바로 건너뛸 수 있게 한다.
+   ========================================================= */
+/* 상자(바탕 · 테두리 · 둥근 모서리 · 안 여백)는 뺐다. 상자 아래 8px 에 첫 구역 윗선이 붙어 겹선처럼 보였다.
+   목차 아래 여백을 위(맨 위 그림과 목차 사이 48px)와 같은 48px 로 둔다. 마지막 줄 글자에서 첫 구역 윗선까지는 줄 높이 때문에 52px 이다
+   (2026-12-09, A7 ② = 디자인 검토 D6 ②) */
+.toc { margin-bottom: 48px; }
+.toc__title { font-size: var(--fs-small); font-weight: 700; color: var(--muted); margin-bottom: 14px; } /* 이름표라 회색 (2026-12-09, A6) */
+.toc__list { display: grid; gap: 10px; counter-reset: t; }
+.toc__list > li { counter-increment: t; font-weight: 600; font-size: var(--fs-body); }
+.toc__list > li::before {
+  content: counter(t, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: 400;
+  color: var(--muted); /* 번호라 회색. 누르는 곳은 옆의 글자다 (2026-12-09, A6) */
+  margin-right: 12px;
+}
+.toc__list ol { display: grid; gap: 6px; margin: 10px 0 4px 32px; }
+.toc__list ol li {
+  position: relative;
+  padding-left: 18px;
+  font-weight: 400;
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.toc__list ol li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 9px;
+  height: 2px;
+  background: var(--guide); /* 게임 쪽에서는 그 게임 색 (2026-12-10) */
+}
+/* 누를 수 있다는 표시: 연도 줄 링크(.years a)처럼 늘 회색 밑줄을 둔다. 휴대폰에는 마우스 올리기가 없다 (A7 ②)
+   밑줄은 테두리가 아니라 글자 밑줄로 그리고, 위아래 안 여백 5px 로 누르는 자리를 19~20 → 28px 로 넓힌다.
+   안 여백은 줄 배치를 바꾸지 않는다. 테두리 밑줄이면 안 여백만큼 밑줄이 내려가서 글자 밑줄을 쓴다.
+   '지금 읽는 자리' 막대가 ::before 를 쓰고 있어 보이지 않는 덮개로 넓히는 방법은 못 쓴다.
+   밑줄은 한 줄 묶음(text-decoration: underline 1px 색)이 아니라 낱낱의 속성으로 쓴다 — 묶음에 굵기 · 색을 넣으면 Safari 26.2 전 iPhone 이 줄 전체를 버려 밑줄이 사라진다 (2026-12-15 애플 리뷰 E2) */
+.toc a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(154, 160, 182, 0.4);
+  text-underline-offset: 4px;
+  padding-block: 5px;
+  /* 색 전환(transition)은 두지 않는다 — '지금 읽는 자리'의 글 색이 왼쪽 막대보다 0.19초 늦게 바뀌고, Tab 으로 지날 때도 서서히 바뀌었다 (2026-12-16 애플 리뷰 E18) */
+}
+.toc a:focus-visible { color: var(--blue-hi); text-decoration-color: currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  .toc a:hover { color: var(--blue-hi); text-decoration-color: currentColor; }
+}
+
+@media (max-width: 640px) {
+  .toc__list ol { margin-left: 8px; }
+}
+
+/* =========================================================
+   읽기 진행 막대 · 왼쪽 붙박이 목차 (2026-12-10 추가)
+   왜: 상욱 요청 — 상세 쪽에서 어디까지 읽었는지 보이고, 왼쪽에 구역과 사례를 띄워 두고 눌러서 바로 가게 한다.
+   넓은 화면은 (가) '구역 이름 칸 자리를 목차가 쓴다'를 골랐다
+   ========================================================= */
+
+/* 읽기 진행 막대 — 상세 쪽 메뉴 줄 아래 테두리 자리에 2px. js/main.js 가 만든다(스크립트가 없으면 막대도 없다).
+   누를 수 없으니 파랑 단색이 아니라 그라데이션이다(A6) — 게임 쪽에서는 그 게임의 두 색(2026-12-10). 막대를 줄였다 늘였다 해서 그라데이션이 늘 양 끝 색을 다 보인다.
+   메뉴 줄 안에 겹쳐 그려서 쪽 높이는 바뀌지 않는다. 스크롤을 그대로 따라갈 뿐 따로 움직이는 효과는 없다 */
+.readbar {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+}
+.readbar span {
+  display: block;
+  height: 100%;
+  background: var(--guide-grad);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* 왼쪽 붙박이 목차 — 넓은 화면(901px 이상)에서는 맨 위 목차(nav.toc)를 구역 이름 칸 자리(148px)로 옮겨 스크롤을 따라오게 한다.
+   구역 이름(h2)은 좁은 화면처럼 본문 바로 위로 올라간다. 본문 칸 폭(1440 에서 900px)은 그대로라 코드 상자 · 사례 상자는 바뀌지 않는다.
+   HTML 에서 목차와 구역 묶음(.case-main)을 .case-layout 이 함께 감싼다. 목차는 .case-layout 끝(마지막 구역 끝)까지 따라오고,
+   아래 '다른 프로젝트' 칸 · 바닥글은 .case-layout 밖이라 목차가 그 위로 내려오지 않는다
+   (처음 시안처럼 .case-body 전체를 격자로 두면, 크롬은 목차가 따라오는 범위를 .case-body 끝까지로 잡아 목차 끝줄이 Next 상자에 겹쳤다).
+   목차 링크는 보통 링크(#id)라 스크립트 없이도 따라오고 누르면 간다 */
+@media (min-width: 901px) {
+  .case-layout {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    column-gap: 24px;
+    align-items: start;
+  }
+  .case-layout > .toc {
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    top: 84px; /* 메뉴 줄 64 + 20. 목차를 눌렀을 때 구역 윗선이 서는 줄(scroll-padding-top)과 같다 */
+    /* 위 56px: 처음에는 첫 구역 제목과 같은 높이에서 시작한다(구역 위 여백과 같은 값).
+       아래 32px: 마지막 구역 끝에서 목차 끝줄이 아래 칸('다른 프로젝트')에 붙지 않게 조금 일찍 멈춘다.
+       왼쪽 −16px · 안 여백 16px: 아래 '지금 읽는 자리' 막대와 키보드 포커스 테두리가 목차 상자 밖으로 잘리지 않게 바깥 여백 쪽으로 넓힌다 */
+    margin: 56px 0 32px -16px;
+    padding: 0 0 8px 16px;
+    max-height: calc(100vh - 104px); /* 창이 낮으면 목차 안에서만 스크롤한다 */
+    max-height: calc(100svh - 104px); /* 휴대폰 가로에서 주소창이 펴져 있어도 목차 끝이 가려지지 않게(svh 를 모르는 브라우저는 위 줄) (2026-12-15 애플 리뷰 E10) */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .case-main { grid-column: 2; grid-row: 1; min-width: 0; }
+  /* 구역 이름 칸 자리를 목차가 쓰므로 구역은 한 열이다. 제목과 본문 사이는 좁은 화면과 같은 20px */
+  .case-main > .case-section { grid-template-columns: 1fr; gap: 20px; }
+  /* 목차 글은 링크 글 단계(15)다. 사례 줄은 들여쓰기를 없애 148px 안에서 접히는 줄을 줄인다.
+     148px 에서는 긴 사례 이름이 2~3줄로 접힌다. 줄 높이를 1.5 로 좁혀, 한 이름 안의 줄 사이가 이름과 이름 사이보다 좁아 보이게 한다
+     (1.75 일 때는 접힌 줄 사이 26px 과 다음 이름까지 32px 이 비슷해 이름 경계가 흐렸다) */
+  .case-layout > .toc .toc__list { gap: 10px; line-height: 1.5; }
+  .case-layout > .toc .toc__list > li { font-size: var(--fs-ui); }
+  .case-layout > .toc .toc__list ol { gap: 8px; margin: 10px 0 4px; }
+}
+
+/* 좁은 화면(900px 이하): 메뉴 줄의 '목차' 버튼과 펼침 목차. js/main.js 가 맨 위 목차를 본떠 만든다.
+   휴대폰 메뉴처럼 메뉴 줄 바로 아래에 펼쳐지고, 줄을 누르면 그 자리로 가며 닫힌다. 맨 위 목차는 그대로 둔다 */
+.toc-btn {
+  display: none;
+  margin-left: auto;
+  margin-right: 8px;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 999px; /* 메뉴 버튼과 같은 알약 */
+  padding: 8px 12px;
+  font: inherit;
+  font-size: var(--fs-ui);
+  cursor: pointer;
+}
+/* 펼쳐 둔 동안은 '목차' · '메뉴' 두 버튼 모두 파란 테두리 (2026-12-16 애플 리뷰 E19 — 예전에는 '목차'만) */
+.toc-btn[aria-expanded="true"],
+.nav__toggle[aria-expanded="true"] { border-color: var(--blue); }
+/* 마우스를 올리면 옆 메뉴 링크와 같은 옅은 바탕. 테두리 파랑은 '펼쳐져 있다'는 뜻으로만 쓴다 (2026-12-16 애플 리뷰 E20) */
+@media (hover: hover) and (pointer: fine) {
+  .toc-btn:hover,
+  .nav__toggle:hover { background: rgba(255, 255, 255, 0.06); }
+}
+.toc--panel {
+  position: absolute;
+  z-index: 1; /* 칸을 버튼 바로 뒤로 옮겨(E1) 읽기 막대보다 앞 순서가 됐다. 예전처럼 막대의 아래 1px 위에 칸을 그린다 (2026-12-15) */
+  left: 0; right: 0; top: 100%;
+  margin: 0;
+  padding: 16px var(--gutter) 20px;
+  background: var(--bg); /* 휴대폰 메뉴처럼 불투명. 뒤 글이 비치면 목차 글자가 안 읽힌다 */
+  border-bottom: 1px solid var(--line);
+  max-height: calc(100vh - 100%); /* 100% = 메뉴 줄 높이 */
+  max-height: calc(100dvh - 100%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* 칸이 넘치는 휴대폰 가로에서 Tab 으로 옮긴 줄이 설 자리. 위 24px: 줄이 84px(html 의 scroll-padding-top) 위에 서면 쪽까지 20~29px 움직였다 — 그 아래(64 + 24)에 세운다.
+     아래 8px: 포커스 테두리(3 + 2px) 아랫부분이 잘리지 않게 (2026-12-16) */
+  scroll-padding: 24px 0 8px;
+}
+.toc--panel[hidden] { display: none; }
+@media (max-width: 900px) {
+  .toc-btn { display: inline-block; }
+}
+@media (min-width: 901px) {
+  .toc--panel { display: none; }
+}
+
+/* 지금 읽는 자리 — 스크립트가 목차에 .toc--spy 를 붙이면 구역 줄도 회색으로 낮춘다.
+   지금 읽는 구역은 흰 글, 가장 안쪽 자리(사례, 사례가 없으면 구역)는 흰 글 + 왼쪽 보라 막대다(보라 = 읽기 길잡이, A6).
+   막대와 글 색은 스크롤에 맞춰 바로 바뀐다 */
+.toc--spy .toc__list > li > a { color: var(--muted); }
+.toc--spy .toc__list li.is-here > a { color: var(--text); }
+/* 마우스를 올리거나 키보드로 고르면 다른 목차 링크처럼 파랑(위 두 줄보다 뒤에 있어야 이긴다) */
+.toc--spy .toc__list li > a:focus-visible { color: var(--blue-hi); }
+@media (hover: hover) and (pointer: fine) {
+  .toc--spy .toc__list li > a:hover { color: var(--blue-hi); }
+}
+.toc--spy .toc__list li { position: relative; }
+.toc--spy .toc__list a[aria-current]::before {
+  content: "";
+  position: absolute;
+  left: -12px; top: 5px; bottom: 5px;
+  width: 2px;
+  background: var(--guide); /* 게임 쪽에서는 그 게임 색 (2026-12-10) */
+}
+/* 구역 줄은 아래 사례 목록까지 품고 있어서 막대 높이를 첫 줄에 맞춘다 */
+.toc--spy .toc__list > li > a[aria-current]::before { top: 0.3125rem; bottom: auto; height: 1rem; } /* 5px · 16px */
+/* 왼쪽 목차는 줄 높이가 1.5(22.5px)라 막대 위아래 여백을 3px 로 */
+@media (min-width: 901px) {
+  .case-layout > .toc--spy .toc__list a[aria-current]::before { top: 3px; bottom: 3px; }
+  .case-layout > .toc--spy .toc__list > li > a[aria-current]::before { top: 0.1875rem; bottom: auto; } /* 3px */
+}
+
+/* =========================================================
+   여러 페이지 구성 (2026-12-06 추가)
+   메인 = 첫 화면(이름 · 학교 · 연도 세 줄) + 프로젝트 썸네일 카드, about.html = 소개 전체
+   ========================================================= */
+
+/* 지금 보고 있는 페이지의 메뉴. 상세 쪽의 'Work'는 지금 쪽이 아니라 지금 있는 묶음이라 aria-current="true" 다.
+   둘 다 같은 밝은 알약으로 보인다 (2026-12-15 애플 리뷰 E6) */
+.nav__links a[aria-current] { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+
+/* ---------- 프로젝트 썸네일 카드 ---------- */
+.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.pcard {
+  position: relative; /* 제목 링크가 카드 전체를 덮도록 기준을 잡는다 */
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.25s;
+}
+/* 마우스를 올리거나 키보드로 들어오면 테두리만 파래진다(파랑 = 누를 수 있음).
+   예전의 4px 뜸 · 파랑/보라 빛 · 그림 확대는 뺐다 — 마우스를 올렸을 때의 반응은 미리보기 영상 하나로 둔다 (2026-12-10, A6 ④-나 카드 부분) */
+.pcard:has(:focus-visible) { border-color: rgba(45, 107, 255, 0.7); transition: none; }
+@media (hover: hover) and (pointer: fine) {
+  .pcard:hover { border-color: rgba(45, 107, 255, 0.7); }
+}
+/* 카드 순서: 제목 · 설명(.pcard__head) → 그림 → 정보 목록 · 링크(.pcard__body).
+   글을 그림 위로 올려 넓은 화면 첫 화면에서 세 카드의 제목과 설명이 먼저 보이게 했다 (2026-12-08, A4 ④).
+   HTML 순서도 같게 바꿔서 화면 읽기 순서와 보이는 순서가 같다 */
+.pcard__head { padding: 22px 24px 20px; display: flex; flex-direction: column; gap: 12px; }
+/* 세 카드가 한 줄로 서는 넓은 화면에서는 세 카드가 '제목 · 설명 / 그림 / 정보' 세 칸 높이를 함께 쓴다(subgrid).
+   설명 줄 수가 카드마다 달라도(1024 폭에서 2줄 · 3줄 · 3줄) 그림 윗선과 정보 목록 윗선이 나란히 선다.
+   subgrid 를 모르는 브라우저에서는 바로 위 값(auto auto 1fr)을 써서, 줄은 안 맞아도 링크 줄은 카드 바닥에 붙는다 */
+@media (min-width: 901px) {
+  .pgrid { grid-template-rows: auto auto 1fr; }
+  .pcard {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: auto auto 1fr;
+    grid-template-rows: subgrid;
+    row-gap: 0; /* 카드 안 세 칸 사이에는 틈을 두지 않는다. .pgrid 의 22px 틈은 카드가 넷 이상이 되어 줄이 바뀔 때 카드 사이에 남는다 */
+  }
+}
+
+.pcard__media { position: relative; aspect-ratio: 16 / 10; background: #000; overflow: hidden; }
+.pcard__media img,
+.pcard__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* 카드 썸네일은 16:10 으로 잘라 두었다. 900px 이하에서는 칸이 16:9 라 위아래가 조금 잘리는데,
+   위쪽에 제목 · 화면 글자가 있는 그림(Märchen · Death's Hand)은 위를 기준으로 맞춰 아래만 잘리게 한다 (2026-12-10) */
+.pcard__media img.pcard__img--top { object-position: center top; }
+/* 미리보기 영상은 썸네일 위에 겹쳐 두고, 재생이 시작되면 보이게 한다 */
+.pcard__media video { opacity: 0; transition: opacity 0.25s ease; }
+.pcard.is-previewing .pcard__media video { opacity: 1; }
+
+.pcard__body { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.pcard__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3); /* 사례 제목(.impl h3)과 같은 크기 (A8 ③). 휴대폰에서 사례 제목만 18px 이던 것을 A8 ④에서 없애 어느 폭에서나 같다 */
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+/* 제목 링크를 카드 전체로 넓힌다 — 카드 어디를 눌러도 상세 페이지로 간다 */
+.pcard__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.pcard__link:focus-visible { outline: none; }
+/* 카드 링크(제목)를 골랐을 때만 카드 바깥에 두른다. '플레이 영상 ↗'을 고르면 바깥 테두리는 그 링크에만 생겨서 Enter 가 어디로 가는지
+   헷갈리지 않는다. 카드 선은 어느 쪽이든 파래진다 — 이 카드 안에 있다는 표시다 (2026-12-16 애플 리뷰 E15) */
+.pcard:has(.pcard__link:focus-visible) { outline: 2px solid var(--blue-hi); outline-offset: 3px; }
+/* :has 를 모르는 브라우저에서는 예전처럼 카드 안 어디든 포커스가 있으면 두른다 — 키보드 포커스가 안 보이는 일이 없게 */
+@supports not selector(:has(a)) {
+  .pcard:focus-within,
+  .intro-card:focus-within { border-color: rgba(45, 107, 255, 0.7); outline: 2px solid var(--blue-hi); outline-offset: 3px; }
+}
+.pcard__desc { color: var(--muted); font-size: var(--fs-ui); }
+.pcard .meta { font-size: var(--fs-ui); gap: 5px 14px; }
+.pcard__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: auto; padding-top: 8px; }
+.pcard__more { font-weight: 600; font-size: var(--fs-ui); color: var(--blue-hi); }
+/* Re:Claim '졸업작품' 딱지(2026-12-10 완성 전에는 '졸업작품 · 개발 중'). 제목 위에 파란 딱지로 있어서 이 카드 제목만 50px 내려가 있었다.
+   카드 아래 '자세히 보기' 옆으로 옮기고, 회색 기본 딱지를 작게 쓴다(크기 규칙은 사례 쪽 '.impl__tags .chip' 과 한 규칙).
+   파란 딱지(.chip--blue)는 여기 한 곳에만 쓰여서 규칙을 지웠다 (2026-12-08, A2).
+   알고 둔 것: 901~907px(Windows 스크롤 막대가 있을 때)에서는 '자세히 보기' 옆에 딱지 자리가 모자라
+   딱지가 둘째 줄로 내려가고, 이 카드의 '자세히 보기'만 옆 카드보다 약 37px 위에 선다. 겹치거나 넘치지는 않는다
+   (A7 ⑥ 으로 '자세히 보기' 끝의 '→'를 뺀 뒤로는 이 폭에서도 한 줄이다. A8 ④ 뒤에도 1px 씩 재어 0 폭) */
+/* 카드 안의 다른 링크(플레이 영상)는 덮개보다 위에 올려야 눌린다 */
+.pcard__extra { position: relative; z-index: 2; }
+/* 그 링크는 글자 높이(약 27px)만큼만 눌린다. 보이는 배치는 그대로 두고 눌리는 자리만 넓혀
+   약 45px 높이로 맞춘다 (D8 ③, 2026-12-08) */
+.pcard__extra::before { content: ""; position: absolute; inset: -9px -6px; }
+
+/* 메인의 '소개 맛보기' 구역(.teaser)은 2026-12-08 첫 화면으로 올려 합치면서 HTML 과 규칙을 함께 지웠다.
+   되살리려면 커밋 539d52a 의 css/style.css(.teaser 규칙)와 index.html(id="about" 구역)에서 가져온다 */
+
+/* ---------- 소개 페이지 ---------- */
+/* 맨 위 제목 바로 아래에 이어지므로 위쪽 선과 큰 여백을 없앤다.
+   바닥글 아래 빈 곳은 상세 쪽과 같은 84px(바닥글 44 + 40)로 줄였다. 예전에는 구역 아래 여백(96 · 72)까지 더해 140 · 116px 이었다 (2026-12-09, A10 ⑥) */
+.section--page { border-top: 0; padding-top: 16px; padding-bottom: 40px; }
+/* 소개 쪽 Next 상자 위 — 사실 칸 바로 아래 24px 에 붙어 있었다 (2026-12-09, A10 ⑤) */
+.facts + .next { margin-top: 56px; }
+
+@media (max-width: 900px) {
+  .pgrid { grid-template-columns: 1fr; }
+  .pcard__media { aspect-ratio: 16 / 9; }
+}
+
+/* 사진 없이 글만 두는 배치 (2026-12-06 — 공개 사이트라 얼굴 사진을 뺐다)
+   사진을 다시 넣으려면 HTML 에서 --text 를 떼고 figure 를 되살린 뒤, assets/profile.jpg 를 다시 넣고
+   .about__photo 규칙(900px 이하 max-width 240px 포함)을 커밋 539d52a 의 style.css 에서 가져온다
+   (2026-12-08 에 안 쓰는 규칙으로 지웠다. 메인 맛보기의 .teaser__photo 는 맛보기 구역과 함께 없어졌다) */
+.about__grid--text { grid-template-columns: 1fr; }
+
+/* =========================================================
+   게임 색 (2026-12-10, 상욱: 게임 색별로 입히고, 게임 색별로 각 쪽에 그라데이션을 적절히)
+   각 게임 그림에서 뽑은 두 색. 첫째 색 = 읽기 길잡이(사례 소제목 · 목록 막대 · 목차 막대 · 지금 읽는 자리),
+   두 색 그라데이션 = 맨 위 그림 틀 · 읽기 막대 · '다른 프로젝트' 카드 위 줄, 두 색의 옅은 빛 = 화면 뒤 빛. 메인 카드 위 줄은 첫째 색 한 색.
+   누를 수 있다는 표시는 그대로 파랑이다(A6). 로고 점과 메인 · 소개 쪽은 보라 그대로다.
+     Re:Claim — 로고 연두(#79a62d 계열)와 캐릭터 머리 · 간판 분홍(#b5508e 계열)
+     Märchen — 대표 그림 청록(#4dbdcc)과 그 그림자 남색(#3b546f 계열)
+     Death's Hand — 타이틀 화면 등불 금빛과 게임 화면 검기 보라(#813980 계열)
+   어두운 바탕에서 보이게 밝혔다. 연두는 처음 #9bd34a 가 너무 쨍해 '검정 + 형광 연두' 기본값처럼 보여 채도를 낮췄다
+   ========================================================= */
+[data-game="reclaim"] {
+  --guide: #8fc15a; --guide-hi: #a9d47f; --guide-2: #d65c9c;
+  --glow-a: rgba(143, 193, 90, 0.16); --glow-b: rgba(214, 92, 156, 0.14);
+}
+[data-game="marchen"] {
+  --guide: #4cbcca; --guide-hi: #80d4de; --guide-2: #4f7fc0;
+  --glow-a: rgba(76, 188, 202, 0.16); --glow-b: rgba(79, 127, 192, 0.16);
+}
+[data-game="deaths-hand"] {
+  --guide: #d8a94f; --guide-hi: #e7c27f; --guide-2: #9c45a0;
+  --glow-a: rgba(216, 169, 79, 0.14); --glow-b: rgba(156, 69, 160, 0.16);
+}
+[data-game] { --guide-grad: linear-gradient(100deg, var(--guide) 0%, var(--guide-2) 100%); }
+/* 메인 카드 · 다른 프로젝트 카드 위 3px 줄 — 카드와 그 게임 쪽을 색으로 이어 기억하게 한다. 누를 수 없는 꾸밈이라 마우스 · 키보드를 막지 않는다 */
+.pcard[data-game]::before,
+.more__card[data-game]::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 3px;
+  background: var(--guide-grad);
+  pointer-events: none;
+  z-index: 2;
+}
+.more__card[data-game] { position: relative; overflow: hidden; } /* 줄이 둥근 모서리 밖으로 나가지 않게 */
+/* 메인 카드 위 줄만은 그 게임 첫째 색 한 색이다 — 상욱이 메인에서는 두 색 그라데이션보다 한 색을 골랐다(2026-12-10).
+   게임 쪽 안의 '다른 프로젝트' 카드 줄은 두 색 그라데이션 그대로다. 위 묶음 규칙과 특이성이 같아 뒤에 있어야 이긴다 */
+.pcard[data-game]::before { background: var(--guide); }
+
+/* =========================================================
+   보기 설정을 켠 사람에게만 걸리는 규칙 (2026-12-16 애플 리뷰 E13). 보통 화면은 바뀌지 않는다
+   ========================================================= */
+/* Windows 고대비: 바탕색이 모두 한 색으로 바뀌어 '지금 읽는 자리' 막대와 읽기 진행 막대가 사라졌다. 시스템 강조색으로 그린다 */
+@media (forced-colors: active) {
+  .toc--spy .toc__list a[aria-current]::before,
+  .readbar span { forced-color-adjust: none; background: Highlight; }
+}
+/* 대비 높이기: 누를 수 있다는 표시인 옅은 밑줄(2.07:1)을 글자색으로.
+   상자 테두리(--line)는 진하게 하지 않는다 — 그러면 카드에 마우스를 올렸을 때 파란 테두리로 바뀌며 오히려 흐려진다 */
+@media (prefers-contrast: more) {
+  .years a,
+  .mind__card a,
+  .flow a { border-bottom-color: currentColor; }
+  .toc a { text-decoration-color: currentColor; }
+}
+/* 대비 높이기 · 투명도 줄이기: 반투명 메뉴 줄을 불투명하게 */
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .nav { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* =========================================================
+   누르는 순간 (2026-12-16 애플 리뷰 E21)
+   왜: 누르고 있는 동안 달라지는 것이 없었고, 휴대폰에서는 브라우저 기본 번쩍임만 있었다.
+   움직임 없이 색만 바로 바뀐다. 번쩍임을 끄는 대신 누를 수 있는 것에는 모두 누른 모양이 있어야 한다 —
+   새 링크는 맨 앞 규칙(글 링크)에 저절로 든다. 새 버튼 · 카드를 만들면 여기에 넣는다.
+   마우스 올림 규칙과 세기가 같아서 맨 뒤에 둔다.
+   Windows 고대비에서는 시스템이 테두리 · 바탕색을 정하므로 글 링크와 주 버튼만 반응한다
+   ========================================================= */
+/* 메뉴 · 목차 칸은 빈 곳을 눌러도 듣는 코드(main.js)가 있어 함께 끈다 */
+a,
+button,
+.nav__links,
+.toc { -webkit-tap-highlight-color: transparent; }
+a:active,
+button:active,
+.intro-card:active { transition-duration: 0s; }
+/* 글 링크(로고 · 돌아가기 · 목차 줄 · 글 속 링크 · '맨 위로' 등): 글이 옅어진다 */
+a:not(.btn, .next, .more__card, .pcard__link, .intro-card__link, .nav__links a):active { opacity: 0.6; }
+/* 버튼 · 메뉴: 바탕이 진해진다 */
+.btn--primary:active { filter: brightness(0.85); }
+.btn--ghost:active { border-color: var(--blue); background: rgba(45, 107, 255, 0.22); }
+.nav__links a:active,
+.toc-btn:active,
+.nav__toggle:active { background: rgba(255, 255, 255, 0.14); }
+/* 카드 · 상자: 테두리가 밝은 파랑이 된다. 메인 카드는 카드 링크를 누를 때만(안의 '플레이 영상 ↗'은 글 링크로 반응한다) */
+.next:active,
+.more__card:active,
+.intro-card:active { border-color: var(--blue-hi); }
+.pcard:has(.pcard__link:active) { border-color: var(--blue-hi); transition-duration: 0s; }
+@supports not selector(:has(a)) {
+  .pcard:active { border-color: var(--blue-hi); transition-duration: 0s; }
+}
