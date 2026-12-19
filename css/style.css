@@ -1326,35 +1326,32 @@ a:not(.btn, .next, .more__card, .pcard__link, .intro-card__link, .nav__links a):
   .nav--home .nav__toggle { margin-left: auto; } /* 휴대폰에서는 메뉴 링크가 펼침 칸이라 자리를 차지하지 않는다 */
 }
 
-/* ---------- 첫 화면 ---------- */
-.intro { padding: 96px 0 64px; text-align: center; }
-.intro__inner { display: flex; flex-direction: column; align-items: center; }
-.intro__name {
-  font-size: clamp(2.5rem, 6vw, 3.5rem); /* 40 ~ 56px */
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  font-weight: 700;
-}
-.intro__role { font-size: var(--fs-h2); font-weight: 500; line-height: 1.35; margin-top: 8px; }
-.intro__lead { font-size: var(--fs-body); color: var(--muted); max-width: 36em; margin-top: 20px; }
-.intro__lead strong { color: var(--text); font-weight: 600; }
-.intro__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+/* ---------- 첫 화면 ----------
+   애플식 가운데 첫 화면(.intro)을 넣었다가 상욱 요청으로 예전 첫 화면(.hero · 소개 카드 · 연도 세 줄)으로 되돌렸다 (2026-12-19).
+   그 규칙들은 이 파일 앞쪽 '첫 화면'에 그대로 있다. 연도 세 줄의 장르를 누르면 아래 그 게임 타일로 내려간다(js/main.js 6번) */
 
 /* 소개와 프로젝트 사이 구분 선 */
 .divider { border: 0; border-top: 1px solid var(--line); margin: 0 0 56px; }
 
 /* ---------- 알약 버튼 — 애플 버튼 크기 ----------
    글 17px · 높이 45px(누르는 자리 44 이상). 다른 쪽의 .btn(15px · 52px)은 그대로 둔다 */
-.intro__cta .btn,
 .tile__cta .btn {
   font-size: var(--fs-body);
   line-height: 1.25;
   padding: 11px 22px;
 }
-/* 새 첫 화면 · 타일의 주 버튼만 파랑 한 색(애플 버튼처럼). 연락처의 메일 버튼은 예전 그라데이션 그대로다.
+/* 타일의 주 버튼만 파랑 한 색(애플 버튼처럼). 첫 화면 · 연락처 버튼은 예전 그라데이션 그대로다.
    흰 글 대비 4.5:1 */
-.intro__cta .btn--primary,
 .tile__cta .btn--primary { background: var(--blue); }
+/* 타일 어디를 눌러도 상세 쪽으로 간다 — '상세 보기' 링크의 누르는 자리를 타일 전체로 넓힌다(예전 메인 카드와 같은 방식).
+   스크립트가 없어도 되고, 가운데 단추 · Ctrl+클릭으로 새 탭에 여는 것도 그대로다.
+   타일 위에 마우스가 있으면 '상세 보기'가 마우스를 올린 모양이 돼서 어디로 가는지 보인다.
+   '영상 보기'와 멈춤 버튼은 이 덮개 위(z-index 2)에 둬서 제 일을 한다 (2026-12-19 상욱 요청) */
+.tile__cta .btn--primary::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.tile__cta .btn--line { position: relative; z-index: 2; }
+/* 누르는 동안의 어두워짐을 filter 대신 안쪽 그림자로 한다. filter 가 붙는 순간 버튼이 덮개(::after)의 기준 상자가 돼서
+   덮개가 버튼 크기로 줄고, 타일 빈 곳에서 누른 손을 떼면 링크가 아닌 타일이 눌린 것으로 돼 상세 쪽으로 가지 않았다 */
+.tile__cta .btn--primary:active { filter: none; box-shadow: inset 0 0 0 999px rgba(0, 0, 0, 0.15); }
 /* 테두리 버튼 — '영상 보기'. 뒤 영상이 밝아져도 글이 읽히게 안쪽에 반투명 칠(어두운 화면은 검정, 밝은 화면은 흰색)을 깐다
    (세 영상의 장면을 0.5초마다 · 흐린 그림까지, 1440 · 375 폭에서 재서 글 대비 4.5:1 이상인지 확인 — 기록은 .claude/reviews/apple-main-2026-12-19/README.md) */
 .btn--line { border-color: var(--blue-hi); color: var(--blue-hi); background: var(--tile-line-fill); }
@@ -1368,7 +1365,7 @@ a:not(.btn, .next, .more__card, .pcard__link, .intro-card__link, .nav__links a):
 .tile {
   --tile-filter: brightness(0.5) saturate(1.3); /* 흐림은 영상 파일에 구워 넣었다 — 여기서 blur() 를 다시 넣지 않는다(index.html 2번 주석) */
   --tile-scrim: linear-gradient(to bottom, rgba(5, 5, 8, 0.45) 0%, rgba(5, 5, 8, 0.2) 45%, rgba(5, 5, 8, 0.55) 100%);
-  --tile-sub: rgba(236, 238, 246, 0.8); /* 맡은 일 한 줄 — 회색(--muted)은 밝은 장면에서 4.5:1 아래로 떨어져 흰 글을 옅게 쓴다 */
+  --tile-sub: rgba(236, 238, 246, 0.88); /* 맡은 일 한 줄 — 회색(--muted)은 밝은 장면에서 4.5:1 아래로 떨어져 흰 글을 옅게 쓴다. 뒤 영상을 덜 흐리게 한 뒤(2026-12-19) 휴대폰에서 4.67 까지 내려가 0.8 → 0.88 */
   --tile-line-fill: rgba(5, 5, 8, 0.5);
   --tile-line-hover: rgba(22, 32, 66, 0.8);
   --tile-line-active: rgba(30, 44, 92, 0.9);
@@ -1380,6 +1377,11 @@ a:not(.btn, .next, .more__card, .pcard__link, .intro-card__link, .nav__links a):
   --tile-pause-active: rgba(255, 255, 255, 0.22);
 }
 .works { display: grid; gap: 12px; }
+/* 장르 링크 · #주소로 타일에 올 때 타일 윗선이 메뉴 줄(64 + 선 1) 바로 아래에 서게 한다.
+   html 의 scroll-padding-top(84)에 더해지는 값이라, 그대로 두면 앞 타일이 20px 비쳤다 */
+.tile { scroll-margin-top: -19px; }
+/* 장르 링크로 온 키보드 사용자에게 지금 타일을 보여 주는 테두리 — 타일이 화면 폭 전체라 안쪽에 그린다 */
+.tile:focus-visible { outline-offset: -4px; border-radius: 0; }
 .tile {
   position: relative;
   isolation: isolate; /* 뒤 영상(z-index: -1)이 타일 밖으로 내려가지 않게 */
@@ -1405,7 +1407,7 @@ a:not(.btn, .next, .more__card, .pcard__link, .intro-card__link, .nav__links a):
 .tile__cta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 28px; }
 .tile__shot {
   width: 100%;
-  max-width: 880px;
+  max-width: 680px; /* 1440×900 화면에서 타일 하나(이름 ~ 그림)가 메뉴 줄 아래 한 화면에 다 들어오는 크기. 예전 880 은 상욱이 크다고 함 (2026-12-19) */
   margin-top: 48px;
   border-radius: var(--radius);
   border: 1px solid var(--tile-shot-border);
@@ -1413,7 +1415,7 @@ a:not(.btn, .next, .more__card, .pcard__link, .intro-card__link, .nav__links a):
 }
 
 /* 뒤 배경: 흐린 그림(영상 첫 장면)이 늘 깔리고, 스크립트가 그 위에 같은 영상을 얹는다.
-   흐림은 파일에 구워 넣은 것이라(320×200) 여기서는 밝기 · 채도만 바꾼다. 브라우저 흐림(blur)은 그래픽 카드가 없는 기기에서
+   흐림은 파일에 구워 넣은 것이라(480×300) 여기서는 밝기 · 채도만 바꾼다. 브라우저 흐림(blur)은 그래픽 카드가 없는 기기에서
    화면을 1초 14장까지 떨어뜨렸다(구운 파일은 32장, 2026-12-19 잼). 1.2배로 키워 가장자리를 밖으로 밀고,
    위아래를 덮개로 한 번 더 눌러 글이 늘 읽히게 한다 */
 .tile__bg { position: absolute; inset: 0; z-index: -1; }
@@ -1441,7 +1443,7 @@ a:not(.btn, .next, .more__card, .pcard__link, .intro-card__link, .nav__links a):
   position: absolute;
   right: 16px;
   bottom: 16px;
-  z-index: 1;
+  z-index: 2; /* 타일 전체를 덮는 '상세 보기' 누르는 자리보다 위 */
   display: grid;
   place-items: center;
   width: 44px;
@@ -1460,8 +1462,6 @@ a:not(.btn, .next, .more__card, .pcard__link, .intro-card__link, .nav__links a):
 .tile__pause:active { background: var(--tile-pause-active); }
 
 @media (max-width: 640px) {
-  .intro { padding: 64px 0 48px; }
-  .intro__role { font-size: var(--fs-h3); }
   .divider { margin-bottom: 40px; }
   .tile { padding: 48px 16px 72px; } /* 아래 72: 오른쪽 아래 멈춤 버튼(16 + 44)이 그림과 겹치지 않게 */
   .tile__meta { font-size: var(--fs-h3); }

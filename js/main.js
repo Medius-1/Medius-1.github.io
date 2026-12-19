@@ -1,6 +1,6 @@
 // 김상욱 포트폴리오 — 공통 스크립트
-// 하는 일은 다섯 가지다: 휴대폰 메뉴 열고 닫기, 메인 프로젝트 타일 뒤 흐린 영상,
-// 상세 쪽 읽기 진행 막대와 목차 돕기, 메인 쪽 어두운 · 밝은 화면 전환, 맨 아래 연도.
+// 하는 일은 여섯 가지다: 휴대폰 메뉴 열고 닫기, 메인 프로젝트 타일 뒤 흐린 영상,
+// 상세 쪽 읽기 진행 막대와 목차 돕기, 메인 쪽 어두운 · 밝은 화면 전환, 장르 → 타일로 내려가기, 맨 아래 연도.
 // 이 파일이 없어도 사이트 내용은 전부 보인다.
 
 (function () {
@@ -314,6 +314,24 @@
     paintThemeBtn();
     themeBtn.hidden = false;
   }
+
+  // 6) 메인 첫 화면 연도 세 줄의 장르를 누르면 아래 그 게임 타일로 부드럽게 내려간다 (2026-12-19 상욱 요청)
+  // 사이트 전체의 부드러운 스크롤은 2026-12-15 에 뺐다(애플 리뷰 E4 — Tab 으로 옮길 때도 미끄러졌다). 여기는 이 세 링크를 누를 때만 미끄러진다.
+  // '움직임 줄이기' 설정이면 바로 그 자리로 간다. 스크립트가 없어도 보통 #주소 링크라 바로 그 자리로 간다.
+  // Ctrl · Shift 등을 누른 채 누르면(새 탭 · 새 창) 브라우저에 맡긴다
+  Array.prototype.forEach.call(document.querySelectorAll('.hero .years a[href^="#"]'), function (link) {
+    link.addEventListener("click", function (e) {
+      var target = document.getElementById(link.getAttribute("href").slice(1));
+      if (!target || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      if (window.history && window.history.pushState) window.history.pushState(null, "", "#" + target.id); // 주소에도 남겨 '뒤로'로 돌아올 수 있게
+      // 키보드로 누른 사람의 다음 Tab 이 그 타일에서 이어지게 포커스를 옮긴다(화면은 움직이지 않게)
+      target.setAttribute("tabindex", "-1");
+      try { target.focus({ preventScroll: true }); } catch (err) {}
+    });
+  });
 
   // 4) 맨 아래 연도
   var year = document.querySelector("[data-year]");
