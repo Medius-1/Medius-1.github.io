@@ -1,6 +1,6 @@
 // 김상욱 포트폴리오 — 공통 스크립트
-// 하는 일은 네 가지다: 휴대폰 메뉴 열고 닫기, 프로젝트 썸네일 미리보기 영상,
-// 상세 쪽 읽기 진행 막대와 목차 돕기, 맨 아래 연도.
+// 하는 일은 다섯 가지다: 휴대폰 메뉴 열고 닫기, 메인 프로젝트 타일 뒤 흐린 영상,
+// 상세 쪽 읽기 진행 막대와 목차 돕기, 메인 쪽 어두운 · 밝은 화면 전환, 맨 아래 연도.
 // 이 파일이 없어도 사이트 내용은 전부 보인다.
 
 (function () {
@@ -45,104 +45,97 @@
     });
   }
 
-  // 2) 프로젝트 썸네일 미리보기 영상
-  // 카드에 data-preview="영상 경로" 가 있을 때만 움직인다. 없으면 그냥 썸네일 카드다.
-  // 마우스를 올리거나 키보드로 카드에 들어와서 0.8초 머물면 재생하고, 떠나면 멈추고 썸네일로 돌아간다.
-  // 화면 전체에서 한 번에 한 카드만 재생한다. 다른 카드가 재생을 시작하면 앞 카드는 멈춘다
-  // (키보드로 한 카드에 들어가 있는 채로 마우스를 다른 카드에 올려도 둘이 함께 나오지 않는다) (2026-12-10)
-  var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  // 2) 프로젝트 타일 뒤 흐린 영상 (2026-12-19 — 예전 '마우스를 올리면 썸네일 자리에서 재생'을 바꿨다)
+  // 타일에 data-bg-video="영상 경로" 가 있을 때만 움직인다. 타일이 화면에 들어오면 재생하고, 벗어나면 멈춘다.
+  // 영상은 처음 화면에 들어올 때 만든다 — 아래까지 내리지 않은 방문자는 영상을 내려받지 않는다.
+  // 틀지 않는 때: '움직임 줄이기' 설정 · 데이터 절약 모드 · 화면 안을 알 수 없는 옛 브라우저. 그때는 흐린 그림만 남는다.
+  // 휴대폰 저전력 모드처럼 브라우저가 자동 재생을 막아도 흐린 그림이 그대로라 빈 곳이 생기지 않는다
   var lessMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // css 의 마우스 올림 모양과 같은 조건이다(2026-12-16 — 예전에는 여기만 hover: hover 였다).
-  // 손가락으로 누르는 기기에는 "올리기"가 없고, 움직임을 줄이라는 설정이면 틀지 않는다
-  if (canHover && !lessMotion) {
-    var WAIT_MS = 800; // 이만큼 머물러야 재생한다. 스크롤하다 스친 카드는 틀지 않는다
-    var stopPlaying = null; // 지금 재생 중인 카드를 멈추는 함수
+  var saveData = navigator.connection && navigator.connection.saveData;
+  var tiles = document.querySelectorAll(".tile[data-bg-video]");
+  if (tiles.length && !lessMotion && !saveData && "IntersectionObserver" in window) {
+    var ICON_PAUSE = '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>';
+    var ICON_PLAY = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11a.6.6 0 0 0 .9.5l9-5.5a.6.6 0 0 0 0-1l-9-5.5a.6.6 0 0 0-.9.5z"/></svg>';
 
-    Array.prototype.forEach.call(document.querySelectorAll(".pcard"), function (card) {
-      var src = card.getAttribute("data-preview");
-      var media = card.querySelector(".pcard__media");
-      if (!src || !media) return;
-      var video = null;
-      var timer = 0;
-      var active = false; // 재생을 시작했는가(영상을 받아 오는 중도 포함)
-      var hovered = false;
-      var focused = false;
+    var setup = function (tile) {
+      var bg = tile.querySelector(".tile__bg");
+      if (!bg) return null;
+      var name = (tile.querySelector(".tile__title") || {}).textContent || "";
+      var state = { video: null, inView: false, userPaused: false, btn: null };
 
+      var video = document.createElement("video");
+      video.muted = true;
+      video.defaultMuted = true; // iPhone 은 속성으로도 소리 없음이어야 자동 재생한다
+      video.setAttribute("muted", "");
+      video.loop = true;
+      video.playsInline = true;
+      video.setAttribute("playsinline", "");
+      video.preload = "none";
+      video.setAttribute("aria-hidden", "true");
+      video.tabIndex = -1;
+      video.disablePictureInPicture = true;
+      video.src = tile.getAttribute("data-bg-video");
+      // 실제로 화면이 나오기 시작한 뒤에 보여 준다(검은 화면이 먼저 번쩍이지 않게). 멈춤 버튼도 이때 처음 만든다
+      video.addEventListener("playing", function () {
+        tile.classList.add("is-playing");
+        if (!state.btn) makeButton();
+      });
+      video.addEventListener("error", function () { tile.classList.remove("is-playing"); });
+      bg.appendChild(video);
+      state.video = video;
+
+      // 멈춤 · 재생 버튼 — 움직이는 배경을 보는 사람이 멈출 수 있어야 한다(WCAG 2.2.2). 누른 타일만 멈춘다
+      function makeButton() {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tile__pause";
+        btn.addEventListener("click", function () {
+          state.userPaused = !state.userPaused;
+          if (state.userPaused) video.pause(); else play();
+          label();
+        });
+        tile.appendChild(btn);
+        state.btn = btn;
+        label();
+      }
+      function label() {
+        if (!state.btn) return;
+        state.btn.innerHTML = state.userPaused ? ICON_PLAY : ICON_PAUSE;
+        state.btn.setAttribute("aria-label", name + " 배경 영상 " + (state.userPaused ? "재생" : "멈추기"));
+      }
       function play() {
-        timer = 0;
-        if (!hovered && !focused) return;
-        if (stopPlaying && stopPlaying !== stop) stopPlaying();
-        stopPlaying = stop;
-        active = true;
-        if (!video) {
-          // 처음 재생할 때에만 영상을 만든다 — 0.8초를 머물지 않은 방문자는 영상을 내려받지 않는다
-          video = document.createElement("video");
-          video.muted = true;
-          video.loop = true;
-          video.playsInline = true;
-          video.preload = "none";
-          video.setAttribute("aria-hidden", "true");
-          video.tabIndex = -1;
-          video.src = src;
-          // 실제로 화면이 나오기 시작한 뒤에 보여 준다(검은 화면이 먼저 번쩍이지 않게)
-          video.addEventListener("playing", function () {
-            if (active) card.classList.add("is-previewing");
-          });
-          video.addEventListener("error", function () {
-            card.classList.remove("is-previewing");
-          });
-          media.appendChild(video);
-        }
-        try { video.currentTime = 0; } catch (e) {}
         var p = video.play();
-        // 재생이 시작되기 전에 마우스를 떼면 브라우저가 재생을 취소하며 오류를 낸다 — 무시해도 되는 오류다
+        // 자동 재생이 막히거나, 재생 전에 화면 밖으로 나가 멈추면 오류가 난다 — 흐린 그림이 남으니 무시해도 된다
         if (p && p.catch) p.catch(function () {});
       }
+      state.update = function () {
+        if (state.inView && !state.userPaused) play(); else video.pause();
+      };
+      return state;
+    };
 
-      function stop() {
-        clearTimeout(timer);
-        timer = 0;
-        active = false;
-        if (stopPlaying === stop) stopPlaying = null;
-        card.classList.remove("is-previewing");
-        // 멈춘 장면 그대로 옅어지게 둔다. 여기서 되감으면 '보던 장면 → 첫 장면 → 썸네일'로 한 번 튀었다. 되감기는 다시 틀 때 play() 가 한다 (2026-12-16 애플 리뷰 E17)
-        if (video) video.pause();
-      }
-
-      // 마우스나 키보드 중 하나라도 카드에 있으면 0.8초 뒤 재생, 둘 다 떠나면 멈춘다
-      function update() {
-        if (hovered || focused) {
-          if (!active && !timer) timer = setTimeout(play, WAIT_MS);
-        } else {
-          stop();
+    var states = [];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var i = Array.prototype.indexOf.call(tiles, en.target);
+        if (!states[i]) {
+          if (!en.isIntersecting) return; // 아직 한 번도 들어오지 않은 타일은 만들지 않는다
+          states[i] = setup(en.target);
+          if (!states[i]) return;
         }
-      }
+        states[i].inView = en.isIntersecting;
+        states[i].update();
+      });
+    }, { rootMargin: "120px 0px" });
+    Array.prototype.forEach.call(tiles, function (t) { io.observe(t); });
 
-      card.addEventListener("mouseenter", function () { hovered = true; update(); });
-      card.addEventListener("mouseleave", function () { hovered = false; update(); });
-      card.addEventListener("focusin", function (e) {
-        // 키보드로 들어온 포커스만 센다. 마우스로 '플레이 영상 ↗'을 눌러도 링크에 포커스가 남는데,
-        // 그것까지 세면 마우스를 치운 뒤에도 영상이 계속 나온다
-        focused = isKeyboardFocus(e.target);
-        update();
-      });
-      card.addEventListener("focusout", function (e) {
-        // 같은 카드 안에서 제목 → '플레이 영상 ↗' 으로 옮길 때는 멈추지 않는다(영상이 처음부터 다시 시작하지 않게)
-        if (e.relatedTarget && card.contains(e.relatedTarget)) return;
-        focused = false;
-        update();
-      });
-      // 상세 쪽으로 갔다가 '뒤로'로 돌아오면 브라우저가 떠날 때 모습 그대로 쪽을 되살릴 수 있다 — 떠날 때 멈춰 둔다
-      window.addEventListener("pagehide", function () {
-        hovered = false;
-        focused = false;
-        stop();
+    // 다른 탭으로 가면 멈추고, 돌아오면 보이던 타일만 다시 튼다
+    document.addEventListener("visibilitychange", function () {
+      states.forEach(function (s) {
+        if (!s) return;
+        if (document.hidden) s.video.pause(); else s.update();
       });
     });
-  }
-
-  function isKeyboardFocus(el) {
-    try { return el.matches(":focus-visible"); } catch (e) { return false; } // :focus-visible 을 모르는 브라우저는 키보드 재생 없음
   }
 
   // 3) 상세 쪽: 읽기 진행 막대 · 좁은 화면 '목차' 버튼 · 지금 읽는 자리 (2026-12-10)
@@ -285,6 +278,41 @@
     window.addEventListener("resize", readSchedule);
     window.addEventListener("load", readSchedule); // 그림 · 글꼴이 늦게 들어와 쪽 길이가 바뀔 때
     readUpdate();
+  }
+
+  // 5) 어두운 · 밝은 화면 전환 (2026-12-19 — 버튼은 메인 쪽 메뉴 줄 오른쪽 끝에만 있다)
+  // 처음은 늘 어두운 화면이다. 고른 것은 이 브라우저에 기억해 두고(localStorage 'ksw-theme'),
+  // 다음에 메인 쪽을 열면 index.html <head> 의 짧은 스크립트가 그림을 그리기 전에 먼저 칠한다(한 번 번쩍이지 않게).
+  // 바뀔 때 움직임은 없다 — 색만 바로 바뀐다. 상세 · 소개 쪽은 어두운 화면 그대로다
+  var themeBtn = document.querySelector(".theme-btn");
+  if (themeBtn) {
+    var root = document.documentElement;
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    var ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
+    var paintThemeBtn = function () {
+      var light = root.getAttribute("data-theme") === "light";
+      // 버튼 그림은 '누르면 갈 화면'이다: 어두운 화면에서는 해, 밝은 화면에서는 달
+      themeBtn.innerHTML = light ? ICON_MOON : ICON_SUN;
+      var label = light ? "어두운 화면으로 보기" : "밝은 화면으로 보기";
+      themeBtn.setAttribute("aria-label", label);
+      themeBtn.title = label;
+      if (metaTheme) metaTheme.setAttribute("content", light ? "#f5f5f7" : "#050508");
+    };
+    themeBtn.addEventListener("click", function () {
+      var light = root.getAttribute("data-theme") !== "light";
+      // 바꾸는 순간에는 버튼 · 메뉴의 색 바뀜(0.2초)을 끈다 — 몇 곳만 늦게 바뀌어 두 화면이 섞여 보이지 않게. 두 번 그린 뒤 되돌린다
+      root.classList.add("theme-switching");
+      if (light) root.setAttribute("data-theme", "light");
+      else root.removeAttribute("data-theme");
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () { root.classList.remove("theme-switching"); });
+      });
+      try { localStorage.setItem("ksw-theme", light ? "light" : "dark"); } catch (e) {} // 기억을 막아 둔 브라우저는 이번 방문에만 바뀐다
+      paintThemeBtn();
+    });
+    paintThemeBtn();
+    themeBtn.hidden = false;
   }
 
   // 4) 맨 아래 연도

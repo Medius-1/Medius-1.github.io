@@ -1287,3 +1287,252 @@ a:not(.btn, .next, .more__card, .pcard__link, .intro-card__link, .nav__links a):
 @supports not selector(:has(a)) {
   .pcard:active { border-color: var(--blue-hi); transition-duration: 0s; }
 }
+
+/* =========================================================
+   메인 쪽 — 애플 제품 소개 쪽 같은 배치 (2026-12-19)
+   첫 화면은 가운데 정렬 글 한 덩어리, 그 아래 구분 선, 프로젝트는 게임마다 화면 폭 전체 타일 한 장.
+   타일 = 게임 이름 → 장르 · 엔진 → 맡은 일 한 줄 → 버튼 둘 → 큰 그림, 뒤에는 그 게임 영상을 흐리게 깐다.
+   글자 크기는 첫 화면 이름 · 게임 이름만 단계 밖(쪽 제목 h1 과 같은 자리)이고 나머지는 다섯 단계 안이다.
+   밝은 화면(html[data-theme="light"])은 이 블록 맨 아래에 모았다
+   ========================================================= */
+
+/* ---------- 메뉴 줄 오른쪽 끝: 화면 전환 버튼 ----------
+   넓은 화면은 [로고 ……… Work About Contact ☀], 휴대폰은 [로고 ……… 메뉴 ☀].
+   메뉴 링크(넓은 화면) · '메뉴' 버튼(휴대폰)을 오른쪽으로 밀고, 그 뒤에 버튼을 붙인다.
+   메인 쪽 메뉴 줄(.nav--home)에만 건다 — 상세 쪽은 '목차' 버튼이 스스로 오른쪽으로 밀고 있어서(margin-left: auto),
+   여기 규칙이 상세 쪽에도 걸리면 '목차'가 줄 가운데로 떴다 */
+.nav--home .nav__links { margin-left: auto; }
+.theme-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-left: 8px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.theme-btn[hidden] { display: none; }
+.theme-btn svg { width: 18px; height: 18px; }
+@media (hover: hover) and (pointer: fine) {
+  .theme-btn:hover { background: rgba(255, 255, 255, 0.06); }
+}
+.theme-btn:active { background: rgba(255, 255, 255, 0.14); }
+@media (max-width: 640px) {
+  .nav--home .nav__toggle { margin-left: auto; } /* 휴대폰에서는 메뉴 링크가 펼침 칸이라 자리를 차지하지 않는다 */
+}
+
+/* ---------- 첫 화면 ---------- */
+.intro { padding: 96px 0 64px; text-align: center; }
+.intro__inner { display: flex; flex-direction: column; align-items: center; }
+.intro__name {
+  font-size: clamp(2.5rem, 6vw, 3.5rem); /* 40 ~ 56px */
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+.intro__role { font-size: var(--fs-h2); font-weight: 500; line-height: 1.35; margin-top: 8px; }
+.intro__lead { font-size: var(--fs-body); color: var(--muted); max-width: 36em; margin-top: 20px; }
+.intro__lead strong { color: var(--text); font-weight: 600; }
+.intro__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+
+/* 소개와 프로젝트 사이 구분 선 */
+.divider { border: 0; border-top: 1px solid var(--line); margin: 0 0 56px; }
+
+/* ---------- 알약 버튼 — 애플 버튼 크기 ----------
+   글 17px · 높이 45px(누르는 자리 44 이상). 다른 쪽의 .btn(15px · 52px)은 그대로 둔다 */
+.intro__cta .btn,
+.tile__cta .btn {
+  font-size: var(--fs-body);
+  line-height: 1.25;
+  padding: 11px 22px;
+}
+/* 새 첫 화면 · 타일의 주 버튼만 파랑 한 색(애플 버튼처럼). 연락처의 메일 버튼은 예전 그라데이션 그대로다.
+   흰 글 대비 4.5:1 */
+.intro__cta .btn--primary,
+.tile__cta .btn--primary { background: var(--blue); }
+/* 테두리 버튼 — '영상 보기'. 뒤 영상이 밝아져도 글이 읽히게 안쪽에 반투명 칠(어두운 화면은 검정, 밝은 화면은 흰색)을 깐다
+   (세 영상의 장면을 0.5초마다 · 흐린 그림까지, 1440 · 375 폭에서 재서 글 대비 4.5:1 이상인지 확인 — 기록은 .claude/reviews/apple-main-2026-12-19/README.md) */
+.btn--line { border-color: var(--blue-hi); color: var(--blue-hi); background: var(--tile-line-fill); }
+@media (hover: hover) and (pointer: fine) {
+  .btn--line:hover { background: var(--tile-line-hover); }
+}
+.btn--line:active { background: var(--tile-line-active); }
+
+/* ---------- 프로젝트 타일 ----------
+   화면(어두운 · 밝은)마다 달라지는 것은 아래 변수에 모았다. 밝은 화면 값은 이 블록 맨 아래 */
+.tile {
+  --tile-filter: brightness(0.5) saturate(1.3); /* 흐림은 영상 파일에 구워 넣었다 — 여기서 blur() 를 다시 넣지 않는다(index.html 2번 주석) */
+  --tile-scrim: linear-gradient(to bottom, rgba(5, 5, 8, 0.45) 0%, rgba(5, 5, 8, 0.2) 45%, rgba(5, 5, 8, 0.55) 100%);
+  --tile-sub: rgba(236, 238, 246, 0.8); /* 맡은 일 한 줄 — 회색(--muted)은 밝은 장면에서 4.5:1 아래로 떨어져 흰 글을 옅게 쓴다 */
+  --tile-line-fill: rgba(5, 5, 8, 0.5);
+  --tile-line-hover: rgba(22, 32, 66, 0.8);
+  --tile-line-active: rgba(30, 44, 92, 0.9);
+  --tile-shot-border: rgba(255, 255, 255, 0.08);
+  --tile-shot-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --tile-pause-bg: rgba(5, 5, 8, 0.5);
+  --tile-pause-border: rgba(255, 255, 255, 0.18);
+  --tile-pause-hover: rgba(255, 255, 255, 0.14);
+  --tile-pause-active: rgba(255, 255, 255, 0.22);
+}
+.works { display: grid; gap: 12px; }
+.tile {
+  position: relative;
+  isolation: isolate; /* 뒤 영상(z-index: -1)이 타일 밖으로 내려가지 않게 */
+  overflow: hidden;
+  padding: 64px var(--gutter) 72px;
+  text-align: center;
+  background: var(--bg-raised); /* 영상 · 그림이 오기 전 */
+}
+.tile__inner { display: flex; flex-direction: column; align-items: center; max-width: var(--wrap); margin: 0 auto; }
+.tile__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 3.5rem); /* 40 ~ 56px — 첫 화면 이름과 같은 크기 */
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+.tile__meta { font-size: var(--fs-h2); font-weight: 500; line-height: 1.35; margin-top: 10px; }
+.tile__dot { color: var(--muted); }
+.tile__genre,
+.tile__engine { white-space: nowrap; } /* 'Unreal Engine 5.7' 이 '5.7' 만 다음 줄로 떨어지지 않게 */
+/* 맡은 일 한 줄 — 예전 카드 글 그대로. 넓은 화면에서 한 줄, 휴대폰에서는 두세 줄 */
+.tile__role { font-size: var(--fs-body); color: var(--tile-sub); max-width: 40em; margin-top: 12px; }
+.tile__cta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 28px; }
+.tile__shot {
+  width: 100%;
+  max-width: 880px;
+  margin-top: 48px;
+  border-radius: var(--radius);
+  border: 1px solid var(--tile-shot-border);
+  box-shadow: var(--tile-shot-shadow);
+}
+
+/* 뒤 배경: 흐린 그림(영상 첫 장면)이 늘 깔리고, 스크립트가 그 위에 같은 영상을 얹는다.
+   흐림은 파일에 구워 넣은 것이라(320×200) 여기서는 밝기 · 채도만 바꾼다. 브라우저 흐림(blur)은 그래픽 카드가 없는 기기에서
+   화면을 1초 14장까지 떨어뜨렸다(구운 파일은 32장, 2026-12-19 잼). 1.2배로 키워 가장자리를 밖으로 밀고,
+   위아래를 덮개로 한 번 더 눌러 글이 늘 읽히게 한다 */
+.tile__bg { position: absolute; inset: 0; z-index: -1; }
+.tile__bg img,
+.tile__bg video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--tile-filter);
+  transform: scale(1.2);
+}
+.tile__bg video { opacity: 0; transition: opacity 0.6s; }
+.tile.is-playing .tile__bg video { opacity: 1; }
+.tile__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tile-scrim);
+}
+
+/* 배경 영상 멈춤 · 재생 버튼 — 애플 쪽처럼 타일 오른쪽 아래 작은 동그라미. 영상이 재생될 때만 스크립트가 만든다 */
+.tile__pause {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--tile-pause-border);
+  border-radius: 999px;
+  background: var(--tile-pause-bg);
+  color: var(--text);
+  cursor: pointer;
+}
+.tile__pause svg { width: 14px; height: 14px; fill: currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  .tile__pause:hover { background: var(--tile-pause-hover); }
+}
+.tile__pause:active { background: var(--tile-pause-active); }
+
+@media (max-width: 640px) {
+  .intro { padding: 64px 0 48px; }
+  .intro__role { font-size: var(--fs-h3); }
+  .divider { margin-bottom: 40px; }
+  .tile { padding: 48px 16px 72px; } /* 아래 72: 오른쪽 아래 멈춤 버튼(16 + 44)이 그림과 겹치지 않게 */
+  .tile__meta { font-size: var(--fs-h3); }
+  /* 휴대폰에서는 장르와 엔진을 늘 두 줄로 — 게임마다 줄 바꿈 자리가 달라지지 않게 */
+  .tile__dot { display: none; }
+  .tile__genre,
+  .tile__engine { display: block; }
+  .tile__shot { margin-top: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile__bg video { transition: none; }
+}
+/* Windows 고대비: 시스템이 글 · 바탕색을 정하는데 흐린 그림은 남아 밝은 테마에서 글이 묻힌다 — 뒤 배경을 감춘다 */
+@media (forced-colors: active) {
+  .tile__bg { display: none; }
+}
+/* '대비 높이기' 설정: 덮개를 더 짙게 */
+@media (prefers-contrast: more) {
+  .tile { --tile-scrim: rgba(5, 5, 8, 0.7); }
+}
+
+/* =========================================================
+   밝은 화면 — 메뉴 줄 오른쪽 끝 버튼으로 고른다(기본은 어두운 화면). 메인 쪽에만 있다.
+   색은 애플 쪽 밝은 화면에 맞췄다: 바탕 #f5f5f7, 글 #1d1d1f, 회색 글 #6e6e73, 버튼 파랑 #0071e3, 링크 파랑 #0066cc.
+   대비: 회색 글 / 바탕 4.7:1, 흰 글 / 버튼 파랑 4.7:1, 링크 파랑 / 바탕 5.1:1
+   ========================================================= */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f5f7;
+  --bg-raised: #ffffff;
+  --surface: #ffffff;
+  --line: #d2d2d7;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --blue: #0071e3;
+  --blue-hi: #0066cc;
+  --purple-hi: #9b1fe8; /* 로고 점 — 흰 바탕에서 옅은 보라가 묻혀서 한 단계 진하게 */
+  --glow-a: rgba(0, 113, 227, 0.08);
+  --glow-b: rgba(176, 38, 255, 0.06);
+}
+/* 화면을 바꾸는 순간에만 붙는다(js/main.js 5번) — 모든 색이 한 번에 바뀌게 */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after { transition: none !important; }
+html[data-theme="light"] .nav { background: rgba(245, 245, 247, 0.8); }
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="light"] .nav__links a:hover,
+  html[data-theme="light"] .nav__toggle:hover,
+  html[data-theme="light"] .theme-btn:hover { background: rgba(0, 0, 0, 0.05); }
+}
+html[data-theme="light"] .nav__links a:active,
+html[data-theme="light"] .nav__toggle:active,
+html[data-theme="light"] .theme-btn:active { background: rgba(0, 0, 0, 0.1); }
+/* 밝은 화면의 타일: 영상은 밝게 흐리고 흰 덮개로 눌러 연한 안개처럼, 글은 검정.
+   밝은 화면에서는 어두운 장면(Märchen · Death's Hand)이 글을 가린다 — 글이 있는 위쪽 23.75rem(380px)까지 덮개를 짙게 두고, 그림 둘레부터 옅게 한다.
+   rem 이라 브라우저 글꼴을 키우면 짙은 곳도 함께 길어진다.
+   '영상 보기' 안쪽은 거의 흰색으로 칠한다. 둘 다 세 영상 · 흐린 그림을 재서 4.5:1 이상이 되게 정한 값이다 */
+html[data-theme="light"] .tile {
+  --tile-filter: brightness(1.1) saturate(1.2);
+  --tile-scrim: linear-gradient(to bottom, rgba(245, 245, 247, 0.82) 0, rgba(245, 245, 247, 0.78) 23.75rem, rgba(245, 245, 247, 0.5) 37.5rem, rgba(245, 245, 247, 0.72) 100%);
+  --tile-sub: #424245;
+  --tile-line-fill: rgba(255, 255, 255, 0.85);
+  --tile-line-hover: rgba(232, 240, 252, 0.9);
+  --tile-line-active: rgba(214, 228, 250, 0.95);
+  --tile-shot-border: rgba(0, 0, 0, 0.08);
+  --tile-shot-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  --tile-pause-bg: rgba(255, 255, 255, 0.7);
+  --tile-pause-border: rgba(0, 0, 0, 0.12);
+  --tile-pause-hover: rgba(255, 255, 255, 0.92);
+  --tile-pause-active: rgba(230, 230, 235, 0.95);
+}
+@media (prefers-contrast: more) {
+  html[data-theme="light"] .tile { --tile-scrim: rgba(245, 245, 247, 0.85); }
+}
