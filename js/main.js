@@ -281,7 +281,7 @@
   }
 
   // 5) 어두운 · 밝은 화면 전환 (2026-12-19 — 버튼은 모든 쪽 메뉴 줄 오른쪽 끝에 있다)
-  // 처음은 늘 어두운 화면이다. 고른 것은 이 브라우저에 기억해 두고(localStorage 'ksw-theme'),
+  // 처음은 밝은 화면이다(2026-12-19 상욱 요청 — 처음엔 어두운 화면이 기본이었다). 고른 것은 이 브라우저에 기억해 두고(localStorage 'ksw-theme' = light | dark),
   // 다음에 어느 쪽을 열든 그 쪽 <head> 의 짧은 스크립트가 그림을 그리기 전에 먼저 칠한다(한 번 번쩍이지 않게).
   // 바뀔 때 움직임은 없다 — 색만 바로 바뀐다. 고른 것은 쪽을 옮겨도 이어진다
   var themeBtn = document.querySelector(".theme-btn");
@@ -315,11 +315,11 @@
     themeBtn.hidden = false;
   }
 
-  // 6) 메인 첫 화면 연도 세 줄의 장르를 누르면 아래 그 게임 타일로 부드럽게 내려간다 (2026-12-19 상욱 요청)
-  // 사이트 전체의 부드러운 스크롤은 2026-12-15 에 뺐다(애플 리뷰 E4 — Tab 으로 옮길 때도 미끄러졌다). 여기는 이 세 링크를 누를 때만 미끄러진다.
+  // 6) 메인 첫 화면 연도 세 줄의 장르를 누르면 아래 그 게임 타일로, '프로젝트 보기 ↓'를 누르면 첫 타일(#work)로 부드럽게 내려간다 (2026-12-19 상욱 요청)
+  // 사이트 전체의 부드러운 스크롤은 2026-12-15 에 뺐다(애플 리뷰 E4 — Tab 으로 옮길 때도 미끄러졌다). 여기는 이 네 링크를 누를 때만 미끄러진다.
   // '움직임 줄이기' 설정이면 바로 그 자리로 간다. 스크립트가 없어도 보통 #주소 링크라 바로 그 자리로 간다.
   // Ctrl · Shift 등을 누른 채 누르면(새 탭 · 새 창) 브라우저에 맡긴다
-  Array.prototype.forEach.call(document.querySelectorAll('.hero .years a[href^="#"]'), function (link) {
+  Array.prototype.forEach.call(document.querySelectorAll('.hero .years a[href^="#"], .hero__cta a[href^="#"]'), function (link) {
     link.addEventListener("click", function (e) {
       var target = document.getElementById(link.getAttribute("href").slice(1));
       if (!target || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

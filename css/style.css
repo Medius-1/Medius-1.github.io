@@ -1374,7 +1374,9 @@ a:not(.btn, .next, .more__card, .pcard__link, .intro-card__link, .nav__links a):
 .works { display: grid; gap: 12px; }
 /* 장르 링크 · #주소로 타일에 올 때 타일 윗선이 메뉴 줄(64 + 선 1) 바로 아래에 서게 한다.
    html 의 scroll-padding-top(84)에 더해지는 값이라, 그대로 두면 앞 타일이 20px 비쳤다 */
-.tile { scroll-margin-top: -19px; }
+.tile,
+.works { scroll-margin-top: -19px; } /* .works = '프로젝트 보기 ↓' · 메뉴 Work(#work) 가 오는 자리 — 첫 타일 윗선이 메뉴 줄 바로 아래에 선다 */
+.works:focus { outline: none; } /* '프로젝트 보기 ↓'로 온 키보드 사용자의 다음 Tab 이 여기서 이어지게 스크립트가 포커스만 옮긴다. 세 타일 전체를 두르는 테두리는 그리지 않는다 */
 /* 장르 링크로 온 키보드 사용자에게 지금 타일을 보여 주는 테두리 — 타일이 화면 폭 전체라 안쪽에 그린다 */
 .tile:focus-visible { outline-offset: -4px; border-radius: 0; }
 .tile {
@@ -1479,7 +1481,8 @@ a:not(.btn, .next, .more__card, .pcard__link, .intro-card__link, .nav__links a):
 }
 
 /* =========================================================
-   밝은 화면 — 메뉴 줄 오른쪽 끝 버튼으로 고른다(기본은 어두운 화면). 처음엔 메인 쪽에만 있었고,
+   밝은 화면 — 메뉴 줄 오른쪽 끝 버튼으로 고른다. 2026-12-19 부터 기본이 밝은 화면이다(각 쪽 <head> 의 한 줄 스크립트가 붙인다.
+   스크립트가 꺼진 브라우저만 이 파일의 기본값인 어두운 화면으로 보인다). 처음엔 메인 쪽에만 있었고,
    2026-12-19 상욱 요청으로 소개 · 상세 쪽까지 넓혔다. 고른 것은 쪽을 옮겨도 이어진다(localStorage 'ksw-theme').
    색은 애플 쪽 밝은 화면에 맞췄다: 바탕 #f5f5f7, 글 #1d1d1f, 회색 글 #6e6e73, 버튼 파랑 #0071e3, 링크 파랑 #0066cc.
    대비: 회색 글 / 바탕 4.7:1, 흰 글 / 버튼 파랑 4.7:1, 링크 파랑 / 바탕 5.1:1
@@ -1511,15 +1514,17 @@ html[data-theme="light"] .nav { background: rgba(245, 245, 247, 0.8); }
 html[data-theme="light"] .nav__links a:active,
 html[data-theme="light"] .nav__toggle:active,
 html[data-theme="light"] .theme-btn:active { background: rgba(0, 0, 0, 0.1); }
-/* 밝은 화면의 타일: 영상은 밝게 흐리고 흰 덮개로 눌러 연한 안개처럼, 글은 검정.
+/* 밝은 화면의 타일: 흰 덮개로 눌러 연한 안개처럼, 글은 검정.
+   2026-12-19 상욱: 밝은 화면에서 뒤 영상이 너무 안 보인다 → 덮개를 옅게(위 0.82 → 0.58, 그림 둘레 0.5 → 0.2), 채도를 올리고,
+   대신 글을 더 진하게(맡은 일 #424245 → #1d1d1f, '영상 보기' 안쪽 칠 0.85 → 0.92) 해서 글 대비 5:1 을 지켰다.
    밝은 화면에서는 어두운 장면(Märchen · Death's Hand)이 글을 가린다 — 글이 있는 위쪽 23.75rem(380px)까지 덮개를 짙게 두고, 그림 둘레부터 옅게 한다.
    rem 이라 브라우저 글꼴을 키우면 짙은 곳도 함께 길어진다.
    '영상 보기' 안쪽은 거의 흰색으로 칠한다. 둘 다 세 영상 · 흐린 그림을 재서 4.5:1 이상이 되게 정한 값이다 */
 html[data-theme="light"] .tile {
-  --tile-filter: brightness(1.1) saturate(1.2);
-  --tile-scrim: linear-gradient(to bottom, rgba(245, 245, 247, 0.82) 0, rgba(245, 245, 247, 0.78) 23.75rem, rgba(245, 245, 247, 0.5) 37.5rem, rgba(245, 245, 247, 0.72) 100%);
-  --tile-sub: #424245;
-  --tile-line-fill: rgba(255, 255, 255, 0.85);
+  --tile-filter: brightness(1) saturate(1.35);
+  --tile-scrim: linear-gradient(to bottom, rgba(245, 245, 247, 0.58) 0, rgba(245, 245, 247, 0.55) 23.75rem, rgba(245, 245, 247, 0.2) 34rem, rgba(245, 245, 247, 0.35) 100%);
+  --tile-sub: #1d1d1f;
+  --tile-line-fill: rgba(255, 255, 255, 0.92);
   --tile-line-hover: rgba(232, 240, 252, 0.9);
   --tile-line-active: rgba(214, 228, 250, 0.95);
   --tile-shot-border: rgba(0, 0, 0, 0.08);

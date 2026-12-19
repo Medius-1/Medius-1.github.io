@@ -26,13 +26,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap">
-  <!-- 밝은 화면을 고른 적이 있으면 그림을 그리기 전에 먼저 칠한다(어두운 화면이 한 번 번쩍이지 않게). 기본은 어두운 화면. 모든 쪽에 같은 줄이 있다 (2026-12-19) -->
-  <script>try { if (localStorage.getItem("ksw-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}</script>
+  <!-- 그림을 그리기 전에 화면 색을 먼저 정한다(다른 화면이 한 번 번쩍이지 않게). 기본은 밝은 화면(2026-12-19 상욱 요청 — 처음엔 어두운 화면이 기본이었다). 어두운 화면을 고른 사람만 어둡게 둔다. 모든 쪽에 같은 줄이 있다 -->
+  <script>(function () { var t = null; try { t = localStorage.getItem("ksw-theme"); } catch (e) {} if (t !== "dark") { document.documentElement.setAttribute("data-theme", "light"); var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", "#f5f5f7"); } })();</script>
   <!-- 뒤의 ?v= 는 날짜 꼬리표다. 메인 쪽 틀을 크게 바꾼 날(2026-12-19), 브라우저에 남아 있던 예전 css · js 가 새 HTML 과 섞이면
        타일이 깨져 보였다(GitHub Pages 는 10분 동안 예전 파일을 다시 쓸 수 있다). 이 쪽 틀이나 같은 이름의 파일(흐린 영상 등)을 바꾸면
        꼬리표를 바꾼다 — 같은 날 두 번째면 뒤에 b, c … 를 붙인다. css · js · 타일 뒤 영상 · 그림의 꼬리표는 늘 같이 바꾼다.
        소개 · 상세 쪽(about.html · projects/*.html)의 css · js 꼬리표도 같은 값으로 같이 바꾼다 -->
-  <link rel="stylesheet" href="css/style.css?v=20261219c">
+  <link rel="stylesheet" href="css/style.css?v=20261219d">
   <!-- 스크립트가 꺼져 있으면 휴대폰 '메뉴' 버튼이 열리지 않는다. 그때만 메뉴 링크 셋을 메뉴 줄에 바로 보여 준다 (2026-12-15 애플 리뷰 E11) -->
   <noscript><style>@media (max-width: 640px) { .nav__toggle { display: none; } .nav__links { display: flex; position: static; flex-direction: row; padding: 0; background: none; border: 0; } .nav__links a { padding: 12px 10px; } }</style></noscript>
 </head>
@@ -118,8 +118,8 @@
       <h2 class="sr-only" id="work-title">참여한 프로젝트</h2>
 
       <!-- 01 Re:Claim -->
-      <article class="tile" id="reclaim" data-game="reclaim" data-bg-video="assets/preview/reclaim-blur.mp4?v=20261219c">
-        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/reclaim-blur.jpg?v=20261219c" alt="" width="480" height="300" loading="lazy"></div>
+      <article class="tile" id="reclaim" data-game="reclaim" data-bg-video="assets/preview/reclaim-blur.mp4?v=20261219d">
+        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/reclaim-blur.jpg?v=20261219d" alt="" width="480" height="300" loading="lazy"></div>
         <div class="tile__inner">
           <h3 class="tile__title">Re:Claim</h3>
           <p class="tile__meta"><span class="tile__genre">바이크 어드벤처</span><span class="tile__dot" aria-hidden="true"> · </span><span class="sr-only">, </span><span class="tile__engine">Unreal Engine 5.8</span></p>
@@ -133,8 +133,8 @@
       </article>
 
       <!-- 02 Project: Märchen -->
-      <article class="tile" id="marchen" data-game="marchen" data-bg-video="assets/preview/marchen-blur.mp4?v=20261219c">
-        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/marchen-blur.jpg?v=20261219c" alt="" width="480" height="300" loading="lazy"></div>
+      <article class="tile" id="marchen" data-game="marchen" data-bg-video="assets/preview/marchen-blur.mp4?v=20261219d">
+        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/marchen-blur.jpg?v=20261219d" alt="" width="480" height="300" loading="lazy"></div>
         <div class="tile__inner">
           <h3 class="tile__title">Project: Märchen</h3>
           <p class="tile__meta"><span class="tile__genre">바디캠 FPS 호드 슈터</span><span class="tile__dot" aria-hidden="true"> · </span><span class="sr-only">, </span><span class="tile__engine">Unreal Engine 5.7</span></p>
@@ -148,8 +148,8 @@
       </article>
 
       <!-- 03 Death's Hand -->
-      <article class="tile" id="deaths-hand" data-game="deaths-hand" data-bg-video="assets/preview/deaths-hand-blur.mp4?v=20261219c">
-        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/deaths-hand-blur.jpg?v=20261219c" alt="" width="480" height="300" loading="lazy"></div>
+      <article class="tile" id="deaths-hand" data-game="deaths-hand" data-bg-video="assets/preview/deaths-hand-blur.mp4?v=20261219d">
+        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/deaths-hand-blur.jpg?v=20261219d" alt="" width="480" height="300" loading="lazy"></div>
         <div class="tile__inner">
           <h3 class="tile__title">Death's Hand</h3>
           <p class="tile__meta"><span class="tile__genre">3인칭 RPG</span><span class="tile__dot" aria-hidden="true"> · </span><span class="sr-only">, </span><span class="tile__engine">Unreal Engine 4.27</span></p>
@@ -184,6 +184,6 @@
     </section>
   </main>
 
-  <script src="js/main.js?v=20261219c"></script>
+  <script src="js/main.js?v=20261219d"></script>
 </body>
 </html>
