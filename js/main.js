@@ -1,6 +1,6 @@
 // 김상욱 포트폴리오 — 공통 스크립트
-// 하는 일은 여섯 가지다: 휴대폰 메뉴 열고 닫기, 메인 프로젝트 타일 뒤 흐린 영상,
-// 상세 쪽 읽기 진행 막대와 목차 돕기, 메인 쪽 어두운 · 밝은 화면 전환, 장르 → 타일로 내려가기, 맨 아래 연도.
+// 하는 일은 여덟 가지다: 휴대폰 메뉴 열고 닫기, 메인 프로젝트 타일 뒤 흐린 영상,
+// 상세 쪽 읽기 진행 막대와 목차 돕기, 어두운 · 밝은 화면 전환, 장르 → 타일로 내려가기, 플레이 영상 창, 메인 ↔ 상세 사진 이어 주기, 맨 아래 연도.
 // 이 파일이 없어도 사이트 내용은 전부 보인다.
 
 (function () {
@@ -280,10 +280,10 @@
     readUpdate();
   }
 
-  // 5) 어두운 · 밝은 화면 전환 (2026-12-19 — 버튼은 메인 쪽 메뉴 줄 오른쪽 끝에만 있다)
+  // 5) 어두운 · 밝은 화면 전환 (2026-12-19 — 버튼은 모든 쪽 메뉴 줄 오른쪽 끝에 있다)
   // 처음은 늘 어두운 화면이다. 고른 것은 이 브라우저에 기억해 두고(localStorage 'ksw-theme'),
-  // 다음에 메인 쪽을 열면 index.html <head> 의 짧은 스크립트가 그림을 그리기 전에 먼저 칠한다(한 번 번쩍이지 않게).
-  // 바뀔 때 움직임은 없다 — 색만 바로 바뀐다. 상세 · 소개 쪽은 어두운 화면 그대로다
+  // 다음에 어느 쪽을 열든 그 쪽 <head> 의 짧은 스크립트가 그림을 그리기 전에 먼저 칠한다(한 번 번쩍이지 않게).
+  // 바뀔 때 움직임은 없다 — 색만 바로 바뀐다. 고른 것은 쪽을 옮겨도 이어진다
   var themeBtn = document.querySelector(".theme-btn");
   if (themeBtn) {
     var root = document.documentElement;
@@ -331,6 +331,121 @@
       target.setAttribute("tabindex", "-1");
       try { target.focus({ preventScroll: true }); } catch (err) {}
     });
+  });
+
+  // 7) 플레이 영상을 쪽 안의 창으로 연다 (2026-12-19 상욱 요청 — 예전에는 YouTube 로 바로 넘어갔다)
+  // data-video="게임 이름" 이 붙은 YouTube 링크(메인 타일 '영상 보기', 상세 쪽 'YouTube에서 플레이 영상 보기')만 맡는다.
+  // - 누를 때에만 YouTube 플레이어를 불러온다(쿠키 없는 주소 youtube-nocookie.com). 닫으면 플레이어를 지워 소리도 멈춘다
+  // - 닫기: X 버튼 · Esc · 창 바깥 누르기. 열려 있는 동안 키보드는 창 안에만 머물고(<dialog> 기본), 닫으면 누른 링크로 돌아간다
+  // - 창 안에 'YouTube에서 보기 ↗' 링크를 둔다. 스크립트가 없거나 Ctrl · Shift · 가운데 단추로 누르면 예전처럼 YouTube 새 탭이다
+  // - 움직임 없이 바로 열고 닫는다. 열려 있는 동안 뒤 쪽은 스크롤되지 않는다
+  var videoLinks = document.querySelectorAll("a[data-video]");
+  var canDialog = typeof HTMLDialogElement === "function";
+  if (videoLinks.length && canDialog) {
+    var youtubeId = function (href) {
+      var m = href.match(/youtu\.be\/([\w-]{6,})/) || href.match(/[?&]v=([\w-]{6,})/) || href.match(/\/embed\/([\w-]{6,})/);
+      return m ? m[1] : null;
+    };
+    var dlg = document.createElement("dialog");
+    dlg.className = "video-dialog";
+    dlg.setAttribute("aria-labelledby", "video-dialog-title");
+    dlg.innerHTML =
+      '<div class="video-dialog__box">' +
+        '<div class="video-dialog__head">' +
+          '<h2 class="video-dialog__title" id="video-dialog-title"></h2>' +
+          '<button class="video-dialog__close" type="button" aria-label="영상 닫기">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<div class="video-dialog__frame"></div>' +
+        '<p class="video-dialog__foot"><a class="video-dialog__yt" target="_blank" rel="noopener"><span>YouTube에서 보기 <span aria-hidden="true">↗</span></span><span class="sr-only">(새 탭)</span></a></p>' +
+      '</div>';
+    document.body.appendChild(dlg);
+    var dlgTitle = dlg.querySelector(".video-dialog__title");
+    var dlgFrame = dlg.querySelector(".video-dialog__frame");
+    var dlgYt = dlg.querySelector(".video-dialog__yt");
+    var opener = null;
+    var root2 = document.documentElement;
+
+    var closeVideo = function () { if (dlg.open) dlg.close(); };
+    dlg.querySelector(".video-dialog__close").addEventListener("click", closeVideo);
+    // 창 바깥(어두운 막)을 누르면 닫는다 — 막을 누르면 눌린 것이 dialog 자신이다(안쪽 상자를 누르면 상자가 눌린다)
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) closeVideo(); });
+    dlg.addEventListener("close", function () {
+      dlgFrame.innerHTML = ""; // 플레이어를 지워 소리 · 내려받기를 멈춘다
+      root2.classList.remove("video-open");
+      root2.style.paddingRight = "";
+      if (opener && opener.focus) { try { opener.focus({ preventScroll: true }); } catch (err) { opener.focus(); } }
+      opener = null;
+    });
+
+    var ICON_PLAY_SMALL = '<svg class="btn__play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8a.5.5 0 0 0 .76.43l7.1-4.4a.5.5 0 0 0 0-.86l-7.1-4.4A.5.5 0 0 0 3 1.6z"/></svg>';
+    Array.prototype.forEach.call(videoLinks, function (link) {
+      // 이제 이 쪽 안에서 트니, '다른 곳으로 간다'는 ↗ 를 재생 표시 ▶ 로, 화면 읽기 안내 '(새 탭)'을 바꾼다.
+      // 스크립트가 없으면 HTML 그대로 ↗ · (새 탭) 이다 — 그때는 정말 새 탭으로 열린다
+      var arrow = link.querySelector('[aria-hidden="true"]');
+      if (arrow && arrow.textContent.trim() === "↗") arrow.innerHTML = ICON_PLAY_SMALL;
+      var sr = link.querySelector(".sr-only");
+      if (sr) sr.textContent = sr.textContent.replace("(새 탭)", "(이 쪽 창에서 재생)");
+      link.addEventListener("click", function (e) {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var id = youtubeId(link.href);
+        if (!id) return; // 모르는 주소면 예전처럼 새 탭
+        e.preventDefault();
+        opener = link;
+        var name = link.getAttribute("data-video");
+        dlgTitle.textContent = name + " 플레이 영상";
+        dlgYt.href = link.href;
+        var frame = document.createElement("iframe");
+        frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1";
+        frame.title = name + " 플레이 영상 (YouTube)";
+        frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        dlgFrame.appendChild(frame);
+        // 뒤 쪽 스크롤을 막는다. 스크롤 막대가 사라지며 쪽이 옆으로 밀리지 않게 그 폭만큼 오른쪽을 채운다
+        var bar = window.innerWidth - root2.clientWidth;
+        if (bar > 0) root2.style.paddingRight = bar + "px";
+        root2.classList.add("video-open");
+        dlg.showModal();
+      });
+    });
+  }
+
+  // 8) 프로젝트 사진 이어 주기 화면 전환 — 메인 ↔ 프로젝트 상세 사이에서만 (2026-12-19, css '프로젝트 사진 이어 주기')
+  // 쪽을 떠나기 직전(pageswap)에 어디로 가는지 보고, 메인 ↔ 상세가 아니면 전환을 건너뛴다(소개 쪽 · 상세 ↔ 상세는 예전처럼 바로).
+  // 짝이 되는 그림이 화면 밖에 있으면 그 그림 잇기만 빼고 쪽만 바꾼다 — 화면 밖에서 그림이 날아 들어오지 않게
+  window.addEventListener("pageswap", function (e) {
+    if (!e.viewTransition) return;
+    var to;
+    try { to = new URL(e.activation.entry.url); } catch (err) { e.viewTransition.skipTransition(); return; }
+    var here = new URL(window.location.href);
+    var isHome = function (u) { return u.origin === here.origin && /\/(index\.html)?$/.test(u.pathname); };
+    var project = function (u) { var m = u.origin === here.origin && u.pathname.match(/\/projects\/([\w-]+)\.html$/); return m ? m[1] : null; };
+    var game = isHome(here) ? project(to) : (isHome(to) ? project(here) : null);
+    if (!game) { e.viewTransition.skipTransition(); return; }
+    var mine = isHome(here) ? document.querySelector("#" + game + " .tile__shot") : document.querySelector(".case-hero .frame");
+    if (mine) {
+      var r = mine.getBoundingClientRect();
+      if (r.bottom <= 0 || r.top >= window.innerHeight) mine.style.viewTransitionName = "none";
+    }
+  });
+  // 새 쪽 쪽에서도 같다: 막 열린 쪽에서 짝 그림이 화면 밖이면(예: 상세 쪽 '← 참여한 프로젝트'로 메인 #work 에 왔는데 그 게임 타일이 아래쪽일 때)
+  // 그 그림 잇기를 빼고, 전환이 끝나면 되돌린다
+  window.addEventListener("pagereveal", function (e) {
+    if (!e.viewTransition) return;
+    var off = [];
+    Array.prototype.forEach.call(document.querySelectorAll(".tile__shot, .case-hero .frame"), function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom <= 0 || r.top >= window.innerHeight) { el.style.viewTransitionName = "none"; off.push(el); }
+    });
+    if (off.length && e.viewTransition.finished) {
+      e.viewTransition.finished.then(function () { off.forEach(function (el) { el.style.viewTransitionName = ""; }); }, function () {});
+    }
+  });
+  // bfcache 로 되살아난 쪽에는 위에서 붙인 'none' 이 남아 있을 수 있어 지운다
+  window.addEventListener("pageshow", function () {
+    Array.prototype.forEach.call(document.querySelectorAll(".tile__shot, .case-hero .frame"), function (el) { el.style.viewTransitionName = ""; });
   });
 
   // 4) 맨 아래 연도

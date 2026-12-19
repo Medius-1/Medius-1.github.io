@@ -24,7 +24,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@700&display=swap">
-  <link rel="stylesheet" href="../css/style.css">
+  <!-- 밝은 화면을 고른 적이 있으면 그림을 그리기 전에 먼저 칠한다(어두운 화면이 한 번 번쩍이지 않게). 기본은 어두운 화면. 모든 쪽에 같은 줄이 있다 (2026-12-19) -->
+  <script>try { if (localStorage.getItem("ksw-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}</script>
+  <!-- css · js 뒤의 ?v= 는 날짜 꼬리표다. 바꾸는 법은 index.html 머리의 같은 주석을 본다. 다섯 쪽을 늘 같이 바꾼다 -->
+  <link rel="stylesheet" href="../css/style.css?v=20261219c">
   <!-- 스크립트가 꺼져 있으면 휴대폰 '메뉴' 버튼이 열리지 않는다. 그때만 메뉴 링크 셋을 메뉴 줄에 바로 보여 준다 (2026-12-15 애플 리뷰 E11) -->
   <noscript><style>@media (max-width: 640px) { .nav__toggle { display: none; } .nav__links { display: flex; position: static; flex-direction: row; padding: 0; background: none; border: 0; } .nav__links a { padding: 12px 10px; } }</style></noscript>
 </head>
@@ -40,6 +43,8 @@
         <a href="../about.html">About</a>
         <a href="../index.html#contact">Contact</a>
       </nav>
+      <!-- 어두운 · 밝은 화면 전환 — 메뉴 줄 오른쪽 끝. 스크립트가 있을 때만 보인다(js/main.js 5번). 모든 쪽에 있다 -->
+      <button class="theme-btn" type="button" hidden></button>
     </div>
   </header>
 
@@ -60,7 +65,7 @@
 
         <!-- 플레이 영상으로 가는 입구는 이 버튼 하나다. 그림 캡션 · 목차 · 아래 '플레이 영상' 구역 세 곳에 있던 것을
              요약 칸 바로 아래로 모았다 (2026-12-09, A5 = 디자인 검토 D3 ①②) -->
-        <p class="case-hero__video"><a class="btn btn--ghost" href="https://youtu.be/45Ao-igAfE0" target="_blank" rel="noopener"><span>YouTube에서 플레이 영상 보기 <span aria-hidden="true">↗</span></span><span class="sr-only">(새 탭)</span></a></p>
+        <p class="case-hero__video"><a class="btn btn--primary" href="https://youtu.be/45Ao-igAfE0" target="_blank" rel="noopener" data-video="Death&#39;s Hand"><span>YouTube에서 플레이 영상 보기 <span aria-hidden="true">↗</span></span><span class="sr-only">(새 탭)</span></a></p>
 
         <figure class="frame">
           <div class="frame__inner">
@@ -456,6 +461,6 @@ GetWorld()-&gt;GetTimerManager().SetTimer(Timer, this, &amp;UDH_ComboSystem::Res
     </div>
   </main>
 
-  <script src="../js/main.js"></script>
+  <script src="../js/main.js?v=20261219c"></script>
 </body>
 </html>

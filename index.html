@@ -26,12 +26,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap">
-  <!-- 밝은 화면을 고른 적이 있으면 그림을 그리기 전에 먼저 칠한다(어두운 화면이 한 번 번쩍이지 않게). 기본은 어두운 화면 (2026-12-19) -->
+  <!-- 밝은 화면을 고른 적이 있으면 그림을 그리기 전에 먼저 칠한다(어두운 화면이 한 번 번쩍이지 않게). 기본은 어두운 화면. 모든 쪽에 같은 줄이 있다 (2026-12-19) -->
   <script>try { if (localStorage.getItem("ksw-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}</script>
   <!-- 뒤의 ?v= 는 날짜 꼬리표다. 메인 쪽 틀을 크게 바꾼 날(2026-12-19), 브라우저에 남아 있던 예전 css · js 가 새 HTML 과 섞이면
        타일이 깨져 보였다(GitHub Pages 는 10분 동안 예전 파일을 다시 쓸 수 있다). 이 쪽 틀이나 같은 이름의 파일(흐린 영상 등)을 바꾸면
-       꼬리표를 바꾼다 — 같은 날 두 번째면 뒤에 b, c … 를 붙인다. css · js · 타일 뒤 영상 · 그림의 꼬리표는 늘 같이 바꾼다 -->
-  <link rel="stylesheet" href="css/style.css?v=20261219b">
+       꼬리표를 바꾼다 — 같은 날 두 번째면 뒤에 b, c … 를 붙인다. css · js · 타일 뒤 영상 · 그림의 꼬리표는 늘 같이 바꾼다.
+       소개 · 상세 쪽(about.html · projects/*.html)의 css · js 꼬리표도 같은 값으로 같이 바꾼다 -->
+  <link rel="stylesheet" href="css/style.css?v=20261219c">
   <!-- 스크립트가 꺼져 있으면 휴대폰 '메뉴' 버튼이 열리지 않는다. 그때만 메뉴 링크 셋을 메뉴 줄에 바로 보여 준다 (2026-12-15 애플 리뷰 E11) -->
   <noscript><style>@media (max-width: 640px) { .nav__toggle { display: none; } .nav__links { display: flex; position: static; flex-direction: row; padding: 0; background: none; border: 0; } .nav__links a { padding: 12px 10px; } }</style></noscript>
 </head>
@@ -39,7 +40,7 @@
   <a class="skip" href="#main">본문으로 건너뛰기</a>
 
   <!-- ===== 상단 메뉴 ===== -->
-  <header class="nav nav--home">
+  <header class="nav">
     <div class="wrap nav__inner">
       <a class="logo" href="#top" aria-label="ksw 김상욱 포트폴리오 처음으로">ksw<span>.</span></a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">메뉴</button>
@@ -48,7 +49,7 @@
         <a href="about.html">About</a>
         <a href="#contact">Contact</a>
       </nav>
-      <!-- 어두운 · 밝은 화면 전환 — 메뉴 줄 오른쪽 끝. 스크립트가 있을 때만 보인다(js/main.js 5번). 메인 쪽에만 있다 -->
+      <!-- 어두운 · 밝은 화면 전환 — 메뉴 줄 오른쪽 끝. 스크립트가 있을 때만 보인다(js/main.js 5번). 모든 쪽에 있다 -->
       <button class="theme-btn" type="button" hidden></button>
     </div>
   </header>
@@ -105,6 +106,7 @@
 
     <!-- ===== 2. 참여한 프로젝트 — 게임마다 화면 폭 전체를 쓰는 타일 한 장 =====
          타일 = 게임 이름 → 장르 · 엔진 → 맡은 일 한 줄(예전 카드 글 그대로) → 버튼 둘(상세 보기 · 영상 보기) → 큰 그림(타이틀 화면).
+         '영상 보기'(data-video)는 누르면 쪽 안의 창에서 YouTube 영상을 튼다(js/main.js 7번). 스크립트가 없으면 YouTube 새 탭.
          뒤에는 그 게임의 흐린 영상(assets/preview/*-blur.mp4)을 어둡게 깔아 재생한다(js/main.js 2번).
          스크립트가 없거나 '움직임 줄이기'를 켰거나 영상이 재생되지 않으면, 같은 자리에 그 영상의 첫 장면(*-blur.jpg)이 남는다.
          흐림은 브라우저가 아니라 파일에 미리 구워 넣었다(2026-12-19). CSS 흐림은 그래픽 카드가 없는 기기에서 화면을 1초 14장까지 떨어뜨렸다.
@@ -116,45 +118,45 @@
       <h2 class="sr-only" id="work-title">참여한 프로젝트</h2>
 
       <!-- 01 Re:Claim -->
-      <article class="tile" id="reclaim" data-game="reclaim" data-bg-video="assets/preview/reclaim-blur.mp4?v=20261219b">
-        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/reclaim-blur.jpg?v=20261219b" alt="" width="480" height="300" loading="lazy"></div>
+      <article class="tile" id="reclaim" data-game="reclaim" data-bg-video="assets/preview/reclaim-blur.mp4?v=20261219c">
+        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/reclaim-blur.jpg?v=20261219c" alt="" width="480" height="300" loading="lazy"></div>
         <div class="tile__inner">
           <h3 class="tile__title">Re:Claim</h3>
           <p class="tile__meta"><span class="tile__genre">바이크 어드벤처</span><span class="tile__dot" aria-hidden="true"> · </span><span class="sr-only">, </span><span class="tile__engine">Unreal Engine 5.8</span></p>
           <p class="tile__role">바이크 이동·조작 로직과 속도감 카메라, 오브젝트 장애물, 메인 보스 Tank를 맡았습니다.</p>
           <div class="tile__cta">
             <a class="btn btn--primary" href="projects/reclaim.html">상세 보기<span class="sr-only"> — Re:Claim</span></a>
-            <a class="btn btn--line" href="https://youtu.be/A8mqqyYhVao" target="_blank" rel="noopener"><span>영상 보기 <span aria-hidden="true">↗</span></span><span class="sr-only"> — Re:Claim 플레이 영상 (새 탭)</span></a>
+            <a class="btn btn--line" href="https://youtu.be/A8mqqyYhVao" target="_blank" rel="noopener" data-video="Re:Claim"><span>영상 보기 <span aria-hidden="true">↗</span></span><span class="sr-only"> — Re:Claim 플레이 영상 (새 탭)</span></a>
           </div>
           <img class="tile__shot" src="assets/thumb-reclaim.jpg" alt="Re:Claim 타이틀 화면 — 바이크에 기댄 캐릭터와 RE:CLAIM 로고" width="1600" height="1000" loading="lazy">
         </div>
       </article>
 
       <!-- 02 Project: Märchen -->
-      <article class="tile" id="marchen" data-game="marchen" data-bg-video="assets/preview/marchen-blur.mp4?v=20261219b">
-        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/marchen-blur.jpg?v=20261219b" alt="" width="480" height="300" loading="lazy"></div>
+      <article class="tile" id="marchen" data-game="marchen" data-bg-video="assets/preview/marchen-blur.mp4?v=20261219c">
+        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/marchen-blur.jpg?v=20261219c" alt="" width="480" height="300" loading="lazy"></div>
         <div class="tile__inner">
           <h3 class="tile__title">Project: Märchen</h3>
           <p class="tile__meta"><span class="tile__genre">바디캠 FPS 호드 슈터</span><span class="tile__dot" aria-hidden="true"> · </span><span class="sr-only">, </span><span class="tile__engine">Unreal Engine 5.7</span></p>
           <p class="tile__role">GAS 기반 플레이어 시스템, 바디캠 카메라, Behavior Tree 몬스터 AI를 혼자 구현했습니다.</p>
           <div class="tile__cta">
             <a class="btn btn--primary" href="projects/marchen.html">상세 보기<span class="sr-only"> — Project: Märchen</span></a>
-            <a class="btn btn--line" href="https://youtu.be/Np-8lRUmkVg" target="_blank" rel="noopener"><span>영상 보기 <span aria-hidden="true">↗</span></span><span class="sr-only"> — Project: Märchen 플레이 영상 (새 탭)</span></a>
+            <a class="btn btn--line" href="https://youtu.be/Np-8lRUmkVg" target="_blank" rel="noopener" data-video="Project: Märchen"><span>영상 보기 <span aria-hidden="true">↗</span></span><span class="sr-only"> — Project: Märchen 플레이 영상 (새 탭)</span></a>
           </div>
           <img class="tile__shot" src="assets/thumb-marchen.jpg" alt="Project: Märchen 대표 그림 — 바디캠 화면 속 캐릭터" width="1245" height="778" loading="lazy">
         </div>
       </article>
 
       <!-- 03 Death's Hand -->
-      <article class="tile" id="deaths-hand" data-game="deaths-hand" data-bg-video="assets/preview/deaths-hand-blur.mp4?v=20261219b">
-        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/deaths-hand-blur.jpg?v=20261219b" alt="" width="480" height="300" loading="lazy"></div>
+      <article class="tile" id="deaths-hand" data-game="deaths-hand" data-bg-video="assets/preview/deaths-hand-blur.mp4?v=20261219c">
+        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/deaths-hand-blur.jpg?v=20261219c" alt="" width="480" height="300" loading="lazy"></div>
         <div class="tile__inner">
           <h3 class="tile__title">Death's Hand</h3>
           <p class="tile__meta"><span class="tile__genre">3인칭 RPG</span><span class="tile__dot" aria-hidden="true"> · </span><span class="sr-only">, </span><span class="tile__engine">Unreal Engine 4.27</span></p>
           <p class="tile__role">게임 내 UI와 일반·보스 몬스터 AI를 구현하고, TD로서 프로그래머 간 전달 방식을 정했습니다.</p>
           <div class="tile__cta">
             <a class="btn btn--primary" href="projects/deaths-hand.html">상세 보기<span class="sr-only"> — Death's Hand</span></a>
-            <a class="btn btn--line" href="https://youtu.be/45Ao-igAfE0" target="_blank" rel="noopener"><span>영상 보기 <span aria-hidden="true">↗</span></span><span class="sr-only"> — Death's Hand 플레이 영상 (새 탭)</span></a>
+            <a class="btn btn--line" href="https://youtu.be/45Ao-igAfE0" target="_blank" rel="noopener" data-video="Death&#39;s Hand"><span>영상 보기 <span aria-hidden="true">↗</span></span><span class="sr-only"> — Death's Hand 플레이 영상 (새 탭)</span></a>
           </div>
           <img class="tile__shot" src="assets/thumb-deaths-hand.jpg" alt="Death's Hand 타이틀 화면 — 랜턴을 든 망토 차림의 인물" width="2400" height="1500" loading="lazy">
         </div>
@@ -182,6 +184,6 @@
     </section>
   </main>
 
-  <script src="js/main.js?v=20261219b"></script>
+  <script src="js/main.js?v=20261219c"></script>
 </body>
 </html>
