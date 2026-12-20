@@ -34,6 +34,9 @@
   --guide-grad: var(--grad);
   --glow-a: rgba(45, 107, 255, 0.20);
   --glow-b: rgba(176, 38, 255, 0.15);
+  /* 주황: '스토브 출시 예정' 딱지 바탕 한 곳에만 쓴다(흰 글). 다른 뜻으로 쓰지 않는다 (2026-12-20 상욱 요청)
+     흰 글 대비 4.6:1. 밝은 화면은 아래 밝은 화면 블록에서 한 단계 진하게 바꾼다 */
+  --stove: #cc4a00;
 
   --font-body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
@@ -53,7 +56,7 @@
   --radius: 14px;
   /* 둥근 모서리는 세 값만 쓴다 (2026-12-09, A7 ④ = 디자인 검토 D6 ④)
      14(--radius): 바깥 상자 · 카드 · 흐름 칸 / 999: 알약(버튼 · 딱지 · 메뉴)
-     8: 상자 안의 것(사례 사진 · 코드 상자 — 휴대폰에서는 사례 상자를 벗기지만(A9) 그대로 8) · 본문 속 짧은 코드 · 건너뛰기 링크, 그리고 제 모서리가 없는 것(글 링크 등)의 포커스 테두리.
+     8: 상자 안의 것(사례 사진 · 코드 상자 — 휴대폰에서는 사례 상자를 벗기지만(A9) 그대로 8) · 본문 속 짧은 코드 · 건너뛰기 링크 · 스토브 딱지(상욱이 알약 말고 둥근 사각형을 골랐다, 2026-12-20), 그리고 제 모서리가 없는 것(글 링크 등)의 포커스 테두리.
         버튼 · 카드처럼 제 모서리가 있는 것은 포커스 테두리도 제 모서리(999 · 14)를 따른다(같은 특이성이라 뒤 규칙이 이긴다)
      맨 위 그림 테두리 안쪽(메인 첫 화면 · 상세 쪽)의 13(14 − 1)과 코드 상자 포커스 안쪽의 7(8 − 1)은 바깥 모서리에 맞춘 값이라 따로 센다 */
   /* 글자 크기는 다섯 단계만 쓴다 (2026-12-09, A8 ④ = 디자인 검토 D7 ④)
@@ -416,7 +419,10 @@ ul, ol { padding: 0; list-style: none; }
 /* 굵은 글씨는 확인할 수 있는 사실에만 쓴다 (2026-12-07) */
 .about__text strong { color: var(--text); font-weight: 600; }
 /* 소개 쪽 맨 위와 메인 첫 화면의 "언제 · 어떤 장르 · 무엇을" 세 줄 */
-.years { display: grid; gap: 10px; margin-top: 22px; max-width: 38em; color: var(--muted); }
+/* 폭 상한 38em → 44em (2026-12-20): Re:Claim 줄 끝 스토브 딱지 자리. 38em 이면 Pretendard 로는 한 줄에 들지만(여유 7 ~ 17px),
+   Pretendard 가 오기 전 대체 글꼴(맑은 고딕 등, 이 줄이 50 ~ 60px 넓다)로는 641 ~ 1440 어디서나 딱지가 다음 줄로 밀렸다가
+   글꼴이 오면 다시 올라붙어 아래 버튼 · 카드가 뛰었다. 다른 두 줄은 짧아 38em 에서도 접히지 않았으니 바뀌는 것은 이 자리뿐이다 */
+.years { display: grid; gap: 10px; margin-top: 22px; max-width: 44em; color: var(--muted); }
 /* 메인 첫 화면의 연도 세 줄은 15 로 한 단계 작게 둔다(상욱 요청, 2026-12-09). 소개 쪽 연도 줄은 본문 크기 그대로다 */
 .hero .years { font-size: var(--fs-ui); }
 .years li { display: grid; grid-template-columns: 4.2em 1fr; gap: 12px; }
@@ -440,6 +446,28 @@ ul, ol { padding: 0; list-style: none; }
 @media (max-width: 640px) {
   .years__sep { display: none; }
   .years__what { display: block; }
+}
+/* '스토브 출시 예정' 딱지 — 주황 바탕 · 흰 글 · 둥근 사각형 (2026-12-20 상욱 요청)
+   메인 · 소개 쪽 연도 줄의 Re:Claim 줄 끝과 Re:Claim 상세 쪽 요약 칸 '플랫폼'에 쓴다.
+   글자는 딱지 단계(13)에 굵게. 줄 끝에서 둘로 갈라지지 않게 한 덩어리로 둔다 */
+.stove-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: var(--stove);
+  color: #fff;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.years .stove-badge { margin-left: 8px; }
+/* 좁은 화면에서는 '무엇을' 줄 뒤에 자리가 없어 딱지가 다음 줄로 접힌다. 그때 왼쪽 여백 8px 만큼 글보다 들여 서지 않게,
+   처음부터 제 줄에 글 왼쪽 끝과 맞춰 둔다.
+   경계 760 은 더 넓은 대체 글꼴 기준이다(2026-12-20 잼): 이 폭보다 넓으면 두 글꼴 모두 한 줄, 좁으면 두 글꼴 모두 제 줄이라
+   글꼴이 도착해도 딱지 자리가 바뀌지 않는다. 소개 쪽(17px)이 더 빠듯해 760 에서 대체 글꼴 여유가 약 30px 이다 */
+@media (max-width: 760px) {
+  .years .stove-badge { display: table; margin: 4px 0 0; }
 }
 .about__text .about__links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 22px; }
 /* 연락 링크 셋의 누르는 자리를 높이 27 → 35px 로. 보이지 않는 덮개를 위아래 4px 만 붙인다 — 9px 면 360 · 320 폭에서 둘째 줄로 접힌 링크와 겹친다.
@@ -726,6 +754,20 @@ ul, ol { padding: 0; list-style: none; }
   }
   .summary dt { margin-bottom: 0; }
   .summary dd { text-wrap: balance; } /* 320 폭에서 '(TD)' 하나만 둘째 줄로 떨어지지 않게 */
+}
+/* Re:Claim 요약 칸은 '플랫폼'(스토브 딱지)까지 다섯 칸이다 (2026-12-20). 넓은 화면에서는 한 줄에 다섯 칸,
+   두 열(641 ~ 1020)에서는 다섯째 칸이 혼자 남아 옆이 빈 회색 칸으로 보이지 않게 두 열을 다 쓴다. 휴대폰은 위 한 열 그대로.
+   넓은 화면의 칸 폭은 글 길이에 맞춘다(auto). 같은 폭(1fr) 다섯 칸이면 1440 에서도 '18명 · 클라이언트 프로그래머'가 두 줄로 접혀
+   요약 칸이 다른 두 쪽보다 30px 넘게 높아졌다. 글 폭을 채우고 남는 자리는 다섯 칸이 똑같이 나눠 가진다.
+   두 열 경계는 다른 쪽(900)보다 넓은 1020 이다. 한 줄 다섯 칸이면 값이 Pretendard 로 967, Pretendard 가 오기 전 대체 글꼴로 1009 까지
+   두 줄로 접혀서, 그 사이 폭에서는 글꼴이 도착할 때 요약 칸 높이가 128 → 99px 로 뛰었다(2026-12-20 1px · 3px 씩 잼) */
+.summary--5 { grid-template-columns: repeat(5, auto); }
+@media (max-width: 1020px) {
+  .summary--5 { grid-template-columns: repeat(2, 1fr); }
+  .summary--5 > div:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .summary--5 { grid-template-columns: max-content 1fr; }
 }
 
 /* =========================================================
@@ -1500,6 +1542,7 @@ html[data-theme="light"] {
   --purple-hi: #9b1fe8; /* 소개 쪽 읽기 길잡이(사례 소제목 등) — 흰 바탕에서 옅은 보라가 묻혀서 한 단계 진하게. 흰 바탕 대비 5.6:1 */
   --glow-a: rgba(0, 113, 227, 0.08);
   --glow-b: rgba(176, 38, 255, 0.06);
+  --stove: #c2410c; /* 스토브 딱지 — 밝은 바탕에서 같은 주황이 가벼워 보여 한 단계 진하게. 흰 글 대비 5.2:1, 바탕 대비 4.8:1 */
 }
 /* 화면을 바꾸는 순간에만 붙는다(js/main.js 5번) — 모든 색이 한 번에 바뀌게 */
 .theme-switching *,

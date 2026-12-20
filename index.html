@@ -32,7 +32,7 @@
        타일이 깨져 보였다(GitHub Pages 는 10분 동안 예전 파일을 다시 쓸 수 있다). 이 쪽 틀이나 같은 이름의 파일(흐린 영상 등)을 바꾸면
        꼬리표를 바꾼다 — 같은 날 두 번째면 뒤에 b, c … 를 붙인다. css · js · 타일 뒤 영상 · 그림의 꼬리표는 늘 같이 바꾼다.
        소개 · 상세 쪽(about.html · projects/*.html)의 css · js 꼬리표도 같은 값으로 같이 바꾼다 -->
-  <link rel="stylesheet" href="css/style.css?v=20261219d">
+  <link rel="stylesheet" href="css/style.css?v=20261220">
   <!-- 스크립트가 꺼져 있으면 휴대폰 '메뉴' 버튼이 열리지 않는다. 그때만 메뉴 링크 셋을 메뉴 줄에 바로 보여 준다 (2026-12-15 애플 리뷰 E11) -->
   <noscript><style>@media (max-width: 640px) { .nav__toggle { display: none; } .nav__links { display: flex; position: static; flex-direction: row; padding: 0; background: none; border: 0; } .nav__links a { padding: 12px 10px; } }</style></noscript>
 </head>
@@ -64,18 +64,16 @@
                아래에 있던 '소개' 구역을 여기로 올려 합쳤다: 이름 · 직군 · 학교 · 졸업 시기 + 연도별 세 줄 (2026-12-08, 상욱 요청) -->
           <h1>소개와 만든 게임</h1>
           <p class="hero__meta">김상욱 · 게임 클라이언트 프로그래머</p>
-          <p class="hero__lead">
-            청강문화산업대학교 게임전공, <strong>2027년 2월 졸업 예정</strong>입니다.
-            언리얼 엔진 4.27과 5.7에서 C++로 팀 게임 두 개를 만들었고, 언리얼 엔진 5.8로 바이크 어드벤처 게임을 졸업작품으로 완성했습니다.
-          </p>
+          <p class="hero__lead">청강문화산업대학교 게임전공, <strong>2027년 2월 졸업 예정</strong>입니다. 언리얼 엔진 4.27과 5.7에서 C++로 팀 게임 두 개를 만들었고 언리얼 엔진 5.8로 바이크 어드벤처 게임을 졸업작품으로 완성했습니다.</p>
           <!-- 소개 페이지 맨 위와 같은 세 줄이다. 한쪽을 고치면 다른 쪽도 함께 고친다.
                글자 크기만 이쪽이 한 단계 작다(15px, 2026-12-09 상욱 요청).
                이 쪽에서는 장르를 누르면 아래 그 게임 타일로 내려간다(소개 쪽에서는 상세 쪽으로 간다).
-               애플식 가운데 첫 화면을 넣었다가 상욱 요청으로 이 첫 화면으로 되돌렸다 (2026-12-19) -->
+               애플식 가운데 첫 화면을 넣었다가 상욱 요청으로 이 첫 화면으로 되돌렸다 (2026-12-19).
+               Re:Claim 줄 끝에 주황 '스토브 출시 예정' 딱지를 둔다(교수님 피드백 1번, 2026-12-20 상욱 요청). 출시되면 글을 바꾼다 -->
           <ul class="years">
             <li><span class="years__when">2021</span><span><a href="#deaths-hand"><strong>3인칭 RPG</strong></a><span class="years__engine"> (UE 4.27)</span><span class="years__sep"> — </span><span class="years__what">게임 UI, 몬스터 AI</span></span></li>
             <li><span class="years__when">2026</span><span><a href="#marchen"><strong>바디캠 FPS 호드 슈터</strong></a><span class="years__engine"> (UE 5.7)</span><span class="years__sep"> — </span><span class="years__what">플레이어, 카메라, 몬스터 AI</span></span></li>
-            <li><span class="years__when">2026</span><span><a href="#reclaim"><strong>바이크 어드벤처</strong></a><span class="years__engine"> (UE 5.8)</span><span class="years__sep"> — </span><span class="years__what">바이크 조작, 카메라, 장애물, 보스</span></span></li>
+            <li><span class="years__when">2026</span><span><a href="#reclaim"><strong>바이크 어드벤처</strong></a><span class="years__engine"> (UE 5.8)</span><span class="years__sep"> — </span><span class="years__what">바이크 조작, 카메라, 장애물, 보스<span class="sr-only">, </span><span class="stove-badge">스토브 출시 예정</span></span></span></li>
           </ul>
           <div class="hero__cta">
             <a class="btn btn--primary" href="#work">프로젝트 보기 ↓</a>
@@ -118,12 +116,12 @@
       <h2 class="sr-only" id="work-title">참여한 프로젝트</h2>
 
       <!-- 01 Re:Claim -->
-      <article class="tile" id="reclaim" data-game="reclaim" data-bg-video="assets/preview/reclaim-blur.mp4?v=20261219d">
-        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/reclaim-blur.jpg?v=20261219d" alt="" width="480" height="300" loading="lazy"></div>
+      <article class="tile" id="reclaim" data-game="reclaim" data-bg-video="assets/preview/reclaim-blur.mp4?v=20261220">
+        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/reclaim-blur.jpg?v=20261220" alt="" width="480" height="300" loading="lazy"></div>
         <div class="tile__inner">
           <h3 class="tile__title">Re:Claim</h3>
           <p class="tile__meta"><span class="tile__genre">바이크 어드벤처</span><span class="tile__dot" aria-hidden="true"> · </span><span class="sr-only">, </span><span class="tile__engine">Unreal Engine 5.8</span></p>
-          <p class="tile__role">바이크 이동·조작 로직과 속도감 카메라, 오브젝트 장애물, 메인 보스 Tank를 맡았습니다.</p>
+          <p class="tile__role">바이크 이동·조작과 속도감 카메라, 장애물, 메인 보스 Tank를 맡았습니다.</p>
           <div class="tile__cta">
             <a class="btn btn--primary" href="projects/reclaim.html">상세 보기<span class="sr-only"> — Re:Claim</span></a>
             <a class="btn btn--line" href="https://youtu.be/A8mqqyYhVao" target="_blank" rel="noopener" data-video="Re:Claim"><span>영상 보기 <span aria-hidden="true">↗</span></span><span class="sr-only"> — Re:Claim 플레이 영상 (새 탭)</span></a>
@@ -133,8 +131,8 @@
       </article>
 
       <!-- 02 Project: Märchen -->
-      <article class="tile" id="marchen" data-game="marchen" data-bg-video="assets/preview/marchen-blur.mp4?v=20261219d">
-        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/marchen-blur.jpg?v=20261219d" alt="" width="480" height="300" loading="lazy"></div>
+      <article class="tile" id="marchen" data-game="marchen" data-bg-video="assets/preview/marchen-blur.mp4?v=20261220">
+        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/marchen-blur.jpg?v=20261220" alt="" width="480" height="300" loading="lazy"></div>
         <div class="tile__inner">
           <h3 class="tile__title">Project: Märchen</h3>
           <p class="tile__meta"><span class="tile__genre">바디캠 FPS 호드 슈터</span><span class="tile__dot" aria-hidden="true"> · </span><span class="sr-only">, </span><span class="tile__engine">Unreal Engine 5.7</span></p>
@@ -148,12 +146,12 @@
       </article>
 
       <!-- 03 Death's Hand -->
-      <article class="tile" id="deaths-hand" data-game="deaths-hand" data-bg-video="assets/preview/deaths-hand-blur.mp4?v=20261219d">
-        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/deaths-hand-blur.jpg?v=20261219d" alt="" width="480" height="300" loading="lazy"></div>
+      <article class="tile" id="deaths-hand" data-game="deaths-hand" data-bg-video="assets/preview/deaths-hand-blur.mp4?v=20261220">
+        <div class="tile__bg" aria-hidden="true"><img src="assets/preview/deaths-hand-blur.jpg?v=20261220" alt="" width="480" height="300" loading="lazy"></div>
         <div class="tile__inner">
           <h3 class="tile__title">Death's Hand</h3>
           <p class="tile__meta"><span class="tile__genre">3인칭 RPG</span><span class="tile__dot" aria-hidden="true"> · </span><span class="sr-only">, </span><span class="tile__engine">Unreal Engine 4.27</span></p>
-          <p class="tile__role">게임 내 UI와 일반·보스 몬스터 AI를 구현하고, TD로서 프로그래머 간 전달 방식을 정했습니다.</p>
+          <p class="tile__role">게임 내 UI와 일반·보스 몬스터 AI를 구현하고 TD(테크니컬 디렉터)로서 프로그래머 사이의 전달 방식을 정했습니다.</p>
           <div class="tile__cta">
             <a class="btn btn--primary" href="projects/deaths-hand.html">상세 보기<span class="sr-only"> — Death's Hand</span></a>
             <a class="btn btn--line" href="https://youtu.be/45Ao-igAfE0" target="_blank" rel="noopener" data-video="Death&#39;s Hand"><span>영상 보기 <span aria-hidden="true">↗</span></span><span class="sr-only"> — Death's Hand 플레이 영상 (새 탭)</span></a>
@@ -184,6 +182,6 @@
     </section>
   </main>
 
-  <script src="js/main.js?v=20261219d"></script>
+  <script src="js/main.js?v=20261220"></script>
 </body>
 </html>

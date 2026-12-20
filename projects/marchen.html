@@ -27,7 +27,7 @@
   <!-- 그림을 그리기 전에 화면 색을 먼저 정한다(다른 화면이 한 번 번쩍이지 않게). 기본은 밝은 화면(2026-12-19 상욱 요청 — 처음엔 어두운 화면이 기본이었다). 어두운 화면을 고른 사람만 어둡게 둔다. 모든 쪽에 같은 줄이 있다 -->
   <script>(function () { var t = null; try { t = localStorage.getItem("ksw-theme"); } catch (e) {} if (t !== "dark") { document.documentElement.setAttribute("data-theme", "light"); var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", "#f5f5f7"); } })();</script>
   <!-- css · js 뒤의 ?v= 는 날짜 꼬리표다. 바꾸는 법은 index.html 머리의 같은 주석을 본다. 다섯 쪽을 늘 같이 바꾼다 -->
-  <link rel="stylesheet" href="../css/style.css?v=20261219d">
+  <link rel="stylesheet" href="../css/style.css?v=20261220">
   <!-- 스크립트가 꺼져 있으면 휴대폰 '메뉴' 버튼이 열리지 않는다. 그때만 메뉴 링크 셋을 메뉴 줄에 바로 보여 준다 (2026-12-15 애플 리뷰 E11) -->
   <noscript><style>@media (max-width: 640px) { .nav__toggle { display: none; } .nav__links { display: flex; position: static; flex-direction: row; padding: 0; background: none; border: 0; } .nav__links a { padding: 12px 10px; } }</style></noscript>
 </head>
@@ -130,26 +130,26 @@
           <h2>핵심 구현</h2>
         </div>
         <div class="case-section__content">
-          <p>C++ 전체(전투·몬스터 AI·레벨 기믹)를 맡았습니다. 그중 git 기록이 남아 있는 사례 네 가지를 문제 → 고른 방법 → 결과와 한계 순서로 적었습니다.</p>
-          <p>AI를 적극적으로 썼지만, 제안받은 코드를 그대로 붙이지 않고 직접 한 줄씩 작성했습니다.</p>
+          <p>C++ 전체(전투·몬스터 AI·맵 장치)를 맡았습니다. 그중 git 기록이 남아 있는 사례 네 가지를 문제 → 고른 방법 → 결과와 한계 순서로 적었습니다.</p>
+          <p>AI를 적극적으로 썼지만 제안받은 코드를 그대로 붙이지 않고 직접 한 줄씩 작성했습니다.</p>
           <article class="impl" id="case-1">
             <div class="impl__head">
               <span class="impl__num">사례 01</span>
-              <h3>몬스터가 한 줄로 쫓아오는 문제 — 개체별 산개 슬롯과 속도 편차</h3>
+              <h3>몬스터가 한 줄로 쫓아오는 문제 — 몬스터마다 다른 자리와 속도</h3>
             </div>
             <ul class="chips impl__tags"><li class="chip">AI</li><li class="chip">내비게이션</li></ul>
             <div class="impl__parts">
               <div class="impl__part">
                 <h4>문제</h4>
-                <p>Behavior Tree의 MoveTo만 쓰면 모든 몬스터가 NavMesh 위에서 같은 최단 경로를 받습니다. 그래서 코너에서 한 줄로 줄지어 다가왔고, 호드의 압박감이 사라졌습니다. RVO 회피는 가까운 충돌만 풀 뿐 경로를 다양하게 만들지 못했습니다.</p>
+                <p>Behavior Tree의 MoveTo만 쓰면 모든 몬스터가 길찾기 지도(NavMesh) 위에서 같은 최단 경로를 받습니다. 그래서 코너에서 한 줄로 줄지어 다가왔고 호드의 압박감이 사라졌습니다. 가까운 몬스터끼리 서로 비키는 기능(RVO 회피)은 가까운 충돌만 풀 뿐 경로를 다양하게 만들지 못했습니다.</p>
               </div>
               <div class="impl__part">
                 <h4>고른 방법</h4>
                 <ul class="dash-list">
                   <li>개체마다 BeginPlay에서 한 번만 난수를 뽑아 추격·순찰 속도 ±10%와 좌우 슬롯 오프셋을 정하고, 죽을 때까지 유지합니다. 매 Tick 다시 뽑으면 좌우로 떨리기 때문입니다.</li>
-                  <li>BT 서비스가 ‘예측 위치 + 접근 방향 × 반경 + 좌우 방향 × 개체 오프셋’을 계산해 NavMesh에 투영합니다. 투영에 실패하면 그 Tick만 플레이어 좌표로 대체해 멈추지 않게 했습니다.</li>
+                  <li>BT 서비스가 ‘예측 위치 + 접근 방향 × 반경 + 좌우 방향 × 개체 오프셋’을 계산해 NavMesh 위의 가장 가까운 점으로 옮깁니다. 옮기지 못하면 그 Tick만 플레이어 좌표로 대체해 멈추지 않게 했습니다.</li>
                   <li>서비스 갱신 주기는 0.25 ± 0.05초입니다. 엔진 기본값(0.5 ± 0.1초)의 절반이고, ±20% 지터는 그대로 두어 같은 프레임에 몰리지 않게 했습니다.</li>
-                  <li>MoveTo가 첫 Tick에 무효 좌표로 실패하던 ‘첫 Tick 데드락’은 OnPossess에서 초기화해 해결했습니다.</li>
+                  <li>MoveTo가 첫 Tick에 무효 좌표로 실패하던 ‘첫 Tick 멈춤’ 문제는 OnPossess에서 초기화해 해결했습니다.</li>
                 </ul>
               </div>
               <div class="impl__part">
@@ -189,7 +189,7 @@ if (CombatSideOffsetMax &gt; 0.0f)
                 <ul class="dash-list">
                   <li>기말 시연 직전(2026-06-06 ~ 06-08)에 몬스터가 몰리면 하늘로 솟구쳤습니다.</li>
                   <li>몬스터에 부딪힌 플레이어가 위로 솟구치거나 튕겨서 복도 턱 위로 올라갔습니다.</li>
-                  <li>턱 위의 플레이어 좌표는 NavMesh 밖이라, 쫓던 몬스터 전원이 멈췄습니다.</li>
+                  <li>턱 위의 플레이어 좌표는 NavMesh 밖이라 쫓던 몬스터 전원이 멈췄습니다.</li>
                 </ul>
               </div>
               <div class="impl__part">
@@ -198,8 +198,8 @@ if (CombatSideOffsetMax &gt; 0.0f)
                   <li>06-06 (<code>b46fc1d</code>): 생성자에서 메시 충돌을 QueryAndPhysics에서 QueryOnly + Pawn 무시로 바꿨습니다. 몬스터 Blueprint에 저장된 값 때문에 이 변경은 적용되지 않았습니다.</li>
                   <li>06-07 (<code>74c0bd1</code>): 에셋을 고쳐 커밋했습니다.</li>
                   <li>06-08 (<code>368e11e</code>): 로그 <code>stuck and failed to move ... Component:CharacterMesh0 BoneName:RightHand</code>를 근거로, 몬스터 Blueprint의 충돌 프리셋이 생성자 값을 덮고 있었음을 확인했습니다. Blueprint 값이 적용된 뒤인 BeginPlay에서 충돌 설정을 다시 적용했습니다.</li>
-                  <li>같은 커밋에서 직접 추격 목표도 NavMesh에 투영했습니다(높이 ±400). MoveTo도 목표를 투영하지만 엔진 기본 탐색 상자가 수평 50·수직 250이라 턱 위 좌표를 잡지 못했습니다.</li>
-                  <li>같은 날(<code>13086b5</code>) 래그돌이 바닥에 낀 채 물리가 켜지며 튀는 문제는 <code>SetMaxDepenetrationVelocity(150)</code>으로 억제했습니다.</li>
+                  <li>같은 커밋에서 직접 추격 목표도 NavMesh 위로 옮겼습니다(높이 ±400). MoveTo도 목표를 옮기지만 엔진 기본 탐색 상자가 수평 50·수직 250이라 턱 위 좌표를 잡지 못했습니다.</li>
+                  <li>같은 날(<code>13086b5</code>) 쓰러진 몬스터의 몸(래그돌)이 바닥에 낀 채 물리가 켜지며 튀는 문제는 <code>SetMaxDepenetrationVelocity(150)</code>으로 막았습니다.</li>
                 </ul>
               </div>
               <div class="impl__part">
@@ -230,13 +230,13 @@ if (CombatSideOffsetMax &gt; 0.0f)
             <div class="impl__parts">
               <div class="impl__part">
                 <h4>문제</h4>
-                <p>4월판(04-14, <code>8c524a4</code>)의 사격 어빌리티는 AbilityTags와 ActivationBlockedTags에 같은 <code>Ability.Fire</code>를 넣었고, ActivationOwnedTags는 소스 전체에 한 건도 없었습니다. 엔진은 BlockedTags를 ASC가 지금 가진 태그와 비교하고, 활성 중 ASC에 붙는 태그는 ActivationOwnedTags뿐입니다. 그래서 이 차단은 걸리지 않는 구조였습니다.</p>
+                <p>4월판(04-14, <code>8c524a4</code>)의 사격 어빌리티는 AbilityTags와 ActivationBlockedTags에 같은 <code>Ability.Fire</code>를 넣었고 ActivationOwnedTags는 소스 전체에 한 건도 없었습니다. 엔진은 BlockedTags를 어빌리티를 관리하는 컴포넌트(ASC)가 지금 가진 태그와 비교하고 활성 중 ASC에 붙는 태그는 ActivationOwnedTags뿐입니다. 그래서 이 차단은 걸리지 않는 구조였습니다.</p>
               </div>
               <div class="impl__part">
                 <h4>고른 방법</h4>
                 <ul class="dash-list">
                   <li>05-26(<code>ccaa80a</code>)에 식별 태그(<code>Ability.X</code>)와 상태 태그(<code>Ability.X.Active</code>)를 분리했습니다.</li>
-                  <li>우선순위는 스킬 &gt; 재장전 &gt; 사격입니다. 상위 어빌리티는 활성화되는 순간 하위를 Cancel로 끊고, 하위는 상위의 <code>.Active</code> 태그에 Block됩니다.</li>
+                  <li>우선순위는 스킬 &gt; 재장전 &gt; 사격입니다. 상위 어빌리티는 활성화되는 순간 하위를 Cancel로 끊고 하위는 상위의 <code>.Active</code> 태그에 Block됩니다.</li>
                   <li>재장전 정책도 ‘사격 중엔 막기’에서 ‘사격을 끊고 재장전’으로 바꿨습니다.</li>
                 </ul>
               </div>
@@ -245,8 +245,8 @@ if (CombatSideOffsetMax &gt; 0.0f)
                 <ul class="dash-list">
                   <li>새 스킬 무기는 <code>GA_WeaponSkillBase</code>를 상속하기만 하면, 사격·재장전 코드를 고치지 않고 같은 규칙을 따릅니다.</li>
                   <li>기말 시연에서 현업 개발자에게 “라이플 기본 사격을 굳이 GameplayAbility로 만들 필요가 있느냐”는 질문을 받았습니다. 이 태그 설계가 그 질문에 대한 답의 근거입니다.</li>
-                  <li>태그가 모든 것을 막지는 않습니다. 입력 라우팅은 누가 좌클릭을 받을지를, 태그는 활성화를 허용할지를 맡습니다. 재장전 중 검사와 쿨다운은 별도 변수가 함께 처리합니다.</li>
-                  <li>4월판에서 차단이 걸리지 않는다는 것은 코드와 엔진 소스 기준이고, 플레이로 재현하지는 않았습니다.</li>
+                  <li>태그가 모든 것을 막지는 않습니다. 입력을 나눠 보내는 일(라우팅)은 누가 좌클릭을 받을지를, 태그는 활성화를 허용할지를 맡습니다. 재장전 중 검사와 쿨다운은 별도 변수가 함께 처리합니다.</li>
+                  <li>4월판에서 차단이 걸리지 않는다는 것은 코드와 엔진 소스 기준이고 플레이로 재현하지는 않았습니다.</li>
                 </ul>
               </div>
             </div>
@@ -273,17 +273,17 @@ ActivationBlockedTags.AddTag(FGameplayTag::RequestGameplayTag(FName("Ability.Wea
               <div class="impl__part">
                 <h4>문제</h4>
                 <ul class="dash-list">
-                  <li>같은 좌클릭이 라이플·리볼버(단발)·SMG(연사) 중 지금 쓰는 무기로 가야 했습니다. 스킬 어빌리티는 스킬 키 입력에 묶여 있어서, 좌클릭을 스킬 어빌리티로 보낼 경로가 따로 필요했습니다.</li>
+                  <li>같은 좌클릭이 라이플·리볼버(단발)·SMG(연사) 중 지금 쓰는 무기로 가야 했습니다. 스킬 어빌리티는 스킬 키 입력에 묶여 있어서 좌클릭을 스킬 어빌리티로 보낼 경로가 따로 필요했습니다.</li>
                   <li>Enhanced Input의 Started는 누르는 순간 한 번만 옵니다. 좌클릭을 누른 채 재장전이나 스킬이 끝나면, 다시 클릭하기 전까지 사격이 멈췄습니다.</li>
-                  <li>스킬이 끝난 직후에는 라이플이 디졸브로 다시 나타나는 중이라 사격 어빌리티가 활성화를 거부합니다. 바로 재개하는 것도 실패합니다.</li>
+                  <li>스킬이 끝난 직후에는 라이플이 서서히 나타나는 효과(디졸브)로 다시 나타나는 중이라 사격 어빌리티가 활성화를 거부합니다. 바로 재개하는 것도 실패합니다.</li>
                 </ul>
               </div>
               <div class="impl__part">
                 <h4>고른 방법</h4>
                 <ul class="dash-list">
-                  <li>캐릭터를 입력 라우터로 두었습니다. <code>bIsFireHeld</code>로 홀드 상태를 직접 기록하고, 활성 스킬 어빌리티가 있으면 그쪽의 <code>OnFireInputPressed</code>로, 없으면 ASC의 Fire 입력으로 보냅니다.</li>
+                  <li>캐릭터를 입력을 나눠 보내는 곳(입력 라우터)으로 두었습니다. <code>bIsFireHeld</code>로 홀드 상태를 직접 기록하고 활성 스킬 어빌리티가 있으면 그쪽의 <code>OnFireInputPressed</code>로, 없으면 ASC의 Fire 입력으로 보냅니다.</li>
                   <li>재개 지점은 3곳입니다: 스킬 디졸브 인 완료, 재장전 완료, 스킬 종료 후 디졸브 시간만큼 지연.</li>
-                  <li>예약이 울리면 ‘아직 누르고 있는지, 그 사이 새 스킬이 켜졌는지’를 다시 확인합니다. 새 스킬이 등록되면 이전 예약을 지웁니다.</li>
+                  <li>예약이 울리면 아직 누르고 있는지, 그 사이 새 스킬이 켜졌는지를 다시 확인합니다. 새 스킬이 등록되면 이전 예약을 지웁니다.</li>
                 </ul>
               </div>
               <div class="impl__part">
@@ -335,8 +335,8 @@ ActivationBlockedTags.AddTag(FGameplayTag::RequestGameplayTag(FName("Ability.Wea
                 </ul>
           <h3 class="sub-h">한계</h3>
           <ul class="dash-list">
-                  <li>성능 측정값(stat unit, Unreal Insights)은 없습니다. 기획 목표는 호드 60마리이고, 그 상황을 실측한 적은 없습니다.</li>
-                  <li>4월판 태그가 차단되지 않는다는 것은 코드 기준이고, 플레이로 재현하지 않았습니다.</li>
+                  <li>성능 측정값(stat unit, Unreal Insights)은 없습니다. 기획 목표는 호드 60마리이고 그 상황을 실측한 적은 없습니다.</li>
+                  <li>4월판 태그가 차단되지 않는다는 것은 코드 기준이고 플레이로 재현하지 않았습니다.</li>
                   <li>Blueprint·Behavior Tree 같은 에셋에 저장된 값은 에디터에서 따로 확인해야 합니다.</li>
                 </ul>
         </div>
@@ -348,9 +348,9 @@ ActivationBlockedTags.AddTag(FGameplayTag::RequestGameplayTag(FName("Ability.Wea
           <h2>돌아보며</h2>
         </div>
         <div class="case-section__content">
-          <p>코드를 다시 검토하며 정리한, 남아 있는 약점과 고칠 방향입니다.</p>
+          <p>코드를 다시 검토하며 남아 있는 약점과 고칠 방향을 정리했습니다.</p>
           <ul class="dash-list">
-                  <li>쿨다운을 멤버 변수와 시간 비교로 처리하고, 쿨다운·코스트 GameplayEffect가 없습니다. 고칠 방향: SetByCaller Duration GameplayEffect와 쿨다운 태그로 옮깁니다.</li>
+                  <li>쿨다운을 멤버 변수와 시간 비교로 처리하고 쿨다운·코스트 GameplayEffect가 없습니다. 고칠 방향: SetByCaller Duration GameplayEffect와 쿨다운 태그로 옮깁니다.</li>
                   <li>사격 어빌리티 3종(라이플·리볼버·SMG)에 같은 코드가 복사돼 있습니다. 고칠 방향: 공통 함수로 합칩니다.</li>
                   <li>캐릭터 클래스 하나가 13가지 역할을 맡고 있습니다(.cpp 839줄). 고칠 방향: 바디캠 연출과 상호작용을 컴포넌트로 나눕니다.</li>
                   <li>호드 성능을 숫자로 말할 수 없습니다. 고칠 방향: 30·60마리 상황을 stat unit과 Unreal Insights로 측정합니다.</li>
@@ -389,6 +389,6 @@ ActivationBlockedTags.AddTag(FGameplayTag::RequestGameplayTag(FName("Ability.Wea
     </div>
   </main>
 
-  <script src="../js/main.js?v=20261219d"></script>
+  <script src="../js/main.js?v=20261220"></script>
 </body>
 </html>
